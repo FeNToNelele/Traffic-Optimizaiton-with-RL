@@ -1,0 +1,41 @@
+<additionals>
+    <tlLogic id="J3" type="static" programID="0" offset="0">
+        <phase duration="30" state="rrrrrrGGGrrr"/>
+        <phase duration="3"  state="rrrrrryyyrrr"/>
+        <phase duration="18" state="rrrgGGrrrGrr"/>
+        <phase duration="12" state="rrrGGGrrrrrr"/>
+        <phase duration="3"  state="rrryyyrrrrrr"/>
+        <phase duration="18" state="gGGGrrrrrrrG"/>
+        <phase duration="12" state="GGGGrrrrrrrr"/>
+        <phase duration="3"  state="Gyyyrrrrrrrr"/>
+        <phase duration="12" state="GrrrrrrrrrGr"/>
+        <phase duration="3"  state="yrrrrrrrrryr"/>
+    </tlLogic>
+    <tlLogic id="J5" type="static" programID="0" offset="5">
+        <phase duration="30" state="rrrrrrGGGGr"/>
+        <phase duration="3"  state="rrrrrryyyyr"/>
+        <phase duration="18" state="rrGGGgrrrrG"/>
+        <phase duration="12" state="rrGGGGrrrrr"/>
+        <phase duration="3"  state="rryyyyrrrrr"/>
+        <phase duration="30" state="GGrrrrrrrrr"/>
+        <phase duration="3"  state="yyrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J8" type="static" programID="0" offset="0">
+        <phase duration="30" state="GGgrrr"/>
+        <phase duration="3"  state="yygrrr"/>
+        <phase duration="30" state="rrgGGG"/>
+        <phase duration="30" state="rrgyyy"/>
+    </tlLogic>
+    <tlLogic id="J9" type="static" programID="0" offset="40">
+        <phase duration="18" state="gGGGrrrrrrrrrrG"/>
+        <phase duration="12" state="GGGGrrrrrrrrrrr"/>
+        <phase duration="3"  state="yyyyrrrrrrrrrrr"/>
+        <phase duration="18" state="rrrrrrrrGGGgGrr"/>
+        <phase duration="12" state="rrrrrrrrGGGGrrr"/>
+        <phase duration="3"  state="rrrrrrrrGyyyrrr"/>
+        <phase duration="18" state="rrrrgGGGGrrrrGr"/>
+        <phase duration="12" state="rrrrGGGGGrrrrrr"/>
+        <phase duration="3"  state="rrrryyyyyrrrrrr"/>
+    </tlLogic>
+
+</additionals>

@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+  
+    
+    
+  <route id="belvaros_negysav" edges="-E2 -E1 -E0"/>
+  
+    
+  <route id="felsovaros_negysav" edges="-E11 -E7 -E6 -E5 -E3 -E1 -E0"/>
+  
+    
+  <route id="kossuthzsuzsa_felsovaros" edges="-E10 E11"/>
+  
+    
+  <route id="kossuthzsuzsa_negysav" edges="-E10 -E7 -E6 -E5 -E3 -E1 -E0"/>
+  
+    
+  <route id="kossuthzsuzsa_rozsakaroly" edges="-E10 E9"/>
+  
+    
+  <route id="negysav_belvaros" edges="E0 E1 E2"/>
+  
+    
+  <route id="negysav_drnagysandor" edges="E0 E1 E3 E5 E6 E8"/>
+  
+    
+  <route id="negysav_felsovaros" edges="E0 E1 E3 E5 E6 E7 E11"/>
+  
+    
+  <route id="petofi_belvaros" edges="-E4 -E3 E2"/>
+  
+    
+  <route id="petofi_felsovaros" edges="-E4 E5 E6 E7 E11"/>
+  
+    
+  <route id="petofi_negysav" edges="-E4 -E3 -E1 -E0"/>
+  
+
+  <flow id="f_0" begin="0.00" end="3600.00" route="belvaros_negysav" vehsPerHour="50"/>
+  <flow id="f_1" begin="0.00" end="3600.00" route="felsovaros_negysav" vehsPerHour="800"/>
+  <flow id="f_2" begin="0.00" end="3600.00" route="kossuthzsuzsa_felsovaros" vehsPerHour="100"/>
+  <flow id="f_3" begin="0.00" end="3600.00" route="kossuthzsuzsa_negysav" vehsPerHour="30"/>
+  <flow id="f_4" begin="0.00" end="3600.00" route="kossuthzsuzsa_rozsakaroly" vehsPerHour="150"/>
+  <flow id="f_5" begin="0.00" end="3600.00" route="negysav_belvaros" vehsPerHour="1"/>
+  <flow id="f_6" begin="0.00" end="3600.00" route="negysav_drnagysandor" vehsPerHour="1"/>
+  <flow id="f_7" begin="0.00" end="3600.00" route="negysav_felsovaros" vehsPerHour="1"/>
+  <flow id="f_8" begin="0.00" end="3600.00" route="petofi_belvaros" vehsPerHour="1"/>
+  <flow id="f_9" begin="0.00" end="3600.00" route="petofi_felsovaros" vehsPerHour="1"/>
+  <flow id="f_10" begin="0.00" end="3600.00" route="petofi_negysav" vehsPerHour="1"/>
+</routes>

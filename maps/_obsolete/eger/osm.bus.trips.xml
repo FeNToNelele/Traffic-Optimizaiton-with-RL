@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-08-21 11:37:51.680317 by osmWebWizard.py v1_20_0+0002-343658e7c64
+<configuration>
+    <net-file value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.net.xml.gz"/>
+    <output-trip-file value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.bus.trips.xml"/>
+    <route-file value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.bus.rou.xml"/>
+    <prefix value="bus"/>
+    <trip-attributes value="departLane=&quot;best&quot;"/>
+    <fringe-start-attributes value="departSpeed=&quot;max&quot;"/>
+    <vehicle-class value="bus"/>
+    <fringe-factor value="2.5"/>
+    <vclass value="bus"/>
+    <via-edge-types value="highway.motorway,highway.motorway_link,highway.trunk_link,highway.primary_link,highway.secondary_link,highway.tertiary_link"/>
+    <min-distance value="600.0"/>
+    <min-distance.fringe value="10.0"/>
+    <remove-loops value="True"/>
+    <validate value="True"/>
+    <insertion-density value="4.0"/>
+</configuration>
+-->
+
+<!-- generated on 2024-08-21 11:37:51 by Eclipse SUMO duarouter Version 1.20.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.net.xml.gz"/>
+        <route-files value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.bus.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\Gabor\Sumo\2024-08-21-11-37-42\osm.bus.trips.xml.tmp"/>
+        <alternatives-output value="NUL"/>
+        <write-trips value="true"/>
+    </output>
+
+    <processing>
+        <remove-loops value="true"/>
+    </processing>
+
+    <time>
+        <begin value="0.0"/>
+        <end value="3600.0"/>
+    </time>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus_bus" vClass="bus"/>
+    <trip id="bus1" type="bus_bus" depart="7.29" departLane="best" from="223532549#1" to="124791426#6"/>
+    <trip id="bus2" type="bus_bus" depart="14.58" departLane="best" from="50025731" to="-124251377"/>
+    <trip id="bus3" type="bus_bus" depart="21.87" departLane="best" from="-908371384#1" to="-120927403#10"/>
+    <trip id="bus4" type="bus_bus" depart="29.16" departLane="best" departSpeed="max" from="-223503490" to="122094166#2"/>
+    <trip id="bus5" type="bus_bus" depart="36.45" departLane="best" departSpeed="max" from="-120907997" to="-211286280"/>
+    <trip id="bus6" type="bus_bus" depart="43.73" departLane="best" from="-198179860#0" to="123763320#1"/>
+    <trip id="bus7" type="bus_bus" depart="51.02" departLane="best" departSpeed="max" from="-223503491" to="124791426#5"/>
+    <trip id="bus8" type="bus_bus" depart="58.31" departLane="best" from="318562473" to="-100253731#0"/>
+    <trip id="bus9" type="bus_bus" depart="65.60" departLane="best" from="302746447#0" to="220842494#0"/>
+    <trip id="bus10" type="bus_bus" depart="72.89" departLane="best" from="-621599672" to="144146231"/>
+    <trip id="bus11" type="bus_bus" depart="80.18" departLane="best" departSpeed="max" from="90687304" to="50022151#1"/>
+    <trip id="bus12" type="bus_bus" depart="87.47" departLane="best" from="302746447#1" to="223503495"/>
+    <trip id="bus13" type="bus_bus" depart="94.76" departLane="best" departSpeed="max" from="123765906" to="90687320#0"/>
+    <trip id="bus14" type="bus_bus" depart="102.05" departLane="best" departSpeed="max" from="-90440010#4" to="123836762#1"/>
+    <trip id="bus15" type="bus_bus" depart="109.34" departLane="best" from="435437595" to="124315275#1"/>
+    <trip id="bus17" type="bus_bus" depart="123.91" departLane="best" from="223505238#5" to="-297136550"/>
+    <trip id="bus18" type="bus_bus" depart="131.20" departLane="best" from="-123839610" to="-224447238#2"/>
+    <trip id="bus19" type="bus_bus" depart="138.49" departLane="best" from="-124791425#1" to="28173951#1"/>
+    <trip id="bus21" type="bus_bus" depart="153.07" departLane="best" departSpeed="max" from="198179858" to="124791454#2"/>
+    <trip id="bus22" type="bus_bus" depart="160.36" departLane="best" from="-208612491" to="-223503494"/>
+    <trip id="bus23" type="bus_bus" depart="167.65" departLane="best" from="-19846881#0" to="-902273715#0"/>
+    <trip id="bus24" type="bus_bus" depart="174.94" departLane="best" from="908371384#1" to="1304095161"/>
+    <trip id="bus25" type="bus_bus" depart="182.23" departLane="best" from="124147927" to="220443052"/>
+    <trip id="bus26" type="bus_bus" depart="189.51" departLane="best" from="40363205#1" to="26154003#3"/>
+    <trip id="bus27" type="bus_bus" depart="196.80" departLane="best" from="223505238#6" to="-120927403#4"/>
+    <trip id="bus28" type="bus_bus" depart="204.09" departLane="best" from="407030640#0" to="-262749458#0"/>
+    <trip id="bus29" type="bus_bus" depart="211.38" departLane="best" departSpeed="max" from="-223373180#1" to="90440010#3"/>
+    <trip id="bus30" type="bus_bus" depart="218.67" departLane="best" from="477020306#3" to="-405707711#1"/>
+    <trip id="bus31" type="bus_bus" depart="225.96" departLane="best" from="19846939#0" to="-90687304"/>
+    <trip id="bus32" type="bus_bus" depart="233.25" departLane="best" from="-624135677" to="1101517554"/>
+    <trip id="bus33" type="bus_bus" depart="240.54" departLane="best" from="26254500#0" to="241094983"/>
+    <trip id="bus34" type="bus_bus" depart="247.83" departLane="best" departSpeed="max" from="124251377" to="-26253836#0"/>
+    <trip id="bus35" type="bus_bus" depart="255.12" departLane="best" from="-124791430#1" to="621607950"/>
+    <trip id="bus36" type="bus_bus" depart="262.40" departLane="best" from="-90687316#3" to="-223373177#1"/>
+    <trip id="bus37" type="bus_bus" depart="269.69" departLane="best" departSpeed="max" from="973340357#0" to="122356882"/>
+    <trip id="bus38" type="bus_bus" depart="276.98" departLane="best" departSpeed="max" from="-124315274" to="-122359160#3"/>
+    <trip id="bus39" type="bus_bus" depart="284.27" departLane="best" from="-124791439" to="-127572807#1"/>
+    <trip id="bus40" type="bus_bus" depart="291.56" departLane="best" from="-28173951#0" to="-908371384#0"/>
+    <trip id="bus42" type="bus_bus" depart="306.14" departLane="best" from="-970116623" to="-123421467#1"/>
+    <trip id="bus43" type="bus_bus" depart="313.43" departLane="best" from="90687316#6" to="-435456049#1"/>
+    <trip id="bus44" type="bus_bus" depart="320.72" departLane="best" from="1021065123#1" to="223503489"/>
+    <trip id="bus45" type="bus_bus" depart="328.01" departLane="best" departSpeed="max" from="211119517" to="123629260#1"/>
+    <trip id="bus46" type="bus_bus" depart="335.29" departLane="best" from="-264295422#1" to="1304511610"/>
+    <trip id="bus47" type="bus_bus" depart="342.58" departLane="best" departSpeed="max" from="-124791441#1" to="100126746#3"/>
+    <trip id="bus48" type="bus_bus" depart="349.87" departLane="best" from="1101517554" to="90687301#1"/>
+    <trip id="bus49" type="bus_bus" depart="357.16" departLane="best" from="477020306#2" to="-26253836#0"/>
+    <trip id="bus50" type="bus_bus" depart="364.45" departLane="best" departSpeed="max" from="122359160#0" to="-209723891#2"/>
+    <trip id="bus51" type="bus_bus" depart="371.74" departLane="best" from="624135675#0" to="477020306#2"/>
+    <trip id="bus52" type="bus_bus" depart="379.03" departLane="best" from="-391378180" to="1304063812#1"/>
+    <trip id="bus53" type="bus_bus" depart="386.32" departLane="best" departSpeed="max" from="124791469#0" to="1309015657#0"/>
+    <trip id="bus54" type="bus_bus" depart="393.61" departLane="best" from="25776908#1" to="-123629267#1"/>
+    <trip id="bus55" type="bus_bus" depart="400.90" departLane="best" from="26253899#1" to="123421468#0"/>
+    <trip id="bus56" type="bus_bus" depart="408.19" departLane="best" from="-1021792433#1" to="833673831#1"/>
+    <trip id="bus57" type="bus_bus" depart="415.47" departLane="best" from="50022151#2" to="-363294108#1"/>
+    <trip id="bus58" type="bus_bus" depart="422.76" departLane="best" from="-405735638#0" to="-123421467#1"/>
+    <trip id="bus60" type="bus_bus" depart="437.34" departLane="best" from="26153999#0" to="-124791469#1"/>
+    <trip id="bus61" type="bus_bus" depart="444.63" departLane="best" from="-26254500#1" to="-50022151#1"/>
+    <trip id="bus62" type="bus_bus" depart="451.92" departLane="best" from="-908371384#3" to="220838227#1"/>
+    <trip id="bus63" type="bus_bus" depart="459.21" departLane="best" from="-123835822#1" to="223503495"/>
+    <trip id="bus64" type="bus_bus" depart="466.50" departLane="best" from="91662240#1" to="-144084601#0"/>
+    <trip id="bus65" type="bus_bus" depart="473.79" departLane="best" from="1020558267" to="-122359160#3"/>
+    <trip id="bus66" type="bus_bus" depart="481.08" departLane="best" from="-124791455#1" to="-223503495"/>
+    <trip id="bus67" type="bus_bus" depart="488.36" departLane="best" from="620695378" to="124791426#4"/>
+    <trip id="bus68" type="bus_bus" depart="495.65" departLane="best" from="123763301" to="-127572807#1"/>
+    <trip id="bus69" type="bus_bus" depart="502.94" departLane="best" from="223505238#6" to="-623927029"/>
+    <trip id="bus70" type="bus_bus" depart="510.23" departLane="best" from="407030640#1" to="-123835822#1"/>
+    <trip id="bus71" type="bus_bus" depart="517.52" departLane="best" from="225372600#1" to="208029833"/>
+    <trip id="bus72" type="bus_bus" depart="524.81" departLane="best" departSpeed="max" from="-223373182" to="125668486#2"/>
+    <trip id="bus73" type="bus_bus" depart="532.10" departLane="best" from="120926489" to="26253918#0"/>
+    <trip id="bus75" type="bus_bus" depart="546.68" departLane="best" from="908371384#3" to="-120908000#0"/>
+    <trip id="bus76" type="bus_bus" depart="553.97" departLane="best" from="-223505238#2" to="-210967187#0"/>
+    <trip id="bus77" type="bus_bus" depart="561.25" departLane="best" from="-90687331#1" to="-124791425#0"/>
+    <trip id="bus78" type="bus_bus" depart="568.54" departLane="best" from="90687316#7" to="50022151#4"/>
+    <trip id="bus79" type="bus_bus" depart="575.83" departLane="best" from="435437595" to="-245274124"/>
+    <trip id="bus80" type="bus_bus" depart="583.12" departLane="best" departSpeed="max" from="-220730061" to="1021792420"/>
+    <trip id="bus81" type="bus_bus" depart="590.41" departLane="best" from="-908371384#1" to="28173969#1"/>
+    <trip id="bus82" type="bus_bus" depart="597.70" departLane="best" from="25776908#1" to="-687904217#1"/>
+    <trip id="bus83" type="bus_bus" depart="604.99" departLane="best" from="-1021065139" to="435469232"/>
+    <trip id="bus84" type="bus_bus" depart="612.28" departLane="best" from="124069046#2" to="-122925394#0"/>
+    <trip id="bus85" type="bus_bus" depart="619.57" departLane="best" from="973340357#2" to="-400041049#1"/>
+    <trip id="bus86" type="bus_bus" depart="626.86" departLane="best" from="405708377" to="-19846939#1"/>
+    <trip id="bus87" type="bus_bus" depart="634.14" departLane="best" from="122093871#0" to="-220838228"/>
+    <trip id="bus88" type="bus_bus" depart="641.43" departLane="best" from="-90687316#5" to="-123501714"/>
+    <trip id="bus89" type="bus_bus" depart="648.72" departLane="best" departSpeed="max" from="-90440010#4" to="90687330"/>
+    <trip id="bus90" type="bus_bus" depart="656.01" departLane="best" from="262749458#1" to="26253899#1"/>
+    <trip id="bus91" type="bus_bus" depart="663.30" departLane="best" from="120908000#0" to="-908371384#1"/>
+    <trip id="bus93" type="bus_bus" depart="677.88" departLane="best" from="124147926#1" to="223373182"/>
+    <trip id="bus94" type="bus_bus" depart="685.17" departLane="best" from="1309015657#1" to="-322817259#2"/>
+    <trip id="bus95" type="bus_bus" depart="692.46" departLane="best" from="-90687316#3" to="124315278"/>
+    <trip id="bus96" type="bus_bus" depart="699.75" departLane="best" from="123835822#4" to="224656998#0"/>
+    <trip id="bus97" type="bus_bus" depart="707.04" departLane="best" from="122359259" to="-124791421#0"/>
+    <trip id="bus98" type="bus_bus" depart="714.32" departLane="best" from="122359160#1" to="-407030639#1"/>
+    <trip id="bus99" type="bus_bus" depart="721.61" departLane="best" departSpeed="max" from="-162692186" to="90687311#0"/>
+    <trip id="bus100" type="bus_bus" depart="728.90" departLane="best" from="-124069046#0" to="-210967187#0"/>
+    <trip id="bus101" type="bus_bus" depart="736.19" departLane="best" from="124791451#0" to="210967192"/>
+    <trip id="bus102" type="bus_bus" depart="743.48" departLane="best" from="-224656998#0" to="-124791459"/>
+    <trip id="bus103" type="bus_bus" depart="750.77" departLane="best" from="124791451#0" to="124791463#4"/>
+    <trip id="bus104" type="bus_bus" depart="758.06" departLane="best" departSpeed="max" from="-90687331#4" to="124791420#1"/>
+    <trip id="bus105" type="bus_bus" depart="765.35" departLane="best" departSpeed="max" from="123501714" to="-902273715#2"/>
+    <trip id="bus106" type="bus_bus" depart="772.64" departLane="best" from="225372600#2" to="90687308#0"/>
+    <trip id="bus107" type="bus_bus" depart="779.93" departLane="best" departSpeed="max" from="210640454" to="-324744066#1"/>
+    <trip id="bus108" type="bus_bus" depart="787.21" departLane="best" from="407030640#1" to="-225372600#1"/>
+    <trip id="bus109" type="bus_bus" depart="794.50" departLane="best" from="-123835822#0" to="1101517553"/>
+    <trip id="bus110" type="bus_bus" depart="801.79" departLane="best" from="973340357#1" to="91662240#0"/>
+    <trip id="bus111" type="bus_bus" depart="809.08" departLane="best" from="833673941#0" to="-144146449#1"/>
+    <trip id="bus112" type="bus_bus" depart="816.37" departLane="best" from="-345899016" to="222850691#2"/>
+    <trip id="bus113" type="bus_bus" depart="823.66" departLane="best" from="124791472" to="90687331#2"/>
+    <trip id="bus114" type="bus_bus" depart="830.95" departLane="best" from="322817258#3" to="-324744066#1"/>
+    <trip id="bus115" type="bus_bus" depart="838.24" departLane="best" from="-122356885#1" to="90439994"/>
+    <trip id="bus116" type="bus_bus" depart="845.53" departLane="best" from="-125668486#1" to="124791454#1"/>
+    <trip id="bus117" type="bus_bus" depart="852.82" departLane="best" from="-124791432" to="123838922"/>
+    <trip id="bus118" type="bus_bus" depart="860.10" departLane="best" from="-28173969#1" to="124791449#1"/>
+    <trip id="bus119" type="bus_bus" depart="867.39" departLane="best" from="223373177#1" to="-211488874"/>
+    <trip id="bus120" type="bus_bus" depart="874.68" departLane="best" from="1304512987" to="-26253836#1"/>
+    <trip id="bus121" type="bus_bus" depart="881.97" departLane="best" departSpeed="max" from="122093880" to="623927029"/>
+    <trip id="bus122" type="bus_bus" depart="889.26" departLane="best" from="908371384#3" to="28173951#0"/>
+    <trip id="bus123" type="bus_bus" depart="896.55" departLane="best" departSpeed="max" from="-100126746#3" to="26153999#0"/>
+    <trip id="bus124" type="bus_bus" depart="903.84" departLane="best" from="224447238#2" to="-123836762#1"/>
+    <trip id="bus125" type="bus_bus" depart="911.13" departLane="best" from="-973340357#2" to="-1021065122"/>
+    <trip id="bus126" type="bus_bus" depart="918.42" departLane="best" from="-123835822#3" to="-50024616#1"/>
+    <trip id="bus127" type="bus_bus" depart="925.71" departLane="best" from="623914818" to="123835661#0"/>
+    <trip id="bus128" type="bus_bus" depart="932.99" departLane="best" from="363294108#0" to="124791420#0"/>
+    <trip id="bus129" type="bus_bus" depart="940.28" departLane="best" from="1304063812#1" to="-124791469#0"/>
+    <trip id="bus130" type="bus_bus" depart="947.57" departLane="best" from="-405735638#1" to="623915126"/>
+    <trip id="bus131" type="bus_bus" depart="954.86" departLane="best" from="-296277071#0" to="-435456049#1"/>
+    <trip id="bus132" type="bus_bus" depart="962.15" departLane="best" from="621599672" to="220730060#0"/>
+    <trip id="bus133" type="bus_bus" depart="969.44" departLane="best" from="25776908#1" to="-124791426#2"/>
+    <trip id="bus134" type="bus_bus" depart="976.73" departLane="best" from="26253918#1" to="-50024616#2"/>
+    <trip id="bus135" type="bus_bus" depart="984.02" departLane="best" from="90687322#1" to="124791469#1"/>
+    <trip id="bus136" type="bus_bus" depart="991.31" departLane="best" from="1309015657#1" to="-833673941#0"/>
+    <trip id="bus137" type="bus_bus" depart="998.60" departLane="best" from="435456049#0" to="-90687322#2"/>
+    <trip id="bus138" type="bus_bus" depart="1005.88" departLane="best" from="318562476#1" to="50022845#1"/>
+    <trip id="bus139" type="bus_bus" depart="1013.17" departLane="best" departSpeed="max" from="-1113416658#1" to="4383256"/>
+    <trip id="bus140" type="bus_bus" depart="1020.46" departLane="best" from="-50024616#0" to="-833673941#1"/>
+    <trip id="bus141" type="bus_bus" depart="1027.75" departLane="best" departSpeed="max" from="297038806#0" to="4383257#0"/>
+    <trip id="bus142" type="bus_bus" depart="1035.04" departLane="best" from="318562476#1" to="-26254500#1"/>
+    <trip id="bus143" type="bus_bus" depart="1042.33" departLane="best" from="264295422#2" to="-124791430#2"/>
+    <trip id="bus144" type="bus_bus" depart="1049.62" departLane="best" from="4383257#5" to="435437595"/>
+    <trip id="bus145" type="bus_bus" depart="1056.91" departLane="best" from="-223503492" to="322817259#0"/>
+    <trip id="bus146" type="bus_bus" depart="1064.20" departLane="best" from="-1305928003" to="-223505238#2"/>
+    <trip id="bus147" type="bus_bus" depart="1071.49" departLane="best" from="-1113416658#0" to="-211120073#0"/>
+    <trip id="bus148" type="bus_bus" depart="1078.78" departLane="best" from="90687316#1" to="28173969#1"/>
+    <trip id="bus149" type="bus_bus" depart="1086.06" departLane="best" from="144146195#0" to="90687311#0"/>
+    <trip id="bus150" type="bus_bus" depart="1093.35" departLane="best" from="-90687324#5" to="123629260#0"/>
+    <trip id="bus151" type="bus_bus" depart="1100.64" departLane="best" departSpeed="max" from="902273715#0" to="124791454#1"/>
+    <trip id="bus152" type="bus_bus" depart="1107.93" departLane="best" from="90687316#5" to="-209723891#2"/>
+    <trip id="bus153" type="bus_bus" depart="1115.22" departLane="best" from="-90687311#0" to="-26253918#0"/>
+    <trip id="bus154" type="bus_bus" depart="1122.51" departLane="best" from="-124791434" to="100126746#3"/>
+    <trip id="bus155" type="bus_bus" depart="1129.80" departLane="best" from="-223505238#2" to="40363206"/>
+    <trip id="bus156" type="bus_bus" depart="1137.09" departLane="best" from="-124791463#3" to="122356885#1"/>
+    <trip id="bus157" type="bus_bus" depart="1144.38" departLane="best" from="-90687301#1" to="124315275#0"/>
+    <trip id="bus158" type="bus_bus" depart="1151.67" departLane="best" from="-26154003#2" to="223373178#1"/>
+    <trip id="bus159" type="bus_bus" depart="1158.95" departLane="best" from="-123835822#0" to="223503489"/>
+    <trip id="bus160" type="bus_bus" depart="1166.24" departLane="best" from="-224656998#0" to="-209723891#0"/>
+    <trip id="bus161" type="bus_bus" depart="1173.53" departLane="best" from="-687897209#1" to="-123765906"/>
+    <trip id="bus162" type="bus_bus" depart="1180.82" departLane="best" departSpeed="max" from="209301278" to="-435456049#1"/>
+    <trip id="bus163" type="bus_bus" depart="1188.11" departLane="best" from="407030639#2" to="-405735638#2"/>
+    <trip id="bus164" type="bus_bus" depart="1195.40" departLane="best" from="405735638#2" to="-90687316#7"/>
+    <trip id="bus165" type="bus_bus" depart="1202.69" departLane="best" from="-90687316#7" to="322817259#1"/>
+    <trip id="bus166" type="bus_bus" depart="1209.98" departLane="best" from="-124791463#3" to="90687331#2"/>
+    <trip id="bus167" type="bus_bus" depart="1217.27" departLane="best" from="902273715#2" to="211122060"/>
+    <trip id="bus168" type="bus_bus" depart="1224.56" departLane="best" from="621607950" to="124791463#1"/>
+    <trip id="bus169" type="bus_bus" depart="1231.84" departLane="best" from="-400041049#1" to="123835822#0"/>
+    <trip id="bus170" type="bus_bus" depart="1239.13" departLane="best" from="-100126746#1" to="-297038806#0"/>
+    <trip id="bus171" type="bus_bus" depart="1246.42" departLane="best" departSpeed="max" from="100126746#0" to="124786075"/>
+    <trip id="bus172" type="bus_bus" depart="1253.71" departLane="best" from="19846881#2" to="120907997"/>
+    <trip id="bus173" type="bus_bus" depart="1261.00" departLane="best" from="1021065141" to="-220838228"/>
+    <trip id="bus174" type="bus_bus" depart="1268.29" departLane="best" from="123839609" to="623917437"/>
+    <trip id="bus175" type="bus_bus" depart="1275.58" departLane="best" from="-296277071#0" to="-208606150"/>
+    <trip id="bus176" type="bus_bus" depart="1282.87" departLane="best" from="-124069050#2" to="122356888#1"/>
+    <trip id="bus177" type="bus_bus" depart="1290.16" departLane="best" from="1304511613" to="477020306#3"/>
+    <trip id="bus178" type="bus_bus" depart="1297.45" departLane="best" from="-322817259#1" to="224657000"/>
+    <trip id="bus179" type="bus_bus" depart="1304.73" departLane="best" departSpeed="max" from="210966363" to="-223503495"/>
+    <trip id="bus181" type="bus_bus" depart="1319.31" departLane="best" from="405735638#0" to="-123835822#3"/>
+    <trip id="bus182" type="bus_bus" depart="1326.60" departLane="best" from="122216954#2" to="22753837#1"/>
+    <trip id="bus183" type="bus_bus" depart="1333.89" departLane="best" from="225372601#0" to="26140814#0"/>
+    <trip id="bus184" type="bus_bus" depart="1341.18" departLane="best" from="-124791430#2" to="-908371384#3"/>
+    <trip id="bus185" type="bus_bus" depart="1348.47" departLane="best" from="210967187#2" to="-90687308#0"/>
+    <trip id="bus186" type="bus_bus" depart="1355.76" departLane="best" from="123421468#1" to="-122925394#0"/>
+    <trip id="bus187" type="bus_bus" depart="1363.05" departLane="best" from="-245614133" to="-405735638#2"/>
+    <trip id="bus188" type="bus_bus" depart="1370.34" departLane="best" from="120908000#1" to="-296277073#0"/>
+    <trip id="bus189" type="bus_bus" depart="1377.62" departLane="best" departSpeed="max" from="209722617" to="90687331#3"/>
+    <trip id="bus190" type="bus_bus" depart="1384.91" departLane="best" from="124791451#1" to="90440029"/>
+    <trip id="bus191" type="bus_bus" depart="1392.20" departLane="best" from="50024616#5" to="124791459"/>
+    <trip id="bus192" type="bus_bus" depart="1399.49" departLane="best" from="223373178#1" to="122094166#1"/>
+    <trip id="bus193" type="bus_bus" depart="1406.78" departLane="best" from="336259829" to="123835822#0"/>
+    <trip id="bus194" type="bus_bus" depart="1414.07" departLane="best" from="120927398" to="-26154003#4"/>
+    <trip id="bus195" type="bus_bus" depart="1421.36" departLane="best" from="-1303126136#1" to="-264295423#0"/>
+    <trip id="bus196" type="bus_bus" depart="1428.65" departLane="best" from="-123836762#2" to="-297038806#0"/>
+    <trip id="bus197" type="bus_bus" depart="1435.94" departLane="best" from="-28173969#0" to="407030638#1"/>
+    <trip id="bus198" type="bus_bus" depart="1443.23" departLane="best" from="-123835822#2" to="-127572807#0"/>
+    <trip id="bus199" type="bus_bus" depart="1450.52" departLane="best" departSpeed="max" from="-224380216" to="220838227#0"/>
+    <trip id="bus200" type="bus_bus" depart="1457.80" departLane="best" from="-220838227#0" to="-123763301"/>
+    <trip id="bus201" type="bus_bus" depart="1465.09" departLane="best" from="-90687324#0" to="123763305"/>
+    <trip id="bus202" type="bus_bus" depart="1472.38" departLane="best" from="-90687330" to="-220443051#1"/>
+    <trip id="bus203" type="bus_bus" depart="1479.67" departLane="best" departSpeed="max" from="-90687331#4" to="623923809"/>
+    <trip id="bus204" type="bus_bus" depart="1486.96" departLane="best" from="124791430#0" to="220838227#2"/>
+    <trip id="bus205" type="bus_bus" depart="1494.25" departLane="best" from="-90440012" to="100126749#2"/>
+    <trip id="bus206" type="bus_bus" depart="1501.54" departLane="best" from="624135681" to="-225372600#3"/>
+    <trip id="bus207" type="bus_bus" depart="1508.83" departLane="best" from="-407030638#0" to="-90687301#0"/>
+    <trip id="bus208" type="bus_bus" depart="1516.12" departLane="best" from="123839608" to="124791446"/>
+    <trip id="bus209" type="bus_bus" depart="1523.41" departLane="best" from="100253731#2" to="-120927403#1"/>
+    <trip id="bus210" type="bus_bus" depart="1530.69" departLane="best" from="50025731" to="220441575#0"/>
+    <trip id="bus211" type="bus_bus" depart="1537.98" departLane="best" from="-90687320#1" to="19846939#0"/>
+    <trip id="bus212" type="bus_bus" depart="1545.27" departLane="best" from="127572809" to="120926483"/>
+    <trip id="bus213" type="bus_bus" depart="1552.56" departLane="best" from="-90687311#3" to="124147926#0"/>
+    <trip id="bus214" type="bus_bus" depart="1559.85" departLane="best" departSpeed="max" from="-120907997" to="1304512987"/>
+    <trip id="bus215" type="bus_bus" depart="1567.14" departLane="best" from="125668486#3" to="1113416658#0"/>
+    <trip id="bus216" type="bus_bus" depart="1574.43" departLane="best" from="-122356885#1" to="-833673941#1"/>
+    <trip id="bus217" type="bus_bus" depart="1581.72" departLane="best" departSpeed="max" from="-223373180#1" to="407031044"/>
+    <trip id="bus218" type="bus_bus" depart="1589.01" departLane="best" departSpeed="max" from="25776908#0" to="833673941#1"/>
+    <trip id="bus219" type="bus_bus" depart="1596.30" departLane="best" from="-22753837#1" to="-363294108#1"/>
+    <trip id="bus220" type="bus_bus" depart="1603.58" departLane="best" from="-1021792433#1" to="-123629267#1"/>
+    <trip id="bus221" type="bus_bus" depart="1610.87" departLane="best" from="973340357#2" to="-620706277"/>
+    <trip id="bus222" type="bus_bus" depart="1618.16" departLane="best" from="-198179860#2" to="26253836#1"/>
+    <trip id="bus223" type="bus_bus" depart="1625.45" departLane="best" departSpeed="max" from="198180204" to="-225372600#4"/>
+    <trip id="bus224" type="bus_bus" depart="1632.74" departLane="best" from="1021065123#0" to="-211286280"/>
+    <trip id="bus225" type="bus_bus" depart="1640.03" departLane="best" from="-124791463#2" to="208612491"/>
+    <trip id="bus226" type="bus_bus" depart="1647.32" departLane="best" from="124315272#0" to="223373177#0"/>
+    <trip id="bus227" type="bus_bus" depart="1654.61" departLane="best" from="19846939#2" to="124791451#2"/>
+    <trip id="bus228" type="bus_bus" depart="1661.90" departLane="best" from="225372600#3" to="-124791449#1"/>
+    <trip id="bus229" type="bus_bus" depart="1669.19" departLane="best" from="-322817259#2" to="90687311#5"/>
+    <trip id="bus231" type="bus_bus" depart="1683.76" departLane="best" from="-407030639#0" to="-211122060"/>
+    <trip id="bus232" type="bus_bus" depart="1691.05" departLane="best" from="90687305" to="-90687308#1"/>
+    <trip id="bus233" type="bus_bus" depart="1698.34" departLane="best" from="223092922#0" to="-123838922"/>
+    <trip id="bus234" type="bus_bus" depart="1705.63" departLane="best" from="124791426#2" to="26154000"/>
+    <trip id="bus235" type="bus_bus" depart="1712.92" departLane="best" from="405735638#1" to="124791443"/>
+    <trip id="bus236" type="bus_bus" depart="1720.21" departLane="best" from="-124791455#1" to="-90687328#0"/>
+    <trip id="bus237" type="bus_bus" depart="1727.50" departLane="best" departSpeed="max" from="262749458#0" to="-620695377"/>
+    <trip id="bus238" type="bus_bus" depart="1734.79" departLane="best" departSpeed="max" from="100126746#0" to="-624142051"/>
+    <trip id="bus239" type="bus_bus" depart="1742.08" departLane="best" from="122359163" to="-50022151#6"/>
+    <trip id="bus240" type="bus_bus" depart="1749.37" departLane="best" from="405735638#0" to="-324744066#0"/>
+    <trip id="bus241" type="bus_bus" depart="1756.65" departLane="best" from="124791430#1" to="90687311#0"/>
+    <trip id="bus242" type="bus_bus" depart="1763.94" departLane="best" from="1305927049" to="336259831"/>
+    <trip id="bus243" type="bus_bus" depart="1771.23" departLane="best" from="-220838227#1" to="100126749#0"/>
+    <trip id="bus244" type="bus_bus" depart="1778.52" departLane="best" from="223532531" to="90687311#5"/>
+    <trip id="bus245" type="bus_bus" depart="1785.81" departLane="best" from="264295423#2" to="318562473"/>
+    <trip id="bus246" type="bus_bus" depart="1793.10" departLane="best" from="-123835822#0" to="120926483"/>
+    <trip id="bus247" type="bus_bus" depart="1800.39" departLane="best" from="100253731#1" to="-223505238#0"/>
+    <trip id="bus248" type="bus_bus" depart="1807.68" departLane="best" from="-264295422#0" to="-407030638#1"/>
+    <trip id="bus249" type="bus_bus" depart="1814.97" departLane="best" from="336259829" to="-124251377"/>
+    <trip id="bus250" type="bus_bus" depart="1822.26" departLane="best" from="120911193#3" to="-124791455#0"/>
+    <trip id="bus251" type="bus_bus" depart="1829.54" departLane="best" departSpeed="max" from="-90440010#4" to="-120927403#0"/>
+    <trip id="bus252" type="bus_bus" depart="1836.83" departLane="best" from="405735638#2" to="-210966363"/>
+    <trip id="bus253" type="bus_bus" depart="1844.12" departLane="best" from="621599672" to="50022845#0"/>
+    <trip id="bus254" type="bus_bus" depart="1851.41" departLane="best" from="220443051#0" to="-264295423#2"/>
+    <trip id="bus255" type="bus_bus" depart="1858.70" departLane="best" from="-1021065122" to="90440022"/>
+    <trip id="bus256" type="bus_bus" depart="1865.99" departLane="best" from="-124069052#0" to="223503489"/>
+    <trip id="bus257" type="bus_bus" depart="1873.28" departLane="best" departSpeed="max" from="122093880" to="225372601#1"/>
+    <trip id="bus258" type="bus_bus" depart="1880.57" departLane="best" departSpeed="max" from="211131899" to="1305971331"/>
+    <trip id="bus259" type="bus_bus" depart="1887.86" departLane="best" from="-124315275#0" to="-223373178#2"/>
+    <trip id="bus260" type="bus_bus" depart="1895.15" departLane="best" departSpeed="max" from="211286257" to="-363294108#1"/>
+    <trip id="bus261" type="bus_bus" depart="1902.43" departLane="best" from="-124791426#4" to="120911193#0"/>
+    <trip id="bus262" type="bus_bus" depart="1909.72" departLane="best" from="123763301" to="-91662240#0"/>
+    <trip id="bus263" type="bus_bus" depart="1917.01" departLane="best" departSpeed="max" from="225372600#0" to="435469232"/>
+    <trip id="bus264" type="bus_bus" depart="1924.30" departLane="best" from="-220443052" to="-264295422#2"/>
+    <trip id="bus265" type="bus_bus" depart="1931.59" departLane="best" departSpeed="max" from="123765906" to="241094982#0"/>
+    <trip id="bus267" type="bus_bus" depart="1946.17" departLane="best" from="121977074" to="223503491"/>
+    <trip id="bus269" type="bus_bus" depart="1960.75" departLane="best" departSpeed="max" from="-318562473" to="-124791426#0"/>
+    <trip id="bus270" type="bus_bus" depart="1968.04" departLane="best" from="-220838227#0" to="-223505238#2"/>
+    <trip id="bus271" type="bus_bus" depart="1975.32" departLane="best" departSpeed="max" from="-220441575#1" to="-1021792418#1"/>
+    <trip id="bus272" type="bus_bus" depart="1982.61" departLane="best" from="123763320#1" to="-264295423#0"/>
+    <trip id="bus273" type="bus_bus" depart="1989.90" departLane="best" from="-90687322#0" to="123838922"/>
+    <trip id="bus274" type="bus_bus" depart="1997.19" departLane="best" departSpeed="max" from="211488874" to="-124791469#0"/>
+    <trip id="bus275" type="bus_bus" depart="2004.48" departLane="best" from="4383256" to="-120927403#10"/>
+    <trip id="bus276" type="bus_bus" depart="2011.77" departLane="best" from="4383257#5" to="124315273#1"/>
+    <trip id="bus277" type="bus_bus" depart="2019.06" departLane="best" from="902273715#2" to="120911193#5"/>
+    <trip id="bus278" type="bus_bus" depart="2026.35" departLane="best" from="322817262#1" to="90687311#2"/>
+    <trip id="bus279" type="bus_bus" depart="2033.64" departLane="best" from="-123835822#1" to="127572806"/>
+    <trip id="bus280" type="bus_bus" depart="2040.93" departLane="best" from="122359160#1" to="28173969#2"/>
+    <trip id="bus281" type="bus_bus" depart="2048.21" departLane="best" from="124314936" to="-336259831"/>
+    <trip id="bus282" type="bus_bus" depart="2055.50" departLane="best" from="91662240#0" to="124791455#1"/>
+    <trip id="bus283" type="bus_bus" depart="2062.79" departLane="best" from="26140814#0" to="124791451#1"/>
+    <trip id="bus284" type="bus_bus" depart="2070.08" departLane="best" from="264295423#2" to="223505238#0"/>
+    <trip id="bus285" type="bus_bus" depart="2077.37" departLane="best" departSpeed="max" from="123501714" to="1021792427"/>
+    <trip id="bus286" type="bus_bus" depart="2084.66" departLane="best" from="-1021065139" to="-435456049#1"/>
+    <trip id="bus287" type="bus_bus" depart="2091.95" departLane="best" from="-908371384#2" to="-345899016"/>
+    <trip id="bus288" type="bus_bus" depart="2099.24" departLane="best" from="127572808#0" to="124791454#4"/>
+    <trip id="bus289" type="bus_bus" depart="2106.53" departLane="best" from="224447238#1" to="123629260#0"/>
+    <trip id="bus290" type="bus_bus" depart="2113.82" departLane="best" departSpeed="max" from="-223373179" to="220838227#0"/>
+    <trip id="bus291" type="bus_bus" depart="2121.11" departLane="best" from="4383257#5" to="-144146449#0"/>
+    <trip id="bus292" type="bus_bus" depart="2128.39" departLane="best" from="209723891#2" to="-123836762#2"/>
+    <trip id="bus293" type="bus_bus" depart="2135.68" departLane="best" departSpeed="max" from="-100126746#3" to="1021792427"/>
+    <trip id="bus294" type="bus_bus" depart="2142.97" departLane="best" from="124791449#1" to="-318562476#1"/>
+    <trip id="bus295" type="bus_bus" depart="2150.26" departLane="best" departSpeed="max" from="-224380216" to="223373177#1"/>
+    <trip id="bus296" type="bus_bus" depart="2157.55" departLane="best" from="-220443052" to="-1021792433#1"/>
+    <trip id="bus297" type="bus_bus" depart="2164.84" departLane="best" from="211122060" to="-687904217#2"/>
+    <trip id="bus298" type="bus_bus" depart="2172.13" departLane="best" departSpeed="max" from="264295423#0" to="125668486#2"/>
+    <trip id="bus299" type="bus_bus" depart="2179.42" departLane="best" departSpeed="max" from="208606150" to="902273714"/>
+    <trip id="bus300" type="bus_bus" depart="2186.71" departLane="best" from="91662240#1" to="123763320#0"/>
+    <trip id="bus301" type="bus_bus" depart="2194.00" departLane="best" departSpeed="max" from="198179858" to="624135676"/>
+    <trip id="bus302" type="bus_bus" depart="2201.28" departLane="best" from="336253439#1" to="-123835822#1"/>
+    <trip id="bus303" type="bus_bus" depart="2208.57" departLane="best" from="-19846939#0" to="-400041042"/>
+    <trip id="bus304" type="bus_bus" depart="2215.86" departLane="best" from="225372600#4" to="124251380"/>
+    <trip id="bus305" type="bus_bus" depart="2223.15" departLane="best" from="-322817259#0" to="124791463#3"/>
+    <trip id="bus306" type="bus_bus" depart="2230.44" departLane="best" from="211122076" to="220842494#1"/>
+    <trip id="bus307" type="bus_bus" depart="2237.73" departLane="best" from="-122216954#1" to="-124069050#0"/>
+    <trip id="bus308" type="bus_bus" depart="2245.02" departLane="best" from="120927403#7" to="100126746#1"/>
+    <trip id="bus309" type="bus_bus" depart="2252.31" departLane="best" from="-442658519" to="-25776908#0"/>
+    <trip id="bus310" type="bus_bus" depart="2259.60" departLane="best" departSpeed="max" from="-124315274" to="90687311#1"/>
+    <trip id="bus311" type="bus_bus" depart="2266.89" departLane="best" from="-391378180" to="124315274"/>
+    <trip id="bus313" type="bus_bus" depart="2281.46" departLane="best" departSpeed="max" from="210640454" to="-262749458#0"/>
+    <trip id="bus314" type="bus_bus" depart="2288.75" departLane="best" from="-120927403#8" to="225372601#0"/>
+    <trip id="bus315" type="bus_bus" depart="2296.04" departLane="best" from="120911200#4" to="144146195#0"/>
+    <trip id="bus316" type="bus_bus" depart="2303.33" departLane="best" from="624135679" to="-210966363"/>
+    <trip id="bus317" type="bus_bus" depart="2310.62" departLane="best" from="124791430#1" to="127572810#1"/>
+    <trip id="bus318" type="bus_bus" depart="2317.91" departLane="best" from="122094166#2" to="124315275#1"/>
+    <trip id="bus319" type="bus_bus" depart="2325.20" departLane="best" from="624135674" to="477020306#0"/>
+    <trip id="bus320" type="bus_bus" depart="2332.49" departLane="best" from="-50022151#5" to="220838217"/>
+    <trip id="bus321" type="bus_bus" depart="2339.78" departLane="best" from="-322817259#0" to="90440010#4"/>
+    <trip id="bus322" type="bus_bus" depart="2347.06" departLane="best" from="-1113416658#0" to="-405707711#0"/>
+    <trip id="bus323" type="bus_bus" depart="2354.35" departLane="best" from="477020306#0" to="90687316#5"/>
+    <trip id="bus324" type="bus_bus" depart="2361.64" departLane="best" from="-90687320#1" to="122356888#1"/>
+    <trip id="bus325" type="bus_bus" depart="2368.93" departLane="best" from="-908371384#0" to="-198179860#0"/>
+    <trip id="bus326" type="bus_bus" depart="2376.22" departLane="best" from="123836762#1" to="90687324#0"/>
+    <trip id="bus327" type="bus_bus" depart="2383.51" departLane="best" departSpeed="max" from="-220730060#1" to="624135678"/>
+    <trip id="bus328" type="bus_bus" depart="2390.80" departLane="best" from="241094982#2" to="-125668486#3"/>
+    <trip id="bus329" type="bus_bus" depart="2398.09" departLane="best" from="256938612" to="-211488874"/>
+    <trip id="bus330" type="bus_bus" depart="2405.38" departLane="best" from="124069046#1" to="823337382"/>
+    <trip id="bus331" type="bus_bus" depart="2412.67" departLane="best" from="-124791455#1" to="90687320#0"/>
+    <trip id="bus332" type="bus_bus" depart="2419.96" departLane="best" departSpeed="max" from="124791469#0" to="-225372600#2"/>
+    <trip id="bus333" type="bus_bus" depart="2427.24" departLane="best" departSpeed="max" from="-162692186" to="-123835822#4"/>
+    <trip id="bus334" type="bus_bus" depart="2434.53" departLane="best" from="124069050#2" to="124315278"/>
+    <trip id="bus335" type="bus_bus" depart="2441.82" departLane="best" from="120911192" to="124791455#0"/>
+    <trip id="bus336" type="bus_bus" depart="2449.11" departLane="best" from="336259835#0" to="121977071#2"/>
+    <trip id="bus337" type="bus_bus" depart="2456.40" departLane="best" from="223092922#1" to="122356880"/>
+    <trip id="bus338" type="bus_bus" depart="2463.69" departLane="best" from="-296277071#1" to="-400041042"/>
+    <trip id="bus339" type="bus_bus" depart="2470.98" departLane="best" from="-90687324#4" to="22753837#1"/>
+    <trip id="bus340" type="bus_bus" depart="2478.27" departLane="best" from="124069050#0" to="90439994"/>
+    <trip id="bus341" type="bus_bus" depart="2485.56" departLane="best" from="624142049" to="122216954#2"/>
+    <trip id="bus342" type="bus_bus" depart="2492.85" departLane="best" from="-296277072" to="264295422#1"/>
+    <trip id="bus343" type="bus_bus" depart="2500.13" departLane="best" from="90687328#2" to="-902273715#1"/>
+    <trip id="bus344" type="bus_bus" depart="2507.42" departLane="best" from="122925394#0" to="322817262#1"/>
+    <trip id="bus345" type="bus_bus" depart="2514.71" departLane="best" departSpeed="max" from="-318562473" to="-324744066#0"/>
+    <trip id="bus347" type="bus_bus" depart="2529.29" departLane="best" from="122093884#1" to="-1304064418"/>
+    <trip id="bus348" type="bus_bus" depart="2536.58" departLane="best" from="-123835822#0" to="-50024616#4"/>
+    <trip id="bus349" type="bus_bus" depart="2543.87" departLane="best" from="124069050#1" to="123763314"/>
+    <trip id="bus350" type="bus_bus" depart="2551.16" departLane="best" departSpeed="max" from="-220730060#1" to="220842494#0"/>
+    <trip id="bus351" type="bus_bus" depart="2558.45" departLane="best" from="124786078" to="224656998#0"/>
+    <trip id="bus352" type="bus_bus" depart="2565.74" departLane="best" from="26253836#1" to="-122359160#0"/>
+    <trip id="bus353" type="bus_bus" depart="2573.02" departLane="best" departSpeed="max" from="225372600#0" to="223092922#0"/>
+    <trip id="bus354" type="bus_bus" depart="2580.31" departLane="best" from="318562476#1" to="-90440010#0"/>
+    <trip id="bus355" type="bus_bus" depart="2587.60" departLane="best" from="-122356885#1" to="322817262#1"/>
+    <trip id="bus356" type="bus_bus" depart="2594.89" departLane="best" from="90687324#5" to="120927403#8"/>
+    <trip id="bus357" type="bus_bus" depart="2602.18" departLane="best" from="120927403#3" to="124251380"/>
+    <trip id="bus358" type="bus_bus" depart="2609.47" departLane="best" from="124791439" to="-477020306#0"/>
+    <trip id="bus360" type="bus_bus" depart="2624.05" departLane="best" from="123629260#1" to="-1079775702"/>
+    <trip id="bus361" type="bus_bus" depart="2631.34" departLane="best" from="223503492" to="-90687320#1"/>
+    <trip id="bus362" type="bus_bus" depart="2638.63" departLane="best" from="19846881#2" to="-144084601#0"/>
+    <trip id="bus363" type="bus_bus" depart="2645.91" departLane="best" from="620698430" to="220838217"/>
+    <trip id="bus364" type="bus_bus" depart="2653.20" departLane="best" from="-198179860#0" to="407030638#1"/>
+    <trip id="bus365" type="bus_bus" depart="2660.49" departLane="best" from="405735638#3" to="-435456049#0"/>
+    <trip id="bus366" type="bus_bus" depart="2667.78" departLane="best" from="-90440012" to="-405735638#1"/>
+    <trip id="bus367" type="bus_bus" depart="2675.07" departLane="best" from="223373178#0" to="22753837#0"/>
+    <trip id="bus368" type="bus_bus" depart="2682.36" departLane="best" from="4383257#5" to="121977071#1"/>
+    <trip id="bus369" type="bus_bus" depart="2689.65" departLane="best" from="624135685" to="-91662240#1"/>
+    <trip id="bus370" type="bus_bus" depart="2696.94" departLane="best" from="225372600#1" to="100126746#3"/>
+    <trip id="bus371" type="bus_bus" depart="2704.23" departLane="best" from="-124791420#1" to="127572810#0"/>
+    <trip id="bus372" type="bus_bus" depart="2711.52" departLane="best" from="4383257#5" to="1021065123#1"/>
+    <trip id="bus373" type="bus_bus" depart="2718.80" departLane="best" departSpeed="max" from="211286280" to="623923590#0"/>
+    <trip id="bus374" type="bus_bus" depart="2726.09" departLane="best" from="324744066#1" to="-687904217#3"/>
+    <trip id="bus375" type="bus_bus" depart="2733.38" departLane="best" from="-1303126136#0" to="123421468#1"/>
+    <trip id="bus376" type="bus_bus" depart="2740.67" departLane="best" from="124315273#0" to="28173930"/>
+    <trip id="bus377" type="bus_bus" depart="2747.96" departLane="best" from="-208029828#1" to="124069046#1"/>
+    <trip id="bus378" type="bus_bus" depart="2755.25" departLane="best" from="4383257#2" to="124791464"/>
+    <trip id="bus379" type="bus_bus" depart="2762.54" departLane="best" from="225372600#5" to="-624135682#1"/>
+    <trip id="bus380" type="bus_bus" depart="2769.83" departLane="best" from="-127572810#0" to="1113416656"/>
+    <trip id="bus381" type="bus_bus" depart="2777.12" departLane="best" from="1020558267" to="-297136551"/>
+    <trip id="bus382" type="bus_bus" depart="2784.41" departLane="best" from="621603335" to="-211122060"/>
+    <trip id="bus383" type="bus_bus" depart="2791.70" departLane="best" departSpeed="max" from="-162692186" to="-1020558267"/>
+    <trip id="bus384" type="bus_bus" depart="2798.98" departLane="best" from="623917437" to="-124791426#3"/>
+    <trip id="bus385" type="bus_bus" depart="2806.27" departLane="best" from="1309015657#1" to="-908371384#2"/>
+    <trip id="bus386" type="bus_bus" depart="2813.56" departLane="best" from="-220842494#1" to="90440004"/>
+    <trip id="bus387" type="bus_bus" depart="2820.85" departLane="best" from="121977071#1" to="-225372600#0"/>
+    <trip id="bus388" type="bus_bus" depart="2828.14" departLane="best" from="124786078" to="124315274"/>
+    <trip id="bus390" type="bus_bus" depart="2842.72" departLane="best" from="-90687324#0" to="198179860#0"/>
+    <trip id="bus391" type="bus_bus" depart="2850.01" departLane="best" from="-296277071#2" to="124147926#0"/>
+    <trip id="bus392" type="bus_bus" depart="2857.30" departLane="best" departSpeed="max" from="211120073#0" to="224380216"/>
+    <trip id="bus393" type="bus_bus" depart="2864.59" departLane="best" from="-122356885#0" to="124791451#1"/>
+    <trip id="bus394" type="bus_bus" depart="2871.87" departLane="best" departSpeed="max" from="122356883" to="623923590#1"/>
+    <trip id="bus395" type="bus_bus" depart="2879.16" departLane="best" from="144146195#2" to="296277071#2"/>
+    <trip id="bus396" type="bus_bus" depart="2886.45" departLane="best" from="1308888866" to="124791469#1"/>
+    <trip id="bus397" type="bus_bus" depart="2893.74" departLane="best" from="210967187#1" to="223503489"/>
+    <trip id="bus398" type="bus_bus" depart="2901.03" departLane="best" from="-208029828#0" to="-40363110#1"/>
+    <trip id="bus399" type="bus_bus" depart="2908.32" departLane="best" from="-1304063812#1" to="623923590#0"/>
+    <trip id="bus400" type="bus_bus" depart="2915.61" departLane="best" from="144146449#1" to="400041049#1"/>
+    <trip id="bus401" type="bus_bus" depart="2922.90" departLane="best" from="1021065139" to="124315278"/>
+    <trip id="bus402" type="bus_bus" depart="2930.19" departLane="best" from="223505238#7" to="-124314936"/>
+    <trip id="bus403" type="bus_bus" depart="2937.48" departLane="best" from="-336259829" to="224656998#0"/>
+    <trip id="bus404" type="bus_bus" depart="2944.76" departLane="best" from="210967187#1" to="125668486#2"/>
+    <trip id="bus405" type="bus_bus" depart="2952.05" departLane="best" from="-123835822#1" to="90687316#6"/>
+    <trip id="bus406" type="bus_bus" depart="2959.34" departLane="best" from="123763301" to="-624135682#1"/>
+    <trip id="bus407" type="bus_bus" depart="2966.63" departLane="best" from="324744066#1" to="120911200#4"/>
+    <trip id="bus408" type="bus_bus" depart="2973.92" departLane="best" from="302746447#0" to="-224447238#2"/>
+    <trip id="bus409" type="bus_bus" depart="2981.21" departLane="best" from="90687316#1" to="-435456049#1"/>
+    <trip id="bus410" type="bus_bus" depart="2988.50" departLane="best" from="223503493#2" to="-90687324#4"/>
+    <trip id="bus411" type="bus_bus" depart="2995.79" departLane="best" from="-90687316#1" to="-297136551"/>
+    <trip id="bus412" type="bus_bus" depart="3003.08" departLane="best" from="-687904217#2" to="210967192"/>
+    <trip id="bus413" type="bus_bus" depart="3010.37" departLane="best" departSpeed="max" from="-1021065123#3" to="123629260#1"/>
+    <trip id="bus414" type="bus_bus" depart="3017.65" departLane="best" from="-124791434" to="224656998#0"/>
+    <trip id="bus415" type="bus_bus" depart="3024.94" departLane="best" departSpeed="max" from="-1113416658#1" to="50024616#2"/>
+    <trip id="bus416" type="bus_bus" depart="3032.23" departLane="best" departSpeed="max" from="124251377" to="624135685"/>
+    <trip id="bus417" type="bus_bus" depart="3039.52" departLane="best" departSpeed="max" from="-223503491" to="-123629267#0"/>
+    <trip id="bus418" type="bus_bus" depart="3046.81" departLane="best" from="324744066#0" to="-624135677"/>
+    <trip id="bus419" type="bus_bus" depart="3054.10" departLane="best" from="-127572807#1" to="90440017#0"/>
+    <trip id="bus420" type="bus_bus" depart="3061.39" departLane="best" from="40363205#1" to="-120927403#4"/>
+    <trip id="bus421" type="bus_bus" depart="3068.68" departLane="best" from="209723891#2" to="224247856"/>
+    <trip id="bus422" type="bus_bus" depart="3075.97" departLane="best" from="-224656998#0" to="-144084601#0"/>
+    <trip id="bus423" type="bus_bus" depart="3083.26" departLane="best" from="90687328#2" to="-124791425#0"/>
+    <trip id="bus424" type="bus_bus" depart="3090.54" departLane="best" from="-122093884#1" to="-90687316#7"/>
+    <trip id="bus425" type="bus_bus" depart="3097.83" departLane="best" from="90440029" to="-120927403#6"/>
+    <trip id="bus426" type="bus_bus" depart="3105.12" departLane="best" from="833673941#1" to="1021065123#0"/>
+    <trip id="bus427" type="bus_bus" depart="3112.41" departLane="best" from="90440027" to="-407030640#0"/>
+    <trip id="bus429" type="bus_bus" depart="3126.99" departLane="best" from="123838922" to="90687324#0"/>
+    <trip id="bus430" type="bus_bus" depart="3134.28" departLane="best" from="-621601754#1" to="90687309"/>
+    <trip id="bus431" type="bus_bus" depart="3141.57" departLane="best" departSpeed="max" from="-220730061" to="124791463#0"/>
+    <trip id="bus432" type="bus_bus" depart="3148.86" departLane="best" from="405708376" to="-1021792433#2"/>
+    <trip id="bus433" type="bus_bus" depart="3156.15" departLane="best" departSpeed="max" from="208606150" to="1304511613"/>
+    <trip id="bus434" type="bus_bus" depart="3163.44" departLane="best" from="124791454#1" to="-120908000#1"/>
+    <trip id="bus435" type="bus_bus" depart="3170.72" departLane="best" from="264295422#2" to="22753837#0"/>
+    <trip id="bus436" type="bus_bus" depart="3178.01" departLane="best" from="-124791463#1" to="124147926#1"/>
+    <trip id="bus437" type="bus_bus" depart="3185.30" departLane="best" from="-123629264#0" to="241094983"/>
+    <trip id="bus438" type="bus_bus" depart="3192.59" departLane="best" departSpeed="max" from="-223373179" to="-220842494#2"/>
+    <trip id="bus439" type="bus_bus" depart="3199.88" departLane="best" from="4383257#1" to="-435447239"/>
+    <trip id="bus440" type="bus_bus" depart="3207.17" departLane="best" from="-1304063812#0" to="623917437"/>
+    <trip id="bus441" type="bus_bus" depart="3214.46" departLane="best" departSpeed="max" from="-100126746#3" to="435437595"/>
+    <trip id="bus442" type="bus_bus" depart="3221.75" departLane="best" from="-127572810#2" to="-124791472"/>
+    <trip id="bus443" type="bus_bus" depart="3229.04" departLane="best" from="-26140764" to="-209301278"/>
+    <trip id="bus445" type="bus_bus" depart="3243.61" departLane="best" from="-1021065139" to="264295422#1"/>
+    <trip id="bus446" type="bus_bus" depart="3250.90" departLane="best" from="225372600#1" to="-407030640#0"/>
+    <trip id="bus449" type="bus_bus" depart="3272.77" departLane="best" departSpeed="max" from="225372600#0" to="120911193#3"/>
+    <trip id="bus450" type="bus_bus" depart="3280.06" departLane="best" from="26253899#1" to="122356885#2"/>
+    <trip id="bus451" type="bus_bus" depart="3287.35" departLane="best" from="124791438" to="122094166#0"/>
+    <trip id="bus452" type="bus_bus" depart="3294.64" departLane="best" from="-90440010#2" to="-122359160#0"/>
+    <trip id="bus453" type="bus_bus" depart="3301.93" departLane="best" departSpeed="max" from="262749458#0" to="4383257#5"/>
+    <trip id="bus454" type="bus_bus" depart="3309.22" departLane="best" departSpeed="max" from="123501714" to="1101517553"/>
+    <trip id="bus455" type="bus_bus" depart="3316.50" departLane="best" from="120927403#4" to="90687311#3"/>
+    <trip id="bus456" type="bus_bus" depart="3323.79" departLane="best" from="623923590#1" to="-123835822#4"/>
+    <trip id="bus457" type="bus_bus" depart="3331.08" departLane="best" from="-123421466" to="-264295423#1"/>
+    <trip id="bus458" type="bus_bus" depart="3338.37" departLane="best" from="1304511613" to="123835822#1"/>
+    <trip id="bus459" type="bus_bus" depart="3345.66" departLane="best" from="123763301" to="-1021792433#1"/>
+    <trip id="bus460" type="bus_bus" depart="3352.95" departLane="best" from="220443051#1" to="407030639#1"/>
+    <trip id="bus461" type="bus_bus" depart="3360.24" departLane="best" departSpeed="max" from="198180204" to="26140764"/>
+    <trip id="bus462" type="bus_bus" depart="3367.53" departLane="best" from="-223373180#0" to="220842494#0"/>
+    <trip id="bus463" type="bus_bus" depart="3374.82" departLane="best" from="1101517552" to="223505238#5"/>
+    <trip id="bus464" type="bus_bus" depart="3382.11" departLane="best" from="620698430" to="1021792432"/>
+    <trip id="bus465" type="bus_bus" depart="3389.39" departLane="best" from="-90687331#1" to="-124791420#0"/>
+    <trip id="bus466" type="bus_bus" depart="3396.68" departLane="best" from="973340357#1" to="-19846939#1"/>
+    <trip id="bus467" type="bus_bus" depart="3403.97" departLane="best" from="-90439999" to="1309015657#0"/>
+    <trip id="bus468" type="bus_bus" depart="3411.26" departLane="best" from="620698426#1" to="123763314"/>
+    <trip id="bus469" type="bus_bus" depart="3418.55" departLane="best" from="336259831" to="124315278"/>
+    <trip id="bus470" type="bus_bus" depart="3425.84" departLane="best" from="-124786080" to="223532549#0"/>
+    <trip id="bus471" type="bus_bus" depart="3433.13" departLane="best" from="318562476#3" to="123839610"/>
+    <trip id="bus472" type="bus_bus" depart="3440.42" departLane="best" from="50022151#5" to="124791463#0"/>
+    <trip id="bus473" type="bus_bus" depart="3447.71" departLane="best" from="225372601#0" to="4383257#6"/>
+    <trip id="bus474" type="bus_bus" depart="3455.00" departLane="best" from="-223373180#0" to="90687316#3"/>
+    <trip id="bus475" type="bus_bus" depart="3462.29" departLane="best" from="124791455#1" to="-621600962#0"/>
+    <trip id="bus476" type="bus_bus" depart="3469.57" departLane="best" departSpeed="max" from="124791425#0" to="-220838228"/>
+    <trip id="bus477" type="bus_bus" depart="3476.86" departLane="best" from="19846939#1" to="-223503494"/>
+    <trip id="bus478" type="bus_bus" depart="3484.15" departLane="best" from="687904217#4" to="241094982#0"/>
+    <trip id="bus479" type="bus_bus" depart="3491.44" departLane="best" from="-124791420#0" to="303049464"/>
+    <trip id="bus480" type="bus_bus" depart="3498.73" departLane="best" from="40363258#1" to="90687322#0"/>
+    <trip id="bus481" type="bus_bus" depart="3506.02" departLane="best" from="-322817259#1" to="124791462"/>
+    <trip id="bus483" type="bus_bus" depart="3520.60" departLane="best" from="687904217#3" to="336259835#0"/>
+    <trip id="bus484" type="bus_bus" depart="3527.89" departLane="best" from="-264295422#1" to="-210640454"/>
+    <trip id="bus485" type="bus_bus" depart="3535.18" departLane="best" from="-220443052" to="-400041049#1"/>
+    <trip id="bus486" type="bus_bus" depart="3542.46" departLane="best" from="620706277" to="-100126749#2"/>
+    <trip id="bus487" type="bus_bus" depart="3549.75" departLane="best" from="1304511613" to="-120927403#3"/>
+    <trip id="bus488" type="bus_bus" depart="3557.04" departLane="best" from="225372600#1" to="220842494#0"/>
+    <trip id="bus489" type="bus_bus" depart="3564.33" departLane="best" departSpeed="max" from="-90687331#4" to="-50022151#6"/>
+    <trip id="bus490" type="bus_bus" depart="3571.62" departLane="best" from="-833673941#0" to="223503490"/>
+    <trip id="bus491" type="bus_bus" depart="3578.91" departLane="best" from="26253836#2" to="124251376#1"/>
+    <trip id="bus493" type="bus_bus" depart="3593.49" departLane="best" from="144146449#1" to="124791463#4"/>
+</routes>

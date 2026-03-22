@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-08-21 11:37:46 by Eclipse SUMO netconvert Version 1.20.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}/data/typemap/osmNetconvert.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertUrbanDe.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertPedestrians.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertBicycle.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertAerialway.typ.xml"/>
+        <osm-files value="osm_bbox.osm.xml.gz"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+        <ptstop-output value="osm_stops.add.xml"/>
+        <ptline-output value="osm_ptlines.xml"/>
+    </output>
+
+    <projection>
+        <proj value="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+    <pedestrian>
+        <crossings.guess value="true"/>
+    </pedestrian>
+
+    <railway>
+        <railway.topology.repair value="true"/>
+    </railway>
+
+    <formats>
+        <osm.bike-access value="true"/>
+        <osm.sidewalks value="true"/>
+    </formats>
+
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-1065129595" name="Egervár" lane="-158035379#1_0" startPos="0.00" endPos="200.00" friendlyPos="true">
+        <access lane="-405708375_0" pos="0.00" length="94.71" friendlyPos="1"/>
+        <access lane="1210605646#2_0" pos="91.71" length="125.59" friendlyPos="1"/>
+        <access lane="1210605647#1_0" pos="12.52" length="181.67" friendlyPos="1"/>
+        <access lane="1210605650#3_0" pos="107.80" length="77.21" friendlyPos="1"/>
+        <access lane="405708375_0" pos="13.22" length="90.82" friendlyPos="1"/>
+    </busStop>
+    <busStop id="1065129595" name="Egervár" lane="158035379#1_0" startPos="210.65" endPos="410.65" friendlyPos="true">
+        <access lane="-405708375_0" pos="0.00" length="94.71" friendlyPos="1"/>
+        <access lane="1210605646#2_0" pos="91.71" length="125.59" friendlyPos="1"/>
+        <access lane="1210605647#1_0" pos="12.52" length="181.67" friendlyPos="1"/>
+        <access lane="1210605650#3_0" pos="107.80" length="77.21" friendlyPos="1"/>
+        <access lane="405708375_0" pos="13.22" length="90.82" friendlyPos="1"/>
+    </busStop>
+</additional>

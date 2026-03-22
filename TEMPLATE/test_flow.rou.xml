@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!--Egy járműtípus definíciója-->
+    <vType id="car" accel="1.0" decel="3.0" sigma="0.5" length="5" maxSpeed="55"/>
+
+    <!--Milyen útvonalon közlekedik-->
+    <route id="west_to_east" edges="E0 -E2 E1"/>
+
+    <!--Egy folyamot hozok létre, a szimuláció 50-300 mp-je között spawnoljon le 150 járművet-->
+    <flow id="car_flow" color="1, 0, 0" begin="50" end="300" number="150" route="west_to_east"/>
+</routes>

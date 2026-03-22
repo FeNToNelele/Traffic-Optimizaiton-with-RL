@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-08-09 16:52:04 by Eclipse SUMO netedit Version 1.20.0
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!--Egy járműtípus definíciója-->
+    <vType id="car" accel="1.0" decel="3.0" sigma="0.5" length="5" maxSpeed="55"/>
+
+    <!--Milyen útvonalon közlekedik-->
+    <route id="west_to_east" edges="E0 -E2 E1"/>
+    <route id="west_to_n1" edges="E0 -E3"/>
+    <route id="west_to_n2" edges="E0 -E2 E4"/>
+    <route id="west_to_s1" edges="E0 E6"/>
+    <route id="west_to_s2" edges="E0 -E2 E5"/>
+    <route id="east_to_west" edges="-E1 E2 -E0"/>
+    <route id="east_to_n2" edges="-E1 E4"/>
+    <route id="east_to_n1" edges="-E1 E2 -E3"/>
+    <route id="east_to_s2" edges="-E1 E5"/>
+    <route id="east_to_s1" edges="-E1 E2 E6"/>
+    <route id="n1_to_s2" edges="E3 -E2 E5"/>
+
+    <!--Egy folyamot hozok létre, a szimuláció 50-300 mp-je között spawnoljon le 150 járművet-->
+    <flow id="flow_wte" color="yellow" begin="10" end="300" number="150" route="west_to_east"/>
+    <flow id="flow_etw" color="yellow" begin="12" end="300" number="140" route="east_to_west"/>
+    
+    <flow id="flow_wtn1" color="blue" begin="15" end="300" number="20" route="west_to_n1"/>
+    <flow id="flow_etn2" color="blue" begin="15" end="30" number="42" route="east_to_n2"/>
+
+    <flow id="flow_wtn2" color="blue" begin="20" end="300" number="13" route="west_to_n2"/>
+    <flow id="flow_etn1" color="blue" begin="20" end="300" number="140" route="east_to_n1"/>
+
+    <flow id="flow_wts1" color="green" begin="22" end="300" number="13" route="west_to_s1"/>
+    <flow id="flow_ets2" color="green" begin="22" end="500" number="6" route="east_to_s2"/>
+    
+    <flow id="flow_n1ts2" color="orange" begin="50" end="300" number="95" route="n1_to_s2"/>
+
+    <flow id="flow_ets1" color="green" begin="79" end="300" number="6" route="east_to_s2"/>
+    <flow id="flow_wts2" color="green" begin="80" end="500" number="33" route="west_to_s2"/>
+</routes>
