@@ -1,0 +1,18 @@
+# Local environments and caches
+venv/
+_dependencies/
+__pycache__/
+*.pyc
+
+# Secrets (API keys go here, never into git)
+.env
+
+# Generated output
+outputs/
+.hallmark/
+
+# Collected traffic readings (provider terms limit redistribution)
+data/traffic/
+
+# Raw OpenStreetMap downloads (large, re-downloadable)
+maps/*/area.osm.xml

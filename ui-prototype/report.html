@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Lampion: jelentés</title>
+<meta name="claude:search" content="A browser prototype of Project Lampion, a traffic-signal planning tool built on the SUMO simulator. Click an intersection of a city network, edit how many vehicles arrive from each street, and see a proposed signal plan and the expected waiting times update at once, then open a short report. Dark instrument-panel look, Hungarian or English interface. Similar to a traffic engineering workbench or signal timing calculator.">
+<meta name="description" content="Csomópontok forgalma, jelzőterve és várható várakozása.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomhoz</a>
+<header class="topbar">
+  <a class="wordmark" href="./index.html" aria-label="Project Lampion">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lamp-body" d="M9 3h6l2 4v8a5 5 0 0 1-10 0V7z"></path><circle class="lamp-light" cx="12" cy="12" r="2.6"></circle><path class="lamp-body" d="M12 1v2M10 21h4"></path></svg>
+    Lampion
+  </a>
+  <nav aria-label="Navigáció" data-i18n-aria="navLabel">
+    <ul class="nav">
+      <li><a href="./index.html" data-i18n="navBench">Munkaasztal</a></li>
+      <li><a href="./import.html" data-i18n="navImport">Import</a></li>
+      <li><a href="./report.html" aria-current="page" data-i18n="navReport">Jelentés</a></li>
+    </ul>
+  </nav>
+  <span class="topbar__spacer"></span>
+  <span class="project">Eger</span>
+  <fieldset class="seg" data-lang-switch>
+    <legend data-i18n="langLabel">Nyelv</legend>
+    <input type="radio" name="lang" id="lang-hu" value="hu" checked><label for="lang-hu">HU</label>
+    <input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">EN</label>
+  </fieldset>
+</header>
+
+<main id="main" class="doc" data-report>
+  <header class="doc__head">
+    <h1><span data-i18n="repTitle">Jelzőterv-javaslat</span></h1>
+    <p class="lead" data-out="rName"></p>
+    <dl class="doc__meta">
+      <div><dt data-i18n="repStatus">Tervezet</dt><dd><span class="chip chip--estimate" data-i18n="chipModel">Becsült: meglévő modell</span></dd></div>
+    </dl>
+    <div class="trust" data-needs-plan>
+      <div><b data-out="kCycle"></b><span data-i18n="kCycle">Ciklus</span></div>
+      <div><b data-out="kDelay"></b><span data-i18n="kDelay">Várakozás</span></div>
+    </div>
+    <p class="notice" data-no-plan hidden><span data-i18n="noPlanRep">Ennek a csomópontnak nincs jelzőterve a modellben.</span></p>
+    <div class="doc__actions">
+      <button class="btn btn--primary" type="button" data-i18n="exportPdf">PDF</button>
+      <button class="btn" type="button" data-i18n="shareLink">Link másolása</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-changes" data-needs-plan>
+    <h2 id="h-changes" data-i18n="repChanges">Változások</h2>
+    <table>
+      <thead><tr><th scope="col" data-i18n="thPhase">Fázis</th><th scope="col" class="num" data-i18n="thNow">Jelenlegi</th><th scope="col" class="num" data-i18n="thNew">Javaslat</th><th scope="col" class="num" data-i18n="thDiff">Változás</th></tr></thead>
+      <tbody data-changes></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-impact" data-needs-plan>
+    <h2 id="h-impact" data-i18n="repImpact">Hatás</h2>
+    <table>
+      <thead><tr><th scope="col" data-i18n="thArm">Irány</th><th scope="col" class="num" data-i18n="thNow">Jelenlegi</th><th scope="col" class="num" data-i18n="thNew">Javaslat</th></tr></thead>
+      <tbody data-impact></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-trust">
+    <h2 id="h-trust" data-i18n="repTrust">Megbízhatóság</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row" data-i18n="trVol">Mért forgalom</th><td><span class="chip chip--estimate" data-i18n="trVolV">nincs, modellbecslés</span></td></tr>
+        <tr><th scope="row" data-i18n="trPlan">Jelzőterv</th><td><span class="chip" data-i18n="trPlanV">a meglévő modellből</span></td></tr>
+        <tr><th scope="row" data-i18n="trSim">Szimuláció</th><td><span class="chip chip--estimate" data-i18n="trSimV">nem futott</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-method">
+    <h2 id="h-method" data-i18n="repMethod">Számítási mód</h2>
+    <ul class="steps-list">
+      <li data-i18n="meth1">Webster-képlet: ciklusidő és zöldidő-elosztás az irányok terheléséből.</li>
+      <li data-i18n="meth2">Finomhangolás pár másodperces lépésekben, amíg az átlagos várakozás csökken; sosem rosszabb a jelenleginél.</li>
+      <li data-i18n="meth3">Várakozás járművenként: Webster késleltetési képlete. A SUMO-szimuláció járművenként ellenőrzi.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-next">
+    <h2 id="h-next" data-i18n="repNext">Teendők</h2>
+    <ol class="steps-list">
+      <li data-i18n="next1">Videós számlálás ennél a csomópontnál, reggeli csúcs, 15 perc.</li>
+      <li data-i18n="next2">Élő sebességek a TomTomtól egy hétig az irányokon.</li>
+      <li data-i18n="next3">Jelenlegi jelzőtervek a várostól, közérdekű adatigényléssel.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "26748811",
+  "name": "Deák Ferenc utca / Hatvani kapu tér / Klapka György utca",
+  "lat": 47.897309,
+  "lon": 20.374739,
+  "approaches": [
+   {
+    "edge": "-1021065122",
+    "street": "Hatvani kapu tér",
+    "lanes": 1,
+    "segment": "26748811:-1021065122"
+   },
+   {
+    "edge": "-123629267#1",
+    "street": "Hatvani kapu tér",
+    "lanes": 2,
+    "segment": "26748811:-123629267#1"
+   },
+   {
+    "edge": "1347346472",
+    "street": "Deák Ferenc utca",
+    "lanes": 2,
+    "segment": "26748811:1347346472"
+   },
+   {
+    "edge": "50022151#7",
+    "street": "Klapka György utca",
+    "lanes": 1,
+    "segment": "26748811:50022151#7"
+   }
+  ]
+ },
+ {
+  "id": "GS_cluster_14400773260_5872190570",
+  "name": "Kracker János utca / Törvényház utca",
+  "lat": 47.899083,
+  "lon": 20.369282,
+  "approaches": [
+   {
+    "edge": "-123421466#2",
+    "street": "Kracker János utca",
+    "lanes": 1,
+    "segment": "GS_cluster_14400773260_5872190570:-123421466#2"
+   },
+   {
+    "edge": "120926487",
+    "street": "Törvényház utca",
+    "lanes": 2,
+    "segment": "GS_cluster_14400773260_5872190570:120926487"
+   },
+   {
+    "edge": "623916402#0",
+    "street": "Törvényház utca",
+    "lanes": 2,
+    "segment": "GS_cluster_14400773260_5872190570:623916402#0"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1157442180_14400773264_14400773265_14400773266_#4more",
+  "name": "Dr. Nagy János utca / Vörösmarty Mihály utca",
+  "lat": 47.901133,
+  "lon": 20.366941,
+  "approaches": [
+   {
+    "edge": "-1582515054#0",
+    "street": "Dr. Nagy János utca",
+    "lanes": 1,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:-1582515054#0"
+   },
+   {
+    "edge": "-624135686#1",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:-624135686#1"
+   },
+   {
+    "edge": "624135685#0",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 3,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:624135685#0"
+   }
+  ]
+ },
+ {
+  "id": "287530704",
+  "name": "Petőfi Sándor utca / Vörösmarty Mihály utca",
+  "lat": 47.899402,
+  "lon": 20.367302,
+  "approaches": [
+   {
+    "edge": "-26254500#2",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 4,
+    "segment": "287530704:-26254500#2"
+   },
+   {
+    "edge": "26153999#0",
+    "street": "Petőfi Sándor utca",
+    "lanes": 1,
+    "segment": "287530704:26153999#0"
+   },
+   {
+    "edge": "623917437",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "287530704:623917437"
+   }
+  ]
+ },
+ {
+  "id": "2323963961",
+  "name": "Gárdonyi Géza utca / Vécseyvölgy utca",
+  "lat": 47.907876,
+  "lon": 20.380867,
+  "approaches": [
+   {
+    "edge": "-40363110#0",
+    "street": "Gárdonyi Géza utca",
+    "lanes": 1,
+    "segment": "2323963961:-40363110#0"
+   },
+   {
+    "edge": "-91662240",
+    "street": "Vécseyvölgy utca",
+    "lanes": 1,
+    "segment": "2323963961:-91662240"
+   },
+   {
+    "edge": "297038806#4",
+    "street": "Vécseyvölgy utca",
+    "lanes": 1,
+    "segment": "2323963961:297038806#4"
+   }
+  ]
+ },
+ {
+  "id": "286405348",
+  "name": "Sertekapu utca / Vörösmarty Mihály utca",
+  "lat": 47.905205,
+  "lon": 20.36643,
+  "approaches": [
+   {
+    "edge": "-621601754#1",
+    "street": "Sertekapu utca",
+    "lanes": 1,
+    "segment": "286405348:-621601754#1"
+   },
+   {
+    "edge": "-624135691",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "286405348:-624135691"
+   },
+   {
+    "edge": "124786078",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "286405348:124786078"
+   },
+   {
+    "edge": "26154003#3",
+    "street": "Sertekapu utca",
+    "lanes": 1,
+    "segment": "286405348:26154003#3"
+   }
+  ]
+ },
+ {
+  "id": "GS_14400773270",
+  "name": "Rózsa Károly utca / Vörösmarty Mihály utca",
+  "lat": 47.902078,
+  "lon": 20.366725,
+  "approaches": [
+   {
+    "edge": "-624135688#2",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_14400773270:-624135688#2"
+   },
+   {
+    "edge": "1582700469#0",
+    "street": "Rózsa Károly utca",
+    "lanes": 1,
+    "segment": "GS_14400773270:1582700469#0"
+   },
+   {
+    "edge": "623918128",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_14400773270:623918128"
+   }
+  ]
+ },
+ {
+  "id": "GS_247758787",
+  "name": "Csiky Sándor utca / Vörösmarty Mihály utca",
+  "lat": 47.903437,
+  "lon": 20.366602,
+  "approaches": [
+   {
+    "edge": "-624135689",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_247758787:-624135689"
+   },
+   {
+    "edge": "123421469#0",
+    "street": "Csiky Sándor utca",
+    "lanes": 1,
+    "segment": "GS_247758787:123421469#0"
+   },
+   {
+    "edge": "621605913#0",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_247758787:621605913#0"
+   }
+  ]
+ }
+]

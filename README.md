@@ -1,30 +1,60 @@
-# Traffic Optimization with Reinfrocement Learning
+# Project Lampion
 
-## HU 🔴⚪🟢
-Ez a projekt megerősítéses tanulás segítségével javít jelzőlámpák időzítésének programozásában.
+## HU
 
-Használt eszközök:
-- [SUMO](https://eclipse.dev/sumo/)
-- [SUMO-RL](https://github.com/LucasAlegre/sumo-rl) (köszönet: [Lucas Alegre](https://github.com/LucasAlegre))
-- [Flet](https://flet.dev/)
+Jelzőlámpa-időzítő eszköz [SUMO](https://eclipse.dev/sumo/) alapon.
 
-Funkciók:
-- Megerősítéses tanulás futtatása tetszőleges SUMO térképen
-- A legjobb konfiguráció automatikus mentése
-- Grafikus felület az egyszerűbb használatért
-- Inference futtatása
+- OpenStreetMap-térkép importálása
+- Egy-egy kereszteződés forgalmának átírása, és a következmények megnézése
+- Jelzőterv-javaslat, ami megmutatja, miből és hogyan számolt
+- Forgalmi adat automatikusan, két független forrásból (TomTom, HERE)
 
-## EN 🔴🔵⚪
+A korábbi, megerősítéses tanulásra épülő változat a `legacy-rl` ágon és az `rl-final` címkén érhető el.
 
-This project uses reinforcement learning to improve timings of traffic lights.
+## EN
 
-Used tools:
-- [SUMO](https://eclipse.dev/sumo/)
-- [SUMO-RL](https://github.com/LucasAlegre/sumo-rl) (thanks to: [Lucas Alegre](https://github.com/LucasAlegre))
-- [Flet](https://flet.dev/)
+Traffic signal timing tool built on [SUMO](https://eclipse.dev/sumo/).
 
-Features:
-- Run reinforcement learning on any SUMO map
-- Automatic saving of the best configuration
-- GUI for ease of use
-- Tool for running inference
+- Import OpenStreetMap maps
+- Edit traffic at an intersection and see the consequences
+- Signal plan proposals that show their data and calculation method
+- Traffic data collected automatically from two independent sources (TomTom, HERE)
+
+The earlier reinforcement-learning version lives on the `legacy-rl` branch and the `rl-final` tag.
+
+## Traffic data
+
+Put the API keys into `.env` in the project root (never committed):
+
+```
+TOMTOM_API_KEY=...
+HERE_API_KEY=...
+```
+
+Then collect once, or keep collecting every hour (26 Eger points hourly fit the free TomTom quota; every 15 minutes would not):
+
+```
+python -m lampion.traffic
+python -m lampion.traffic --every 60
+```
+
+Measurement points come from the map import; readings go to `data/traffic/<date>.csv`.
+
+## Map import
+
+Download an area from OpenStreetMap and build the SUMO network, the list of signalised junctions and their measurement points (`south,west,north,east`):
+
+```
+python -m lampion.osm_import eger-center --bbox 47.8966,20.3627,47.9134,20.3871
+```
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `lampion/` | Application code |
+| `maps/` | SUMO networks (Eger variants; old ones in `maps/_obsolete/`) |
+| `flow_generator/` | Traffic flow tables (CSV) |
+| `tools/` | Helper scripts, e.g. `export_ui_model.py` |
+| `ui-prototype/` | Clickable UI prototype (static HTML) |
+| `PRODUCT.md` | Product goals, users, principles |

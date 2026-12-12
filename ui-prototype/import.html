@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Lampion: import</title>
+<meta name="claude:search" content="A browser prototype of Project Lampion, a traffic-signal planning tool built on the SUMO simulator. Click an intersection of a city network, edit how many vehicles arrive from each street, and see a proposed signal plan and the expected waiting times update at once, then open a short report. Dark instrument-panel look, Hungarian or English interface. Similar to a traffic engineering workbench or signal timing calculator.">
+<meta name="description" content="Csomópontok forgalma, jelzőterve és várható várakozása.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomhoz</a>
+<header class="topbar">
+  <a class="wordmark" href="./index.html" aria-label="Project Lampion">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lamp-body" d="M9 3h6l2 4v8a5 5 0 0 1-10 0V7z"></path><circle class="lamp-light" cx="12" cy="12" r="2.6"></circle><path class="lamp-body" d="M12 1v2M10 21h4"></path></svg>
+    Lampion
+  </a>
+  <nav aria-label="Navigáció" data-i18n-aria="navLabel">
+    <ul class="nav">
+      <li><a href="./index.html" data-i18n="navBench">Munkaasztal</a></li>
+      <li><a href="./import.html" aria-current="page" data-i18n="navImport">Import</a></li>
+      <li><a href="./report.html" data-i18n="navReport">Jelentés</a></li>
+    </ul>
+  </nav>
+  <span class="topbar__spacer"></span>
+  <span class="project">Eger</span>
+  <fieldset class="seg" data-lang-switch>
+    <legend data-i18n="langLabel">Nyelv</legend>
+    <input type="radio" name="lang" id="lang-hu" value="hu" checked><label for="lang-hu">HU</label>
+    <input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">EN</label>
+  </fieldset>
+</header>
+
+<main id="main" class="page">
+  <h1 data-i18n="impTitle">Import</h1>
+  <ol class="steps" aria-label="Lépések">
+    <li class="is-done" data-i18n="stArea">Terület</li>
+    <li aria-current="step" data-i18n="stTraffic">Forgalom</li>
+    <li data-i18n="stLights">Lámpák</li>
+    <li data-i18n="stCheck">Ellenőrzés</li>
+  </ol>
+  <div class="split">
+    <section class="panel" aria-labelledby="area-title">
+      <div class="panel__body" style="display:grid;gap:var(--space-sm)">
+        <h2 id="area-title" style="font-size:var(--text-title)" data-i18n="stArea">Terület</h2>
+        <div class="searchrow">
+          <label class="field" for="place"><span data-i18n="search">Hely</span><input id="place" name="place" type="search" autocomplete="off" value="Eger"></label>
+          <button class="btn" type="button" data-i18n="searchBtn">Keresés</button>
+        </div>
+        <div class="map map--select">
+          <svg viewBox="0 0 760 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="OpenStreetMap">
+            <g class="block"><rect x="40" y="40" width="160" height="110"></rect><rect x="240" y="60" width="200" height="90"></rect><rect x="480" y="40" width="230" height="130"></rect><rect x="40" y="200" width="200" height="140"></rect><rect x="280" y="200" width="170" height="150"></rect><rect x="490" y="220" width="220" height="120"></rect></g>
+            <path class="road road--free" stroke-width="9" d="M0 180 L760 170"></path><path class="road road--free" stroke-width="7" d="M220 0 L230 520"></path><path class="road road--free" stroke-width="9" d="M465 0 L470 520"></path><path class="road road--free" stroke-width="6" d="M0 370 L760 365"></path>
+            <rect class="area" x="170" y="110" width="360" height="300"></rect>
+            <rect class="handle" x="163" y="103" width="14" height="14"></rect><rect class="handle" x="523" y="103" width="14" height="14"></rect><rect class="handle" x="163" y="403" width="14" height="14"></rect><rect class="handle" x="523" y="403" width="14" height="14"></rect>
+          </svg>
+          <span class="map__credit">© OpenStreetMap</span>
+        </div>
+        <dl class="mapfacts">
+          <div><dt data-i18n="factLights">Lámpák</dt><dd class="fig">4</dd></div>
+          <div><dt data-i18n="factRoads">Utak</dt><dd class="fig">12</dd></div>
+        </dl>
+        <fieldset class="checks">
+          <legend data-i18n="include">Tartalmazza</legend>
+          <label><input type="checkbox" name="peds" checked> <span data-i18n="incPeds">Gyalogosok</span></label>
+          <label><input type="checkbox" name="bus" checked> <span data-i18n="incBus">Buszok</span></label>
+          <label><input type="checkbox" name="bikes"> <span data-i18n="incBikes">Kerékpárosok</span></label>
+        </fieldset>
+      </div>
+    </section>
+    <div style="display:grid;gap:var(--space-md)">
+      <section class="panel" aria-labelledby="src-title">
+        <div class="panel__body">
+          <h2 id="src-title" style="font-size:var(--text-title)" data-i18n="srcTitle">Források</h2>
+          <ul class="sources">
+            <li><h3 data-i18n="s1t">TomTom élő sebesség</h3><p data-i18n="s1p">Sebesség és megbízhatóság útszakaszonként. Havi 20 000 lekérdezés ingyen.</p><div class="src-meta"><span class="chip chip--edited" data-i18n="tBest">ajánlott</span><span class="chip chip--measured" data-i18n="tSpeed">sebesség</span><span class="chip" data-i18n="tLive">élő</span></div><button class="btn btn--primary" type="button" data-i18n="s1b">API-kulcs</button></li>
+            <li><h3 data-i18n="s2t">Videós számlálás</h3><p data-i18n="s2p">Járművek és kanyarodások csomópontonként. Az egyetlen ingyenes forgalomnagyság-forrás.</p><div class="src-meta"><span class="chip chip--measured" data-i18n="tVol">forgalom</span></div><button class="btn" type="button" data-i18n="s2b">Feltöltés</button></li>
+            <li><h3 data-i18n="s3t">Magyar Közút számlálás</h3><p data-i18n="s3p">Napi összesítés az országos utakon, évente.</p><div class="src-meta"><span class="chip chip--measured" data-i18n="tVol">forgalom</span><span class="chip" data-i18n="tYear">éves</span></div><button class="btn" type="button" data-i18n="s3b">Betöltés</button></li>
+            <li><h3 data-i18n="s4t">HERE élő sebesség</h3><p data-i18n="s4p">Második vélemény a sebességekről. Az ingyenes csomaghoz bankkártya kell.</p><div class="src-meta"><span class="chip chip--measured" data-i18n="tSpeed">sebesség</span><span class="chip" data-i18n="tLive">élő</span></div><button class="btn" type="button" data-i18n="s4b">API-kulcs</button></li>
+            <li><h3 data-i18n="s5t">Becslés</h3><p data-i18n="s5p">Az úthálózatból. Kipróbáláshoz.</p><div class="src-meta"><span class="chip chip--estimate" data-i18n="tEst">becslés</span></div><button class="btn" type="button" data-i18n="s5b">Generálás</button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="cov-title">
+        <div class="panel__body" style="display:grid;gap:var(--space-sm)">
+          <h2 id="cov-title" style="font-size:var(--text-title)" data-i18n="covTitle">Lefedettség</h2>
+          <div class="meter" role="img" aria-label="0 / 4"><i style="width:0%"></i></div>
+          <p class="small muted" data-i18n="covNone">4 csomópontból 0 mért.</p>
+          <table class="coverage">
+            <thead><tr><th scope="col" data-i18n="covJ">Csomópont</th><th scope="col" data-i18n="covStatus">Állapot</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="./index.html#J3">Négysáv / Belváros</a></th><td><span class="chip chip--estimate" data-i18n="noData">Becslés</span></td></tr>
+              <tr><th scope="row"><a href="./index.html#J5">Petőfi tér</a></th><td><span class="chip chip--estimate" data-i18n="noData">Becslés</span></td></tr>
+              <tr><th scope="row"><a href="./index.html#J8">Dr. Nagy Sándor utca</a></th><td><span class="chip chip--estimate" data-i18n="noData">Becslés</span></td></tr>
+              <tr><th scope="row"><a href="./index.html#J9">Kossuth Zsuzsa utca / Rózsa Károly utca</a></th><td><span class="chip chip--estimate" data-i18n="noData">Becslés</span></td></tr>
+            </tbody>
+          </table>
+          <div><a class="btn" href="./index.html" data-i18n="next">Tovább</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

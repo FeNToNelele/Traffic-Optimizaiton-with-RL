@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Lampion: munkaasztal</title>
+<meta name="claude:search" content="A browser prototype of Project Lampion, a traffic-signal planning tool built on the SUMO simulator. Click an intersection of a city network, edit how many vehicles arrive from each street, and see a proposed signal plan and the expected waiting times update at once, then open a short report. Dark instrument-panel look, Hungarian or English interface. Similar to a traffic engineering workbench or signal timing calculator.">
+<meta name="description" content="Csomópontok forgalma, jelzőterve és várható várakozása.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomhoz</a>
+<header class="topbar">
+  <a class="wordmark" href="./index.html" aria-label="Project Lampion">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lamp-body" d="M9 3h6l2 4v8a5 5 0 0 1-10 0V7z"></path><circle class="lamp-light" cx="12" cy="12" r="2.6"></circle><path class="lamp-body" d="M12 1v2M10 21h4"></path></svg>
+    Lampion
+  </a>
+  <nav aria-label="Navigáció" data-i18n-aria="navLabel">
+    <ul class="nav">
+      <li><a href="./index.html" aria-current="page" data-i18n="navBench">Munkaasztal</a></li>
+      <li><a href="./import.html" data-i18n="navImport">Import</a></li>
+      <li><a href="./report.html" data-i18n="navReport">Jelentés</a></li>
+    </ul>
+  </nav>
+  <span class="topbar__spacer"></span>
+  <span class="project">Eger</span>
+  <fieldset class="seg" data-lang-switch>
+    <legend data-i18n="langLabel">Nyelv</legend>
+    <input type="radio" name="lang" id="lang-hu" value="hu" checked><label for="lang-hu">HU</label>
+    <input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">EN</label>
+  </fieldset>
+</header>
+
+<main id="main" class="workbench">
+  <div class="mapcol">
+    <div class="maptools">
+      <fieldset class="seg" data-plan-switch>
+        <legend data-i18n="planLabel">Jelzőterv</legend>
+        <input type="radio" name="plan" id="plan-cur" value="cur" checked><label for="plan-cur" data-i18n="planCur">Jelenlegi</label>
+        <input type="radio" name="plan" id="plan-new" value="new"><label for="plan-new" data-i18n="planNew">Javaslat</label>
+      </fieldset>
+      <ul class="legend" aria-label="Jelmagyarázat" data-i18n-aria="legend">
+        <li><i style="height:4px;background:var(--flow-free)"></i><span data-i18n="lgFree">Szabad</span></li>
+        <li><i style="height:4px;background:var(--flow-busy)"></i><span data-i18n="lgBusy">Sűrű</span></li>
+        <li><i style="height:4px;background:var(--flow-jam)"></i><span data-i18n="lgJam">Túltelített</span></li>
+        <li><i style="height:9px;background:var(--color-rule-2)"></i><span data-i18n="lgWidth">Vastagság: forgalom</span></li>
+      </ul>
+    </div>
+    <div class="map">
+      <svg data-map role="group" aria-label="Úthálózat" data-i18n-aria="mapLabel"></svg>
+      <span class="map__credit" data-i18n="mapCredit">Sematikus, a meglévő SUMO-modellből</span>
+    </div>
+    <section class="panel results" aria-labelledby="res-title">
+      <div>
+        <h2 id="res-title" style="font-size:var(--text-title)" data-i18n="resTitle">Várakozás</h2>
+        <div class="reading">
+          <span class="reading__now" data-out="dNew">0</span>
+          <span class="reading__unit" data-i18n="unitSpv">mp/jármű</span>
+          <span class="reading__was fig" data-out="dCur">0</span>
+          <span data-out="dDelta"></span>
+        </div>
+        <p class="small" style="margin-top:var(--space-xs)"><span class="chip chip--calc" data-i18n="chipCalc">Webster-képlet</span></p>
+      </div>
+      <div>
+        <h2 style="font-size:var(--text-title)" data-i18n="perArm">Irányonként</h2>
+        <ul class="bars" data-bars></ul>
+        <div class="key"><span><i style="background:var(--color-rule-2)"></i><span data-i18n="planCur">Jelenlegi</span></span><span><i style="background:var(--color-sim)"></i><span data-i18n="planNew">Javaslat</span></span></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="panel inspector" aria-labelledby="insp-title">
+    <div class="panel__body section">
+      <div class="inspector__title"><h1 id="insp-title" data-out="jName"></h1><span class="inspector__id" data-out="jId"></span></div>
+      <p style="margin-top:var(--space-xs)"><span class="chip chip--estimate" data-i18n="chipModel">Becsült: meglévő modell</span></p>
+    </div>
+    <div class="panel__body section">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-sm)">
+        <h2 style="font-size:var(--text-title)" data-i18n="trafficTitle">Forgalom</h2>
+        <button class="btn btn--link small" type="button" data-reset data-i18n="reset">Visszaállítás</button>
+      </div>
+      <table class="arms">
+        <thead><tr><th scope="col" data-i18n="colArm">Irány</th><th scope="col" data-i18n="colVol">Jármű/óra</th><th scope="col" class="num" data-i18n="colSat">Telítettség</th></tr></thead>
+        <tbody data-arms></tbody>
+      </table>
+    </div>
+    <div class="panel__body section" data-plan-section>
+      <h2 style="font-size:var(--text-title);margin-bottom:var(--space-sm)" data-i18n="planLabel">Jelzőterv</h2>
+      <div class="cycle">
+        <div class="cycle__row"><span><span data-i18n="planCur">Jelenlegi</span> <span class="fig muted" data-out="cCur"></span></span><div class="cycle__bar" data-cycle="cur"></div></div>
+        <div class="cycle__row cycle__row--new"><span><span data-i18n="planNew">Javaslat</span> <span class="fig muted" data-out="cNew"></span></span><div class="cycle__bar" data-cycle="new"></div></div>
+      </div>
+      <p class="why" data-out="why"></p>
+      <p class="small muted" style="margin-top:var(--space-xs)" data-i18n="limits">Ciklus: 60 és 120 mp között. Sárga: 3 mp. Gyalogos: min. 15 mp.</p>
+    </div>
+    <div class="panel__body section" data-off-section hidden>
+      <div class="empty"><h2 style="font-size:var(--text-title)" data-i18n="offTitle">Nincs jelzőprogram</h2><p class="small muted" data-i18n="offText">A modellben villogó sárga.</p><button class="btn" type="button" data-i18n="offAction">Jelzőterv hozzáadása</button></div>
+    </div>
+    <div class="panel__body section" id="sim" data-state="idle" aria-live="polite">
+      <h2 style="font-size:var(--text-title);margin-bottom:var(--space-xs)" data-i18n="simTitle">Szimuláció</h2>
+      <div class="simstate" data-when="idle"><p class="small muted" data-i18n="simIdle">Nem futott.</p></div>
+      <div class="simstate" data-when="loading" hidden><p class="small" data-i18n="simLoading">Fut…</p><div class="skeleton"></div><div class="skeleton skeleton--short"></div></div>
+      <div class="simstate" data-when="done" hidden><p class="small"><span class="chip chip--measured" data-i18n="chipSim">Szimulált</span> <span data-i18n="simDone">Kész.</span></p></div>
+      <div class="simstate" data-when="error" hidden><p class="notice notice--bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5v.5"></path></svg><span data-i18n="simError">A SUMO nem indult: nincs SUMO_HOME.</span></p></div>
+      <div class="simstate" data-when="empty" hidden><div class="empty"><p class="small" data-i18n="simEmpty">Nincs térkép.</p><a class="btn" href="./import.html" data-i18n="navImport">Import</a></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" type="button" data-run data-i18n="run">Futtatás</button>
+      <a class="btn" href="./report.html" data-i18n="navReport">Jelentés</a>
+    </div>
+  </aside>
+</main>
+
+<div class="protobar">
+  <span data-i18n="protoNote">Prototípus</span>
+  <fieldset class="seg" data-state-switch>
+    <legend data-i18n="simTitle">Szimuláció</legend>
+    <input type="radio" name="simstate" id="ss-idle" value="idle" checked><label for="ss-idle" data-i18n="ssIdle">Nem futott</label>
+    <input type="radio" name="simstate" id="ss-loading" value="loading"><label for="ss-loading" data-i18n="ssLoading">Fut</label>
+    <input type="radio" name="simstate" id="ss-done" value="done"><label for="ss-done" data-i18n="ssDone">Kész</label>
+    <input type="radio" name="simstate" id="ss-error" value="error"><label for="ss-error" data-i18n="ssError">Hiba</label>
+    <input type="radio" name="simstate" id="ss-empty" value="empty"><label for="ss-empty" data-i18n="ssEmpty">Üres</label>
+  </fieldset>
+</div>
+</body>
+</html>
