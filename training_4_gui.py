@@ -182,7 +182,7 @@ def run_rl(env_name, chosen_map, optimized_metric, ppo_config, num_envs):
         num_sgd_iter=10,
     )
 
-    config = config.rollouts(num_rollout_workers=num_envs)
+    config = config.env_runners(num_env_runners=num_envs)
     config = config.debugging(log_level="ERROR")
     config = config.framework(framework="torch")
     config = config.environment(env=env_name)
