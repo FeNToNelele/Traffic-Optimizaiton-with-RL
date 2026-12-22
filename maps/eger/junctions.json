@@ -1,0 +1,724 @@
+[
+ {
+  "id": "26748811",
+  "name": "Deák Ferenc utca / Hatvani kapu tér / Klapka György utca",
+  "lat": 47.897309,
+  "lon": 20.374739,
+  "approaches": [
+   {
+    "edge": "-1021065122",
+    "street": "Hatvani kapu tér",
+    "lanes": 1,
+    "segment": "26748811:-1021065122"
+   },
+   {
+    "edge": "-123629267#1",
+    "street": "Hatvani kapu tér",
+    "lanes": 2,
+    "segment": "26748811:-123629267#1"
+   },
+   {
+    "edge": "122359159#0",
+    "street": "Deák Ferenc utca",
+    "lanes": 2,
+    "segment": "26748811:122359159#0"
+   },
+   {
+    "edge": "50022151#7",
+    "street": "Klapka György utca",
+    "lanes": 1,
+    "segment": "26748811:50022151#7"
+   }
+  ]
+ },
+ {
+  "id": "2355648536",
+  "name": "Mátyás király út / Szövetkezet utca",
+  "lat": 47.874563,
+  "lon": 20.382589,
+  "approaches": [
+   {
+    "edge": "-1021084801#1",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648536:-1021084801#1"
+   },
+   {
+    "edge": "-122769752#2",
+    "street": "Szövetkezet utca",
+    "lanes": 1,
+    "segment": "2355648536:-122769752#2"
+   },
+   {
+    "edge": "224246621#0",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648536:224246621#0"
+   }
+  ]
+ },
+ {
+  "id": "GS_8545101213",
+  "name": "Cifrakapu utca / II. Rákóczi Ferenc utca",
+  "lat": 47.922917,
+  "lon": 20.369114,
+  "approaches": [
+   {
+    "edge": "-1215627687#1",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 3,
+    "segment": "GS_8545101213:-1215627687#1"
+   },
+   {
+    "edge": "-122216956#2",
+    "street": "Cifrakapu utca",
+    "lanes": 1,
+    "segment": "GS_8545101213:-122216956#2"
+   },
+   {
+    "edge": "1215627689#0",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "GS_8545101213:1215627689#0"
+   }
+  ]
+ },
+ {
+  "id": "1366360502",
+  "name": "II. Rákóczi Ferenc utca / Vallon utca",
+  "lat": 47.919058,
+  "lon": 20.369489,
+  "approaches": [
+   {
+    "edge": "-122216960#3",
+    "street": "Vallon utca",
+    "lanes": 1,
+    "segment": "1366360502:-122216960#3"
+   },
+   {
+    "edge": "-1346370272",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "1366360502:-1346370272"
+   },
+   {
+    "edge": "123377037#1",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "1366360502:123377037#1"
+   }
+  ]
+ },
+ {
+  "id": "2355648531",
+  "name": "Mátyás király út / Tompa Mihály utca",
+  "lat": 47.876936,
+  "lon": 20.382214,
+  "approaches": [
+   {
+    "edge": "-122769748#2",
+    "street": "Tompa Mihály utca",
+    "lanes": 1,
+    "segment": "2355648531:-122769748#2"
+   },
+   {
+    "edge": "-391391452#0",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648531:-391391452#0"
+   },
+   {
+    "edge": "1022432516",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648531:1022432516"
+   }
+  ]
+ },
+ {
+  "id": "2355648520",
+  "name": "Mátyás király út / Nagyváradi utca",
+  "lat": 47.883321,
+  "lon": 20.381258,
+  "approaches": [
+   {
+    "edge": "-122769756#3",
+    "street": "Nagyváradi utca",
+    "lanes": 1,
+    "segment": "2355648520:-122769756#3"
+   },
+   {
+    "edge": "-391391452#12",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648520:-391391452#12"
+   },
+   {
+    "edge": "391391452#8",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648520:391391452#8"
+   }
+  ]
+ },
+ {
+  "id": "1370957124",
+  "name": "Fadrusz János utca / Mátyás király út",
+  "lat": 47.881264,
+  "lon": 20.381575,
+  "approaches": [
+   {
+    "edge": "-122769769#2",
+    "street": "Fadrusz János utca",
+    "lanes": 1,
+    "segment": "1370957124:-122769769#2"
+   },
+   {
+    "edge": "-391391452#7",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957124:-391391452#7"
+   },
+   {
+    "edge": "391391452#5",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957124:391391452#5"
+   }
+  ]
+ },
+ {
+  "id": "GS_cluster_2324219921_287527443",
+  "name": "Mátyás király út / Sas utca",
+  "lat": 47.889951,
+  "lon": 20.380258,
+  "approaches": [
+   {
+    "edge": "1021792450#0",
+    "street": "Sas utca",
+    "lanes": 1,
+    "segment": "GS_cluster_2324219921_287527443:1021792450#0"
+   },
+   {
+    "edge": "624127457#0",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "GS_cluster_2324219921_287527443:624127457#0"
+   }
+  ]
+ },
+ {
+  "id": "GS_cluster_14400773260_5872190570",
+  "name": "Kracker János utca / Törvényház utca",
+  "lat": 47.899083,
+  "lon": 20.369281,
+  "approaches": [
+   {
+    "edge": "-123421466#2",
+    "street": "Kracker János utca",
+    "lanes": 1,
+    "segment": "GS_cluster_14400773260_5872190570:-123421466#2"
+   },
+   {
+    "edge": "120926487",
+    "street": "Törvényház utca",
+    "lanes": 2,
+    "segment": "GS_cluster_14400773260_5872190570:120926487"
+   },
+   {
+    "edge": "623916402#0",
+    "street": "Törvényház utca",
+    "lanes": 2,
+    "segment": "GS_cluster_14400773260_5872190570:623916402#0"
+   }
+  ]
+ },
+ {
+  "id": "26748808",
+  "name": "Deák Ferenc utca / Hadnagy utca",
+  "lat": 47.893069,
+  "lon": 20.377522,
+  "approaches": [
+   {
+    "edge": "-902273716#1",
+    "street": "Hadnagy utca",
+    "lanes": 1,
+    "segment": "26748808:-902273716#1"
+   },
+   {
+    "edge": "1020558271#0",
+    "street": "Deák Ferenc utca",
+    "lanes": 2,
+    "segment": "26748808:1020558271#0"
+   }
+  ]
+ },
+ {
+  "id": "1370957170",
+  "name": "Külsősor utca / Mátyás király út",
+  "lat": 47.885659,
+  "lon": 20.380873,
+  "approaches": [
+   {
+    "edge": "-1314904163#0",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957170:-1314904163#0"
+   },
+   {
+    "edge": "122769745#14",
+    "street": "Külsősor utca",
+    "lanes": 1,
+    "segment": "1370957170:122769745#14"
+   },
+   {
+    "edge": "391391452#13",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957170:391391452#13"
+   }
+  ]
+ },
+ {
+  "id": "2355648515",
+  "name": "Galagonyás utca / Mátyás király út",
+  "lat": 47.887502,
+  "lon": 20.380587,
+  "approaches": [
+   {
+    "edge": "-1314904163#2",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648515:-1314904163#2"
+   },
+   {
+    "edge": "122493321#0",
+    "street": "Galagonyás utca",
+    "lanes": 1,
+    "segment": "2355648515:122493321#0"
+   },
+   {
+    "edge": "391391452#14",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648515:391391452#14"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1368668361_5874199469",
+  "name": "Pacsirta utca / Árpád utca",
+  "lat": 47.892115,
+  "lon": 20.374561,
+  "approaches": [
+   {
+    "edge": "-1347180824",
+    "street": "Árpád utca",
+    "lanes": 2,
+    "segment": "cluster_1368668361_5874199469:-1347180824"
+   },
+   {
+    "edge": "122094168#3",
+    "street": "Pacsirta utca",
+    "lanes": 1,
+    "segment": "cluster_1368668361_5874199469:122094168#3"
+   },
+   {
+    "edge": "624127463",
+    "street": "Árpád utca",
+    "lanes": 2,
+    "segment": "cluster_1368668361_5874199469:624127463"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1157442180_14400773264_14400773265_14400773266_#4more",
+  "name": "Dr. Nagy János utca / Vörösmarty Mihály utca",
+  "lat": 47.901133,
+  "lon": 20.366941,
+  "approaches": [
+   {
+    "edge": "-1582515054#0",
+    "street": "Dr. Nagy János utca",
+    "lanes": 1,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:-1582515054#0"
+   },
+   {
+    "edge": "-624135686#1",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:-624135686#1"
+   },
+   {
+    "edge": "624135685#0",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 3,
+    "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:624135685#0"
+   }
+  ]
+ },
+ {
+  "id": "1157442161",
+  "name": "II. Rákóczi Ferenc utca",
+  "lat": 47.926547,
+  "lon": 20.368682,
+  "approaches": [
+   {
+    "edge": "-224943914#1",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 3,
+    "segment": "1157442161:-224943914#1"
+   },
+   {
+    "edge": "128532319",
+    "street": "unnamed road",
+    "lanes": 1,
+    "segment": "1157442161:128532319"
+   },
+   {
+    "edge": "920251532#0",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "1157442161:920251532#0"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1364042651_2324219950_2324219957_5874164917_#4more",
+  "name": "Szvorényi utca",
+  "lat": 47.89294,
+  "lon": 20.371705,
+  "approaches": [
+   {
+    "edge": "-26141157",
+    "street": "Szvorényi utca",
+    "lanes": 1,
+    "segment": "cluster_1364042651_2324219950_2324219957_5874164917_#4more:-26141157"
+   },
+   {
+    "edge": "121977071#5",
+    "street": "Szvorényi utca",
+    "lanes": 1,
+    "segment": "cluster_1364042651_2324219950_2324219957_5874164917_#4more:121977071#5"
+   }
+  ]
+ },
+ {
+  "id": "287530704",
+  "name": "Petőfi Sándor utca / Vörösmarty Mihály utca",
+  "lat": 47.899402,
+  "lon": 20.367302,
+  "approaches": [
+   {
+    "edge": "-26254500#2",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 4,
+    "segment": "287530704:-26254500#2"
+   },
+   {
+    "edge": "26153999#0",
+    "street": "Petőfi Sándor utca",
+    "lanes": 1,
+    "segment": "287530704:26153999#0"
+   },
+   {
+    "edge": "623917437",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "287530704:623917437"
+   }
+  ]
+ },
+ {
+  "id": "1368668267",
+  "name": "Mátyás király út / Vincellériskola utca",
+  "lat": 47.884836,
+  "lon": 20.38101,
+  "approaches": [
+   {
+    "edge": "-391391452#13",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1368668267:-391391452#13"
+   },
+   {
+    "edge": "122493335#7",
+    "street": "Vincellériskola utca",
+    "lanes": 1,
+    "segment": "1368668267:122493335#7"
+   },
+   {
+    "edge": "391391452#10",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1368668267:391391452#10"
+   }
+  ]
+ },
+ {
+  "id": "1368668329",
+  "name": "Aradi utca / Liszt Ferenc utca / Mátyás király út",
+  "lat": 47.879632,
+  "lon": 20.381822,
+  "approaches": [
+   {
+    "edge": "-391391452#5",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1368668329:-391391452#5"
+   },
+   {
+    "edge": "122493344#0",
+    "street": "Aradi utca",
+    "lanes": 1,
+    "segment": "1368668329:122493344#0"
+   },
+   {
+    "edge": "122769761#4",
+    "street": "Liszt Ferenc utca",
+    "lanes": 1,
+    "segment": "1368668329:122769761#4"
+   }
+  ]
+ },
+ {
+  "id": "2355648521",
+  "name": "Mátyás király út / Pozsonyi utca",
+  "lat": 47.882207,
+  "lon": 20.381435,
+  "approaches": [
+   {
+    "edge": "-391391452#9",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648521:-391391452#9"
+   },
+   {
+    "edge": "100126751#7",
+    "street": "Pozsonyi utca",
+    "lanes": 1,
+    "segment": "2355648521:100126751#7"
+   },
+   {
+    "edge": "391391452#6",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2355648521:391391452#6"
+   }
+  ]
+ },
+ {
+  "id": "2323963961",
+  "name": "Gárdonyi Géza utca / Vécseyvölgy utca",
+  "lat": 47.907876,
+  "lon": 20.380867,
+  "approaches": [
+   {
+    "edge": "-40363110#0",
+    "street": "Gárdonyi Géza utca",
+    "lanes": 1,
+    "segment": "2323963961:-40363110#0"
+   },
+   {
+    "edge": "-91662240",
+    "street": "Vécseyvölgy utca",
+    "lanes": 1,
+    "segment": "2323963961:-91662240"
+   },
+   {
+    "edge": "297038806#11",
+    "street": "Vécseyvölgy utca",
+    "lanes": 1,
+    "segment": "2323963961:297038806#11"
+   }
+  ]
+ },
+ {
+  "id": "5864976353",
+  "name": "II. Rákóczi Ferenc utca / Kővágó tér",
+  "lat": 47.914149,
+  "lon": 20.370042,
+  "approaches": [
+   {
+    "edge": "-620794845",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 3,
+    "segment": "5864976353:-620794845"
+   },
+   {
+    "edge": "25776981#0",
+    "street": "Kővágó tér",
+    "lanes": 1,
+    "segment": "5864976353:25776981#0"
+   },
+   {
+    "edge": "624142053",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "5864976353:624142053"
+   }
+  ]
+ },
+ {
+  "id": "286405348",
+  "name": "Sertekapu utca / Vörösmarty Mihály utca",
+  "lat": 47.905205,
+  "lon": 20.36643,
+  "approaches": [
+   {
+    "edge": "-621601754#1",
+    "street": "Sertekapu utca",
+    "lanes": 1,
+    "segment": "286405348:-621601754#1"
+   },
+   {
+    "edge": "-624135691",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "286405348:-624135691"
+   },
+   {
+    "edge": "124786078",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "286405348:124786078"
+   },
+   {
+    "edge": "26154003#3",
+    "street": "Sertekapu utca",
+    "lanes": 1,
+    "segment": "286405348:26154003#3"
+   }
+  ]
+ },
+ {
+  "id": "1420339552",
+  "name": "Király utca / Koháry István utca / Vörösmarty Mihály utca",
+  "lat": 47.896224,
+  "lon": 20.368089,
+  "approaches": [
+   {
+    "edge": "-621811656",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "1420339552:-621811656"
+   },
+   {
+    "edge": "623913771#0",
+    "street": "Koháry István utca",
+    "lanes": 3,
+    "segment": "1420339552:623913771#0"
+   },
+   {
+    "edge": "624135673",
+    "street": "Király utca",
+    "lanes": 2,
+    "segment": "1420339552:624135673"
+   }
+  ]
+ },
+ {
+  "id": "5891558573",
+  "name": "II. Rákóczi Ferenc utca / Olasz utca",
+  "lat": 47.914566,
+  "lon": 20.369982,
+  "approaches": [
+   {
+    "edge": "-623925277#1",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 3,
+    "segment": "5891558573:-623925277#1"
+   },
+   {
+    "edge": "324744068#2",
+    "street": "Olasz utca",
+    "lanes": 1,
+    "segment": "5891558573:324744068#2"
+   },
+   {
+    "edge": "620794845",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 2,
+    "segment": "5891558573:620794845"
+   }
+  ]
+ },
+ {
+  "id": "GS_14400773270",
+  "name": "Rózsa Károly utca / Vörösmarty Mihály utca",
+  "lat": 47.902078,
+  "lon": 20.366725,
+  "approaches": [
+   {
+    "edge": "-624135688#2",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_14400773270:-624135688#2"
+   },
+   {
+    "edge": "1582700469#0",
+    "street": "Rózsa Károly utca",
+    "lanes": 1,
+    "segment": "GS_14400773270:1582700469#0"
+   },
+   {
+    "edge": "623918128",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_14400773270:623918128"
+   }
+  ]
+ },
+ {
+  "id": "GS_247758787",
+  "name": "Csiky Sándor utca / Vörösmarty Mihály utca",
+  "lat": 47.903437,
+  "lon": 20.366602,
+  "approaches": [
+   {
+    "edge": "-624135689",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_247758787:-624135689"
+   },
+   {
+    "edge": "123421469#0",
+    "street": "Csiky Sándor utca",
+    "lanes": 1,
+    "segment": "GS_247758787:123421469#0"
+   },
+   {
+    "edge": "621605913#0",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 2,
+    "segment": "GS_247758787:621605913#0"
+   }
+  ]
+ },
+ {
+  "id": "5836234549",
+  "name": "Kistályai út / Kőlyuk út",
+  "lat": 47.872824,
+  "lon": 20.402776,
+  "approaches": [
+   {
+    "edge": "-793600086#5",
+    "street": "Kistályai út",
+    "lanes": 1,
+    "segment": "5836234549:-793600086#5"
+   },
+   {
+    "edge": "1021084799",
+    "street": "Kőlyuk út",
+    "lanes": 1,
+    "segment": "5836234549:1021084799"
+   },
+   {
+    "edge": "256938613#3",
+    "street": "Kistályai út",
+    "lanes": 1,
+    "segment": "5836234549:256938613#3"
+   }
+  ]
+ }
+]

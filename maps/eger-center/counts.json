@@ -1,0 +1,134 @@
+{
+ "cluster_1157442180_14400773264_14400773265_14400773266_#4more:-624135686#1": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "cluster_1157442180_14400773264_14400773265_14400773266_#4more:624135685#0": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "287530704:-26254500#2": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "287530704:623917437": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "2323963961:-91662240": {
+  "station": "9497",
+  "road": "2504",
+  "from_km": 0.0,
+  "to_km": 0.96,
+  "daily_vehicles": 6894,
+  "design_hour_vehicles": 724,
+  "error_pct": 30.0,
+  "source": "felszorzott",
+  "last_counted": 2014
+ },
+ "2323963961:297038806#4": {
+  "station": "9498",
+  "road": "2504",
+  "from_km": 0.96,
+  "to_km": 11.143,
+  "daily_vehicles": 1613,
+  "design_hour_vehicles": 169,
+  "error_pct": 30.0,
+  "source": "felszorzott",
+  "last_counted": 2014
+ },
+ "286405348:-624135691": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "286405348:124786078": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "GS_14400773270:-624135688#2": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "GS_14400773270:623918128": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "GS_247758787:-624135689": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ },
+ "GS_247758787:621605913#0": {
+  "station": "3103",
+  "road": "25",
+  "from_km": 13.147,
+  "to_km": 15.508,
+  "daily_vehicles": 16488,
+  "design_hour_vehicles": 1665,
+  "error_pct": 10.0,
+  "source": "felszorzott",
+  "last_counted": 2024
+ }
+}

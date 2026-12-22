@@ -48,6 +48,38 @@ Download an area from OpenStreetMap and build the SUMO network, the list of sign
 python -m lampion.osm_import eger-center --bbox 47.8966,20.3627,47.9134,20.3871
 ```
 
+To avoid loading the OpenStreetMap servers, use a country file from [Geofabrik](https://download.geofabrik.de/europe/hungary.html) instead (`--pbf`). The traffic estimate needs this variant, because it also keeps buildings and facilities:
+
+```
+python -m lampion.osm_import eger --bbox 47.862,20.315,47.945,20.430 --pbf hungary.osm.pbf
+```
+
+## Traffic estimate
+
+Estimates the cars per hour on every street from the census, facilities, route choice and the official counts, and prints how well it predicts each count it was not shown:
+
+```
+python -m lampion.demand eger --population grid_population.xlsx --counts counts.pdf --hour morning
+```
+
+- `counts.pdf`: yearly counts from [Magyar Közút](https://internet.kozut.hu/kozerdeku-adatok/orszagos-kozuti-adatbank/forgalomszamlalas/) (needs `pdftotext`)
+- `grid_population.xlsx`: 1 km census grid from [KSH](https://www.ksh.hu/inspire_population_distribution_demography?lang=en) (2011 census)
+- `maps/<name>/count_edges.json`: where each counting station is on the map
+
+The Eger file was set by hand. For any other Hungarian town this command writes it:
+
+```
+python -m lampion.stations mako --pbf hungary.osm.pbf --counts counts.pdf --population grid_population.xlsx
+```
+
+It finds the stations from kilometre stones and road junctions. On small roads about 1 in 12 lands on a wrong section, so look at the result.
+
+These flows are for a normal busy weekday. How much busier or quieter each month and Sundays are comes from the stations that count all year ("figyelemmel kísérése, I. kötet" on the same page), as factors in `maps/<name>/day_levels.json`:
+
+```
+python -m lampion.day_levels monitor.pdf --map eger
+```
+
 ## Layout
 
 | Folder | Contents |

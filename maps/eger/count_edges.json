@@ -1,0 +1,178 @@
+{
+ "6223": {
+  "road": "25 south",
+  "edges": [
+   "4383254#0",
+   "-4383254#5"
+  ],
+  "gate": true
+ },
+ "13648": {
+  "road": "25 north",
+  "edges": [
+   "-547430898",
+   "547430898"
+  ],
+  "gate": true
+ },
+ "5386": {
+  "road": "24 west",
+  "edges": [
+   "1575527700",
+   "-588372955#3"
+  ],
+  "gate": true
+ },
+ "2801": {
+  "road": "M25",
+  "edges": [
+   "854887658",
+   "664713259"
+  ],
+  "gate": true
+ },
+ "6384": {
+  "road": "2501 Andornaktálya",
+  "edges": [
+   "154345879#0",
+   "-256938613#2"
+  ],
+  "gate": true
+ },
+ "9498": {
+  "road": "2504 Noszvaj",
+  "edges": [
+   "536923510#0",
+   "-536923510#4"
+  ],
+  "gate": true
+ },
+ "9500": {
+  "road": "2505 Felsőtárkány",
+  "edges": [
+   "-613352667",
+   "613352667"
+  ],
+  "gate": true
+ },
+ "5427": {
+  "road": "25103 Bervai út",
+  "edges": [
+   "-407023610#1",
+   "407023610#0"
+  ],
+  "gate": true
+ },
+ "1102": {
+  "road": "Mátyás király út",
+  "edges": [
+   "391391452#14",
+   "-1314904163#0"
+  ],
+  "gate": false
+ },
+ "3103": {
+  "road": "Koháry István utca",
+  "edges": [
+   "624127467",
+   "-624127467"
+  ],
+  "gate": false
+ },
+ "5388": {
+  "road": "II. Rákóczi Ferenc utca, south",
+  "edges": [
+   "623923809",
+   "-620695377"
+  ],
+  "gate": false
+ },
+ "9449": {
+  "road": "II. Rákóczi Ferenc utca, middle",
+  "edges": [
+   "623925730",
+   "-624142054"
+  ],
+  "gate": false
+ },
+ "3118": {
+  "road": "II. Rákóczi Ferenc utca, north",
+  "edges": [
+   "1215627689#0",
+   "-1215627689#1"
+  ],
+  "gate": false
+ },
+ "13912": {
+  "road": "Baktai út",
+  "edges": [
+   "547430900#0",
+   "-547430900#6"
+  ],
+  "gate": false
+ },
+ "5387": {
+  "road": "Kisasszony utca",
+  "edges": [
+   "123838922#0",
+   "-123838922#2"
+  ],
+  "gate": false
+ },
+ "5406": {
+  "road": "2416 near Eger",
+  "edges": [
+   "-262749567#1",
+   "28174081#0"
+  ],
+  "gate": true
+ },
+ "5407": {
+  "road": "Kistályai út",
+  "edges": [
+   "793600086#10",
+   "-1347342615"
+  ],
+  "gate": false
+ },
+ "2800": {
+  "road": "Kőlyuk út, west",
+  "edges": [
+   "559467986",
+   "-612359532#1"
+  ],
+  "gate": false
+ },
+ "6387": {
+  "road": "Kőlyuk út, east",
+  "edges": [
+   "1021084799",
+   "-926307557"
+  ],
+  "gate": false
+ },
+ "9495": {
+  "road": "Nagykőporos út",
+  "edges": [
+   "-158036657#6",
+   "158036657#5"
+  ],
+  "gate": true
+ },
+ "9497": {
+  "road": "Cifrakapu tér",
+  "edges": [
+   "405741199",
+   "-324744064"
+  ],
+  "gate": false
+ },
+ "9499": {
+  "road": "Tárkányi út",
+  "edges": [
+   "613352670#1",
+   "-613352670#2"
+  ],
+  "gate": false
+ }
+}

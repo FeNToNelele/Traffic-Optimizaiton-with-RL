@@ -6,6 +6,12 @@ measurement point on each approach (used by lampion.traffic).
 
     python -m lampion.osm_import eger --bbox 47.8966,20.3627,47.9134,20.3871
 
+To avoid loading the OpenStreetMap servers, cut the area out of a downloaded country file
+instead (e.g. https://download.geofabrik.de/europe/hungary.html). This also keeps buildings
+and facilities, which lampion.demand needs:
+
+    python -m lampion.osm_import eger --bbox 47.862,20.315,47.945,20.430 --pbf hungary.osm.pbf
+
 Output in maps/<name>/:
     area.osm.xml      raw OpenStreetMap data
     map.net.xml       SUMO network
@@ -68,6 +74,31 @@ def download_osm(bbox, out_file):
     raise SystemExit("OpenStreetMap download failed:\n  " + "\n  ".join(errors))
 
 
+def extract_osm(pbf, bbox, out_file):
+    """Cut roads, turn restrictions, buildings, land use and facilities out of a .osm.pbf file."""
+    import osmium
+
+    south, west, north, east = bbox
+    keep = ("highway", "building", "landuse", "amenity", "shop", "office")
+
+    def inside(location):
+        return location.valid() and south <= location.lat <= north and west <= location.lon <= east
+
+    ways = set()
+    with osmium.BackReferenceWriter(str(out_file), ref_src=str(pbf), overwrite=True) as writer:
+        for o in osmium.FileProcessor(str(pbf)).with_locations():
+            if o.is_node():
+                if inside(o.location) and any(k in o.tags for k in keep):
+                    writer.add(o)
+            elif o.is_way():
+                if any(k in o.tags for k in keep) and any(inside(n.location) for n in o.nodes):
+                    ways.add(o.id)
+                    writer.add(o)
+            elif o.tags.get("type") == "restriction":
+                if all(m.ref in ways for m in o.members if m.type == "w"):
+                    writer.add(o)
+
+
 def netconvert_binary():
     found = shutil.which("netconvert")
     if found:
@@ -78,7 +109,9 @@ def netconvert_binary():
 
 
 def build_network(osm_file, net_file):
-    typemap = Path(os.environ.get("SUMO_HOME", "")) / "data" / "typemap" / "osmNetconvert.typ.xml"
+    # The urban types matter: without them streets that have no speed limit in OSM get 80-100 km/h.
+    typemaps = [Path(os.environ.get("SUMO_HOME", "")) / "data" / "typemap" / f
+                for f in ("osmNetconvert.typ.xml", "osmNetconvertUrbanDe.typ.xml")]
     cmd = [
         netconvert_binary(),
         "--osm-files", str(osm_file),
@@ -91,8 +124,8 @@ def build_network(osm_file, net_file):
         "--output.street-names", "--output.original-names",
         "--no-warnings",
     ]
-    if typemap.exists():
-        cmd += ["--type-files", str(typemap)]
+    if all(t.exists() for t in typemaps):
+        cmd += ["--type-files", ",".join(map(str, typemaps))]
     subprocess.run(cmd, check=True)
 
 
@@ -143,6 +176,7 @@ def main():
     parser = argparse.ArgumentParser(description="Import an OpenStreetMap area into SUMO.")
     parser.add_argument("name", help="folder name under maps/, e.g. eger")
     parser.add_argument("--bbox", required=True, help="south,west,north,east in degrees")
+    parser.add_argument("--pbf", type=Path, help="cut the area out of this file instead of downloading it")
     parser.add_argument("--reuse-osm", action="store_true", help="skip the download if area.osm.xml exists")
     args = parser.parse_args()
 
@@ -151,7 +185,10 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     osm_file, net_file = out_dir / "area.osm.xml", out_dir / "map.net.xml"
 
-    if not (args.reuse_osm and osm_file.exists()):
+    if args.pbf:
+        print(f"extracting the area from {args.pbf}...")
+        extract_osm(args.pbf, bbox, osm_file)
+    elif not (args.reuse_osm and osm_file.exists()):
         print("downloading OpenStreetMap data...")
         download_osm(bbox, osm_file)
     print("building SUMO network...")

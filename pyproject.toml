@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "SUMO-based traffic signal timing tool: OSM import, what-if editing, explainable proposals"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["sumolib", "pyproj"]
+dependencies = ["sumolib", "pyproj", "rtree", "osmium", "openpyxl", "numpy", "scipy"]
 
 [build-system]
 requires = ["setuptools>=68"]
