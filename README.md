@@ -80,6 +80,16 @@ These flows are for a normal busy weekday. How much busier or quieter each month
 python -m lampion.day_levels monitor.pdf --map eger
 ```
 
+## Signal plans
+
+Calculates one general signal plan per junction and judges it in SUMO on traffic it has not seen (needs the traffic estimate for `morning`, `midday` and `afternoon` first; takes a few minutes):
+
+```
+python -m lampion.optimize eger
+```
+
+Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with the plans in the map, which are mostly SUMO's guesses and not the real timings. How it works: `docs/optimizer-design.md`.
+
 ## Layout
 
 | Folder | Contents |

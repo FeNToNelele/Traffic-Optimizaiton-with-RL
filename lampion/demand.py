@@ -356,6 +356,11 @@ def main():
     out_file = map_dir / f"flows_{args.hour}.json"
     out_file.write_text(json.dumps({e: round(q) for e, q in sorted(flows.items())}, indent=1), encoding="utf-8")
 
+    # The routes themselves, for lampion.optimize: [[vehicles per hour, [edge, ...]], ...]
+    routes_file = ROOT / "outputs" / args.name / f"routes_{args.hour}.json"
+    routes_file.parent.mkdir(parents=True, exist_ok=True)
+    routes_file.write_text(json.dumps([[round(w, 3), r] for w, r in zip(weights, routes)]), encoding="utf-8")
+
     errors = []
     print(f"{'station':<9}{'count':>7}{'before fit':>12}{'fitted':>8}{'hidden':>8}{'directions':>13}")
     for s, (edges, count) in targets.items():
