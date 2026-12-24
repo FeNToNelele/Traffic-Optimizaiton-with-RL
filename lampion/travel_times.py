@@ -13,6 +13,7 @@ TomTom is only a check here: nothing in the traffic estimate is calculated from 
 
 import argparse
 import json
+import math
 import os
 import statistics
 import subprocess
@@ -30,6 +31,9 @@ from lampion.osm_import import ROOT
 from lampion.traffic import get_json, load_env
 
 DEPART = {"morning": "07:10:00", "midday": "12:00:00", "afternoon": "15:40:00"}
+# A normal weekday, compared to the official design hour (about the 30th-50th busiest of the year at Eger's two stations
+# that count all year; a normal peak has 87-92% of it).
+NORMAL_DAY = {"morning": 0.9, "midday": 1.0, "afternoon": 0.9}
 TOURS = 3  # requests per hour of the day
 TOUR_S = 2100  # length of a tour on empty roads, so that it still ends within the hour in traffic
 STOP_M = 400  # distance between stops
@@ -115,7 +119,7 @@ def simulated_times(net_file, cars_file, plans_file, folder):
 
     out, wish = folder / f"{cars_file.name}.edges.xml", folder / f"{cars_file.name}.edges.add.xml"
     wish.write_text(f'<additional><edgeData id="t" file="{out.name}" begin="{simulate.WARM_UP_S}"/></additional>', encoding="utf-8")
-    extra = ",".join(str(f) for f in (plans_file, wish) if f)
+    extra = f"{plans_file},{wish}"
     subprocess.run([str(Path(sumo.SUMO_HOME) / "bin" / "sumo"), "-n", str(net_file), "-r", str(cars_file), "-a", extra,
                     "--no-step-log", "--no-warnings", "--time-to-teleport", "300", "--collision.action", "none",
                     "--end", str(simulate.WARM_UP_S + simulate.MEASURED_S)], check=True, capture_output=True)
@@ -125,6 +129,12 @@ def simulated_times(net_file, cars_file, plans_file, folder):
 def leg_sum(path, i, j, value):
     """From the middle of edge i to the middle of edge j."""
     return value(path[i]) / 2 + sum(map(value, path[i + 1:j])) + value(path[j]) / 2
+
+
+def inside_junctions(path, i, j, net):
+    """Metres between the streets: SUMO does not count the way across a junction as part of a street."""
+    edges = [net.getEdge(e) for e in path[i:j + 1]]
+    return sum(math.dist(a.getShape()[-1], b.getShape()[0]) for a, b in zip(edges, edges[1:]))
 
 
 def main():
@@ -138,13 +148,14 @@ def main():
     net = sumolib.net.readNet(str(net_file))
     stations = json.loads((ROOT / "maps" / args.name / "count_edges.json").read_text(encoding="utf-8"))
     gates = {e: s for s, v in stations.items() if v["gate"] for e in v["edges"]}
-    routes = [r for h in DEPART for r in simulate.load_routes(outputs, h)]
-    cars = simulate.street_flows(routes)[0]
+    routes = {h: simulate.load_routes(outputs, h) for h in DEPART}
+    everything = [r for h in DEPART for r in routes[h]]
+    cars = simulate.street_flows(everything)[0]
 
     # The tours are kept too: a new traffic estimate must not cause new requests.
     store = ROOT / "data" / "traffic" / "travel_times" / args.name
     tours_file = store / "tours.json"
-    tours = json.loads(tours_file.read_text()) if tours_file.exists() else plan_tours(drives(routes, net, gates), cars, net)
+    tours = json.loads(tours_file.read_text()) if tours_file.exists() else plan_tours(drives(everything, net, gates), cars, net)
 
     def metres(e):
         return net.getEdge(e).getLength()
@@ -180,19 +191,27 @@ def main():
         return
 
     answers = {f: json.loads(f.read_text()) for f in {leg[1] for leg in legs}}
+    heavy = json.loads((ROOT / "maps" / args.name / "heavy_shares.json").read_text(encoding="utf-8"))
+    for h in DEPART:
+        pieces = [(w * NORMAL_DAY[h], t, p) for w, t, p in simulate.cut_routes(routes[h], net)]
+        simulate.write_cars(pieces, 101, folder / f"normal_{h}.rou.xml", simulate.heavy_mix(routes[h], net, heavy))
+    # With our plans: the real ones are unknown, and SUMO's guesses jam streets that flow in reality.
     with ThreadPoolExecutor() as pool:
-        ours = dict(zip(DEPART, pool.map(lambda h: simulated_times(net_file, folder / f"cars_{h}_1.0_101.rou.xml", None, folder), DEPART)))
+        ours = dict(zip(DEPART, pool.map(lambda h: simulated_times(net_file, folder / f"normal_{h}.rou.xml", folder / "plans.add.xml", folder),
+                                         DEPART)))
     print(f"\n{'':<11}{'stretches':>10}{'km/h empty road':>22}{'km/h in traffic':>22}{'typical error':>15}{'within 25%':>12}")
     print(f"{'':<21}{'ours / TomTom':>22}{'ours / TomTom':>22}")
     streets = {}
     for hour in DEPART:
         rows = []
         for h, file, k, path, i, j in legs:
-            real, m = answers[file][k], leg_sum(path, i, j, metres)
+            across = inside_junctions(path, i, j, net)
+            real, m = answers[file][k], leg_sum(path, i, j, metres) + across
             if h != hour or abs(real["lengthInMeters"] / m - 1) > MAX_LENGTH_ERROR:
                 continue
-            empty = leg_sum(path, i, j, lambda e: metres(e) / net.getEdge(e).getSpeed())
-            sim = leg_sum(path, i, j, lambda e: ours[hour].get(e, metres(e) / net.getEdge(e).getSpeed()))
+            across /= net.getEdge(path[i]).getSpeed()
+            empty = across + leg_sum(path, i, j, lambda e: metres(e) / net.getEdge(e).getSpeed())
+            sim = across + leg_sum(path, i, j, lambda e: ours[hour].get(e, metres(e) / net.getEdge(e).getSpeed()))
             rows.append((m, empty, real["noTrafficTravelTimeInSeconds"], sim, real["historicTrafficTravelTimeInSeconds"]))
             longest = Counter()
             for e in path[i:j + 1]:

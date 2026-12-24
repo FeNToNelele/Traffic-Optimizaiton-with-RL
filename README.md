@@ -92,7 +92,7 @@ python -m lampion.optimize eger
 
 Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with the plans in the map, which are mostly SUMO's guesses and not the real timings. How it works: `docs/optimizer-design.md`.
 
-To watch the simulation, open `watch_<hour>_present.sumocfg` or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
+To watch the simulation, open `watch_<hour>_ordinary.sumocfg` (every junction timed well, but on its own) or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
 
 ## Reality check
 

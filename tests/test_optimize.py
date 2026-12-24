@@ -7,7 +7,7 @@ import numpy as np
 import sumolib
 
 from lampion import simulate
-from lampion.optimize import (ALL_RED, MAX_CYCLE, MIN_CYCLE, MIN_GREEN, YELLOW, Junction, calculate, green_wave, program, split,
+from lampion.optimize import (ALL_RED, MAX_CYCLE, MIN_CYCLE, MIN_GREEN, YELLOW, Junction, calculate, green_wave, ordinary_plans, program, split,
                               waiting)
 from lampion.osm_import import ROOT, is_public, lane_links
 
@@ -51,6 +51,13 @@ class SafetyTest(unittest.TestCase):
                 if "y" in before:
                     assert seconds == ALL_RED
                     assert not any(was in "ry" and is_ in "Gg" for was, is_ in zip(before, now))
+
+    def test_the_opponent_keeps_the_same_safety_limits(self):
+        plans = ordinary_plans(self.junctions, [[(200, 0.0, [a, b]) for a, b in {(a, b) for j in self.junctions for _, a, b in j.links}]])
+        for j in self.junctions:
+            phases = program(j, plans[j.id]["greens"])
+            assert sum(d for d, _ in phases) == plans[j.id]["cycle"] <= MAX_CYCLE
+            assert all(g >= least for g, least in zip(plans[j.id]["greens"], j.min_green))
 
     def test_people_have_time_to_walk_across_every_road(self):
         for j in self.junctions:

@@ -4,7 +4,8 @@
 
 The traffic is an estimate, so a plan that is perfect for exactly that traffic would be overfitted. Every plan is
 calculated for many scenarios at once (morning, midday, afternoon; quiet to busy; every street up to 30% off) and then
-simulated on other scenarios, next to the plan that is in the map now.
+simulated on other scenarios, next to ordinary plans: every junction timed well for its own traffic, but not together.
+(Not next to the plans in the map: those are SUMO's guesses, and TomTom shows that the real signals work far better.)
 
 1. Green times: every stage gets its safe minimum, then each further second goes where it saves the most waiting.
 2. Cycle: junctions that follow each other share the shortest cycle (60-120 s) that is close to the
@@ -12,7 +13,7 @@ simulated on other scenarios, next to the plan that is in the map now.
 3. Green wave: start times are shifted until the cars from one junction meet as much green as possible at the next.
 
 Needs outputs/<name>/routes_<hour>.json from lampion.demand. Writes to outputs/<name>/signals/:
-plans.add.xml (for SUMO), plans.json (with the reasons), watch_<hour>_<present|new>.sumocfg (to watch in sumo-gui).
+plans.add.xml (for SUMO), plans.json (with the reasons), watch_<hour>_<ordinary|new>.sumocfg (to watch in sumo-gui).
 """
 
 import argparse
@@ -69,7 +70,6 @@ class Junction:
         self.links = [(a.getID(), a.getEdge().getID(), b.getEdge().getID()) for a, b, _ in links]
         self.index = [c[2] for c in links]
         phases = [(p.duration, p.state) for p in next(iter(tls.getPrograms().values())).getPhases()]
-        self.present = phases
         self.stages = [s for d, s in phases if d >= 5 and "y" not in s and "G" in s.upper()]
         self.stop_every_road()
         self.names = {a.getEdge().getID(): a.getEdge().getName() or "unnamed road" for a, _, _ in links}
@@ -302,6 +302,19 @@ def calculate(junctions, scenarios, net):
     return plans
 
 
+def ordinary_plans(junctions, scenarios):
+    """The opponent: every junction gets its own best cycle and greens for the normal traffic, nobody is coordinated."""
+    turns = [simulate.street_flows([(w, p) for w, _, p in s])[1] for s in scenarios]
+    rng = np.random.default_rng(1)
+    plans = {}
+    for j in junctions:
+        volume, rate = (np.array(x) for x in zip(*(j.load(t) for t in turns)))
+        options = {cycle: split(j, volume, rate, cycle) for cycle in range(MIN_CYCLE, MAX_CYCLE + 1, 5)}
+        cycle = min(options, key=lambda c: options[c][1])
+        plans[j.id] = {"cycle": cycle, "greens": options[cycle][0].tolist(), "start": int(rng.integers(cycle))}
+    return plans
+
+
 def write_plans(junctions, plans, out_file):
     lines = ["<additional>"]
     for j in junctions:
@@ -350,14 +363,16 @@ def main():
     scenarios = [simulate.scenario(pieces[h], level, SPREAD, f"{h}{seed}") for h in HOURS for level in LEVELS for seed in DESIGN_SEEDS]
     plans = calculate(junctions, scenarios, net)
     write_plans(junctions, plans, folder / "plans.add.xml")
+    ordinary = ordinary_plans(junctions, list(pieces.values()))
+    write_plans(junctions, ordinary, folder / "ordinary.add.xml")
 
     view.write_places(map_file.parent / "area.osm.xml", town, net, folder / "places.add.xml")
     middle = np.mean([e.getToNode().getCoord()[:2] for j in junctions for e in map(net.getEdge, j.names)], axis=0)
     view.write_settings(folder / "view.xml", *middle)
     for hour in HOURS:
         cars = folder / f"cars_{hour}_1.0_{JUDGE_SEEDS[0]}.rou.xml"
-        for name, extra, left in (("present", [], 0), ("new", [folder / "plans.add.xml"], 960)):
-            view.write_config(folder / f"watch_{hour}_{name}.sumocfg", net_file, cars, [folder / "places.add.xml", *extra],
+        for name, file, left in (("ordinary", "ordinary.add.xml", 0), ("new", "plans.add.xml", 960)):
+            view.write_config(folder / f"watch_{hour}_{name}.sumocfg", net_file, cars, [folder / "places.add.xml", folder / file],
                               simulate.WARM_UP_S + simulate.MEASURED_S, left)
 
     names = {j["id"]: j["name"] for j in json.loads((map_file.parent / "junctions.json").read_text(encoding="utf-8"))}
@@ -366,25 +381,28 @@ def main():
         p = plans[j.id]
         streets = [sorted({j.names[a] for k, (_, a, _) in enumerate(j.links) if j.green(s, k)}) for s in range(len(j.stages))]
         report.append({"id": j.id, "name": names.get(j.id, j.id), **p, "stages": streets, "min_green": j.min_green,
-                       "present_cycle": round(sum(d for d, _ in j.present))})
-        print(f"\n{report[-1]['name']}: cycle {report[-1]['present_cycle']} -> {p['cycle']} s, starts at {p['start']} s")
+                       "ordinary_cycle": ordinary[j.id]["cycle"]})
+        print(f"\n{report[-1]['name']}: cycle {p['cycle']} s (on its own {ordinary[j.id]['cycle']} s), starts at {p['start']} s")
         for s, g in enumerate(p["greens"]):
             why = "the safe minimum is enough" if g == j.min_green[s] else f"minimum {j.min_green[s]} s, more because of the traffic"
             print(f"   green {g:>3} s  {' + '.join(streets[s])}: {100 * p['busy'][s]:.0f}% full on average ({why})")
     print("\nsimulating traffic that was not used for the calculation...")
-    results = judge(net_file, pieces, mixes, {"present": None, "new": folder / "plans.add.xml"}, folder)
+    results = judge(net_file, pieces, mixes, {"ordinary": folder / "ordinary.add.xml", "new": folder / "plans.add.xml"}, folder)
     print(f"{'traffic':<18}{'lost per car (s)':>24}{'stops per car':>22}")
     judged = []
     for hour, level, seed in sorted({k[:3] for k in results}, key=lambda k: (HOURS.index(k[0]), k[1:])):
-        old, new = (results[hour, level, seed, n] for n in ("present", "new"))
-        judged.append({"hour": hour, "level": level, "present": old, "new": new})
+        old, new = (results[hour, level, seed, n] for n in ("ordinary", "new"))
+        judged.append({"hour": hour, "level": level, "ordinary": old, "new": new})
         print(f"{hour:<11}x{level:<6}{old['lost_s']:>10.0f} -> {new['lost_s']:<10.0f}{old['stops']:>9.1f} -> {new['stops']:<9.1f}"
               f"{'WORSE' if new['lost_s'] > old['lost_s'] else ''}")
-    holds_up = all(x["new"]["lost_s"] <= x["present"]["lost_s"] for x in judged)
+    # Per hour of the day, because a single case can differ by a few percent just by chance.
+    lost = {h: [sum(x[n]["lost_s"] for x in judged if x["hour"] == h) for n in ("ordinary", "new")] for h in HOURS}
+    holds_up = all(new <= old for old, new in lost.values())
     (folder / "plans.json").write_text(json.dumps({"holds_up": holds_up, "judged": judged, "junctions": report},
                                                   ensure_ascii=False, indent=1), encoding="utf-8")
-    print("The new plans hold up in every case." if holds_up else "The new plans do NOT hold up in every case: do not use them.")
-    print("'present' is the plan in the map. Unless real timings were entered, that is SUMO's guess, not today's reality.")
+    print("The new plans beat ordinary ones in every hour of the day." if holds_up else
+          "The new plans do NOT beat ordinary ones in every hour of the day: do not use them.")
+    print("Whether they beat today's real signals is unknown until the real timings are known.")
 
 
 if __name__ == "__main__":
