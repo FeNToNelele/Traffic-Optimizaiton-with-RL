@@ -109,6 +109,11 @@ class MapTest(unittest.TestCase):
         self.assertEqual(lane_links(2, 2), [(0, 0), (1, 1)])
         self.assertEqual(lane_links(2, 3), [(0, 0), (0, 1), (1, 1), (1, 2)])
 
+    def test_turning_lanes_do_not_end_at_a_small_signal_before_the_junction(self):
+        net = sumolib.net.readNet(str(ROOT / "maps" / "eger" / "map.net.xml"))
+        onward = net.getEdge("-26254500#2").getOutgoing()[net.getEdge("-623917437")]  # Vörösmarty Mihály utca
+        self.assertEqual({c.getFromLane().getIndex() for c in onward}, {0, 1, 2, 3})
+
 
 class DriversTest(unittest.TestCase):
     def test_shares_of_the_drivers_add_up(self):

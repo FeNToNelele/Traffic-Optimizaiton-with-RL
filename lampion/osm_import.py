@@ -149,18 +149,21 @@ def lane_links(before, after):
 
 def continue_all_lanes(net_file):
     """SUMO often lets only some lanes continue where a road widens or a service road leaves it; the rest looks like
-    a turning lane, and everybody queues in one lane."""
+    a turning lane, and everybody queues in one lane. Some lanes even get no way on at all, or only a U-turn."""
     net = sumolib.net.readNet(str(net_file))
     lines = []
     for edge in net.getEdges():
-        if edge.getToNode().getType() == "traffic_light" or edge.getLaneNumber() < 2:
+        lanes = edge.getLaneNumber()
+        if lanes < 2:
             continue
         onward = {e: c for e, c in edge.getOutgoing().items() if any(x.getDirection() != "t" for x in c)}
         main = [e for e in onward if e.getType() != "highway.service"]
-        if len(main) != 1 or main[0].getLaneNumber() < edge.getLaneNumber():
-            continue
         have = {(c.getFromLane().getIndex(), e.getID(), c.getToLane().getIndex()) for e, cs in edge.getOutgoing().items() for c in cs}
-        want = {(i, main[0].getID(), k) for i, k in lane_links(edge.getLaneNumber(), main[0].getLaneNumber())}
+        ahead = [e for e, c in onward.items() if e.getLaneNumber() == lanes and any(x.getDirection() == "s" for x in c)]
+        useful = {c.getFromLane().getIndex() for cs in onward.values() for c in cs}
+        want = {(i, ahead[0].getID(), i) for i in range(lanes) if ahead and i not in useful}
+        if edge.getToNode().getType() != "traffic_light" and len(main) == 1 and main[0].getLaneNumber() >= lanes:
+            want |= {(i, main[0].getID(), k) for i, k in lane_links(lanes, main[0].getLaneNumber())}
         if want - have:
             lines += [f'<connection from="{edge.getID()}" to="{to}" fromLane="{i}" toLane="{k}"/>' for i, to, k in sorted(have | want)]
     patch = net_file.with_suffix(".con.xml")

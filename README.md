@@ -94,6 +94,17 @@ Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and 
 
 To watch the simulation, open `watch_<hour>_present.sumocfg` or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
 
+## Reality check
+
+Compare the simulated travel times with TomTom's typical Tuesday. One request holds a whole tour of the town, so Eger needs 9 requests in total, and answers are kept in `data/traffic/travel_times/`, so nothing is asked twice. The key must be allowed to use TomTom's Routing API.
+
+```
+python -m lampion.travel_times eger
+python -m lampion.travel_times eger --send 9
+```
+
+The first command only shows the plan and sends nothing.
+
 ## Layout
 
 | Folder | Contents |
