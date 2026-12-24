@@ -31,7 +31,7 @@ import openpyxl
 import sumolib
 from sumolib.geomhelper import distancePointToPolygon, polyLength, positionAtShapeOffset
 
-from lampion import stations, suggest
+from lampion import closeup, stations, suggest
 from lampion.counts import pdf_text
 from lampion.osm_import import ROOT
 
@@ -120,12 +120,17 @@ def counted_roads():
     return pickle.loads(file.read_bytes())
 
 
+def country_km(lon, lat):
+    """Place on the map of the country, in km."""
+    return (lon - 16) * 75.7, (48.7 - lat) * 111.3
+
+
 def country_map():
     """{"roads": [[[x, y], ...]], "towns": {slug: [x, y]}} in km for choosing a town; y grows downwards."""
     file = SOURCES / "country.json"
     if not file.exists():
         def km(lon, lat):
-            return [round((lon - 16) * 75.7, 1), round((48.7 - lat) * 111.3, 1)]
+            return [round(x, 1) for x in country_km(lon, lat)]
 
         roads = []
         for number, ways in counted_roads()[0].items():
@@ -181,15 +186,17 @@ def street_lines(net, flows):
     return lines
 
 
-def wave_line(net, junctions):
-    """The way along the lights of a green wave, as one line."""
+def wave_ways(net, junctions):
+    """The way along the lights of a green wave, there and back; None where there is no way."""
     nodes = [{c[0].getEdge().getToNode() for c in tls.getConnections()} for tls in junctions]
     middle = [np.mean([n.getCoord()[:2] for n in at], axis=0) for at in nodes]
     a, b = max(combinations(range(len(nodes)), 2), key=lambda p: np.linalg.norm(middle[p[0]] - middle[p[1]]))
-    ways = [net.getShortestPath(x, y)[0] for s, t in ((a, b), (b, a)) for n in nodes[s] for m in nodes[t]
-            for x in n.getOutgoing() for y in m.getIncoming()]
-    way = min(filter(None, ways), key=lambda w: sum(e.getLength() for e in w), default=())
-    return [[round(x), round(-y)] for e in way for x, y in middle_line(e)]
+    return [min(filter(None, (net.getShortestPath(x, y)[0] for n in nodes[s] for m in nodes[t] for x in n.getOutgoing() for y in m.getIncoming())),
+                key=way_length, default=None) for s, t in ((a, b), (b, a))]
+
+
+def way_length(way):
+    return sum(e.getLength() for e in way)
 
 
 def rebuild_data(report):
@@ -215,6 +222,7 @@ def app_data(town):
     flows = [json.loads((map_dir / f"flows_{h}.json").read_text(encoding="utf-8")) for h in HOURS]
     plans = json.loads((outputs / "signals" / "plans.json").read_text(encoding="utf-8"))
     signals = {t.getID(): t for t in net.getTrafficLights()}
+    programs = closeup.programs(outputs / "signals", HOURS)
     junctions = []
     for p in plans["junctions"]:
         ends = {c[0].getEdge().getToNode() for c in signals[p["id"]].getConnections()}
@@ -225,12 +233,20 @@ def app_data(town):
             roads[e.getID()] = {"name": e.getName(), "cars": [f.get(e.getID(), 0) for f in flows], "lanes": e.getLaneNumber()}
         if p["name"] == p["id"]:  # only very short streets lead to it
             p["name"] = " / ".join(sorted({r["name"] for r in roads.values() if r["name"]}))
-        junctions.append({**p, "x": round(sum(xs) / len(xs)), "y": round(-sum(ys) / len(ys)), "roads": list(roads.values())})
+        junctions.append({**p, "x": round(sum(xs) / len(xs)), "y": round(-sum(ys) / len(ys)), "roads": list(roads.values()), "signals": programs[p["id"]],
+                          "moves": closeup.moves(signals[p["id"]], programs[p["id"]]), "arrows": closeup.arrows(signals[p["id"]])})
+    number = {j["id"]: i for i, j in enumerate(junctions)}
+    x, y = (sum(j[k] for j in junctions) / len(junctions) for k in "xy")
+    km = country_km(*net.convertXY2LonLat(x, -y))
     accuracy = {h: json.loads((outputs / f"accuracy_{h}.json").read_text(encoding="utf-8")) for h in HOURS}
     advice = {h: suggest.suggestions(junctions, h) for h in HOURS}
     for s in (s for list_ in advice.values() for s in list_ if s["kind"] == "wave"):
-        s["line"] = wave_line(net, [signals[junctions[i]["id"]] for i in s["junctions"]])
-    return {"name": town["name"], "slug": town["slug"], "residents": town["residents"], "hours": HOURS, "streets": street_lines(net, flows),
+        ways = [w for w in wave_ways(net, [signals[junctions[i]["id"]] for i in s["junctions"]]) if w]
+        s["line"] = [[round(x), round(-y)] for e in min(ways, key=way_length, default=()) for x, y in middle_line(e)]
+        s["drives"] = [d for d in (closeup.drive(w, number, net) for w in ways) if len(d) > 1]
+    return {"name": town["name"], "slug": town["slug"], "residents": town["residents"], "hours": HOURS,
+            "place": [km[0] - x / 1000, km[1] - y / 1000],  # where the town's (0, 0) is on the map of the country
+            "surface": closeup.surface(net, [(j["x"], -j["y"]) for j in junctions]), "streets": street_lines(net, flows),
             "junctions": junctions, "judged": plans["judged"], "verdict": plans["verdict"], "accuracy": accuracy,
             "suggestions": advice, "rebuild": rebuild_data(json.loads((outputs / "signals" / "rebuild.json").read_text(encoding="utf-8")))}
 

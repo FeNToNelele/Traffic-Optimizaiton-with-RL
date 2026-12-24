@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --paper: #fff; --ground: #f7f8f5; --ink: #1d2529; --muted: #5e686c; --rule: #e1e5e0; --street: #dce1de; --traffic: #b3c0c1;
-  --ok: #23805a; --ok-soft: #e4f1ea; --bad: #b5402f;
+  --ok: #23805a; --ok-soft: #e4f1ea; --bad: #b5402f; --wait: #c98a1b;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; margin: 0; }
@@ -64,10 +64,27 @@ h2 { margin: 24px 0 0; font-size: 20px; font-weight: 500; }
 .back { display: flex; margin: -8px 0 10px -8px; padding: 8px; border: 0; border-radius: 10px; background: none; }
 .back:hover { background: var(--ground); }
 
-.greens { margin-top: 6px; }
-.greens li { margin-top: 16px; line-height: 1.25; }
-.greens div { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.greens i { height: 10px; border-radius: 5px; background: var(--ok); }
+.tabs { display: flex; flex: 1; gap: 4px; padding: 4px; border-radius: 12px; background: var(--ground); }
+.tabs button { flex: 1; min-height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); }
+.tabs [aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 5px #1d252926; }
+h1 + .tabs { margin-top: 18px; }
+.player { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.round { display: grid; flex: none; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--ok); color: #fff; }
+.facts { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; margin: 16px 0 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: right; white-space: nowrap; }
+.worse { color: var(--bad) !important; }
+.moves > li { margin-top: 18px; line-height: 1.25; }
+.moves p { display: flex; gap: 8px; margin-left: -4px; }
+.moves small { color: var(--muted); font-size: 15px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 15px; }
+.bar small { flex: none; width: 34px; }
+.bar > span { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.bar.new > span { color: var(--ink); }
+.track { position: relative; flex: 1; height: 10px; border-radius: 4px; background: var(--rule); }
+.track i { position: absolute; top: 0; height: 100%; border-radius: 4px; background: var(--muted); }
+.new .track i { background: var(--ok); }
+.on .track::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(var(--clock, 0) * 100%); width: 2px; background: var(--ink); }
 .progress { height: 6px; margin: 22px 0 12px; border-radius: 3px; background: var(--rule); overflow: hidden; }
 .progress i { display: block; height: 100%; border-radius: 3px; background: var(--ok); transition: width .6s; }
 

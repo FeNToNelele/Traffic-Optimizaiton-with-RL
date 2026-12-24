@@ -28,7 +28,7 @@ The earlier reinforcement-learning version lives on the `legacy-rl` branch and t
 python -m lampion.app
 ```
 
-Opens in the browser on this computer. Choose a Hungarian town (8,000 to 250,000 residents) on the map and ask for suggestions. The first calculation takes some minutes; then the map shows the three most useful changes (streets to coordinate, lights to retime), how much waiting they save, where waiting grows and which junctions are overloaded. Click a light for its green times, or an overloaded junction for what could be rebuilt there (lane arrows, a new lane, a roundabout), and "i" for how sure all this is. The same without the browser:
+Opens in the browser on this computer. Choose a Hungarian town (8,000 to 250,000 residents) on the map and ask for suggestions. The first calculation takes some minutes; then the map shows the three most useful changes (streets to coordinate, lights to retime), how much waiting they save, where waiting grows and which junctions are overloaded. Click a light to see from close by when every direction has green, before and after, or an overloaded junction for what could be rebuilt there (lane arrows, a new lane, a roundabout), and "i" for how sure all this is. The same without the browser:
 
 ```
 python -m lampion.city Gyöngyös
@@ -43,7 +43,7 @@ The software has four parts, which only exchange files, so each can be replaced 
 | Map importer | What do the streets and signals look like? | `osm_import` | `maps/<name>/map.net.xml`, `junctions.json` |
 | Traffic estimate | How many cars go where, and when? | `stations`, `counts`, `demand` | `maps/<name>/flows_<hour>.json` |
 | Optimizer | Which timings are best, do they hold up, and what is worth changing? | `optimize`, judged by `simulate`; `suggest`; `rebuild` with `space` for overloaded junctions | `outputs/<name>/signals/` |
-| App | What does the user see? | `app`, `web/` | |
+| App | What does the user see? | `app`, `web/`, `closeup` | |
 
 `city` runs them in this order. The sections below are about the single parts.
 
