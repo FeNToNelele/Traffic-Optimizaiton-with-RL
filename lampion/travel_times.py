@@ -197,7 +197,7 @@ def main():
         simulate.write_cars(pieces, 101, folder / f"normal_{h}.rou.xml", simulate.heavy_mix(routes[h], net, heavy))
     # With our plans: the real ones are unknown, and SUMO's guesses jam streets that flow in reality.
     with ThreadPoolExecutor() as pool:
-        ours = dict(zip(DEPART, pool.map(lambda h: simulated_times(net_file, folder / f"normal_{h}.rou.xml", folder / "plans.add.xml", folder),
+        ours = dict(zip(DEPART, pool.map(lambda h: simulated_times(net_file, folder / f"normal_{h}.rou.xml", folder / f"plans_{h}.add.xml", folder),
                                          DEPART)))
     print(f"\n{'':<11}{'stretches':>10}{'km/h empty road':>22}{'km/h in traffic':>22}{'typical error':>15}{'within 25%':>12}")
     print(f"{'':<21}{'ours / TomTom':>22}{'ours / TomTom':>22}")

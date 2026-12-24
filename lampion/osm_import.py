@@ -44,6 +44,8 @@ OVERPASS_URLS = [
 POINT_BEFORE_JUNCTION_M = 30
 # Shorter approaches are links inside a bigger junction, not real roads.
 MIN_APPROACH_M = 20
+MAX_BEND = 170  # degrees in one junction; more is a loop or a U-turn, not a way across
+MAX_STAGES = 4  # a signal at several points with more greens than this was put together badly by SUMO
 
 
 def download_osm(bbox, out_file):
@@ -82,6 +84,21 @@ def is_public(tags):
                                                 and tags.get("service") not in ("driveway", "parking_aisle", "alley"))
 
 
+def trust_the_arrows(tags):
+    """Some roads have fewer lanes on the map than arrows painted on them (1 lane, "left|through"). The arrows are right."""
+    tags = dict(tags)
+    for lanes in ("lanes", "lanes:forward", "lanes:backward"):
+        if lanes == "lanes" and tags.get("oneway") != "yes":
+            continue  # both directions together
+        arrows = tags.get(f"turn:{lanes}", "").count("|") + 1
+        missing = arrows - int(tags[lanes]) if tags.get(lanes, "").isdigit() else 0
+        if missing > 0:
+            tags[lanes] = str(arrows)
+            if lanes != "lanes" and tags.get("lanes", "").isdigit():
+                tags["lanes"] = str(int(tags["lanes"]) + missing)
+    return tags
+
+
 def extract_osm(pbf, bbox, out_file):
     """Cut roads, turn restrictions, buildings, land use and facilities out of a .osm.pbf file."""
     import osmium
@@ -102,7 +119,7 @@ def extract_osm(pbf, bbox, out_file):
             elif o.is_way():
                 if any(k in o.tags for k in keep) and is_public(o.tags) and any(inside(n.location) for n in o.nodes):
                     ways.add(o.id)
-                    writer.add(o)
+                    writer.add(o.replace(tags=trust_the_arrows(o.tags)))
             elif o.tags.get("type") == "restriction":
                 if all(m.ref in ways for m in o.members if m.type == "w"):
                     writer.add(o)
@@ -139,6 +156,74 @@ def build_network(osm_file, net_file, signals=()):
     if all(t.exists() for t in typemaps):
         cmd += ["--type-files", ",".join(map(str, typemaps))]
     subprocess.run(cmd, check=True)
+
+
+def split_signals(net):
+    """[{node ids}] of the signals that stand at several points of one junction and have too many stages: every point
+    got its own greens, so cars stop again inside the junction."""
+    found = []
+    for tls in net.getTrafficLights():
+        points = {c[0].getEdge().getToNode() for c in tls.getConnections()}
+        states = {p.state for p in next(iter(tls.getPrograms().values())).getPhases()}
+        greens = [s for s in states if "y" not in s and "g" in s.lower()]
+        if len(points) > 1 and len(greens) > MAX_STAGES:
+            # Points without a signal of their own, in the middle of the junction, belong to it too.
+            after = {e.getToNode() for p in points for e in p.getOutgoing() if e.getLength() < MIN_APPROACH_M}
+            before = {e.getFromNode() for p in points for e in p.getIncoming() if e.getLength() < MIN_APPROACH_M}
+            found.append({p.getID() for p in points | (after & before)})
+    return found
+
+
+def bend(before, after):
+    """Degrees that a driver turns from one street into the next."""
+    (x1, y1), (x2, y2) = before.getRawShape()[-2:]
+    (x3, y3), (x4, y4) = after.getRawShape()[:2]
+    angle = math.degrees(math.atan2(y4 - y3, x4 - x3) - math.atan2(y2 - y1, x2 - x1))
+    return abs((angle + 180) % 360 - 180)
+
+
+def turns_across(net, points):
+    """{(edge into the junction, edge out of it)} that people really drive, over the small streets inside it."""
+    turns = set()
+    for start in {e for p in points for e in net.getNode(p).getIncoming() if e.getFromNode().getID() not in points}:
+        todo, least = [(start, 0)], {start: 0}
+        for edge, turned in todo:  # grows while we walk through it
+            for after in edge.getOutgoing():
+                total = turned + bend(edge, after)
+                if total > MAX_BEND or total >= least.get(after, 999):
+                    continue
+                least[after] = total
+                if after.getToNode().getID() in points:
+                    todo.append((after, total))
+                else:
+                    turns.add((start.getID(), after.getID()))
+    return turns
+
+
+def join_split_junctions(net_file):
+    """Makes one junction out of the points of such a signal; SUMO then builds new stages for it."""
+    before = sumolib.net.readNet(str(net_file), withPrograms=True)
+    found = split_signals(before)
+    if not found:
+        return
+    real = set().union(*(turns_across(before, points) for points in found))
+    nodes, connections = net_file.with_suffix(".nod.xml"), net_file.with_suffix(".con.xml")
+
+    def rebuild(node_lines, connection_lines):
+        nodes.write_text("\n".join(["<nodes>", *node_lines, "</nodes>"]), encoding="utf-8")
+        connections.write_text("\n".join(["<connections>", *connection_lines, "</connections>"]), encoding="utf-8")
+        subprocess.run([netconvert_binary(), "--sumo-net-file", str(net_file), "--node-files", str(nodes), "--connection-files",
+                        str(connections), "--output-file", str(net_file), "--output.street-names", "--output.original-names",
+                        "--no-warnings"], check=True)
+        nodes.unlink()
+        connections.unlink()
+
+    # First without a signal: SUMO connects every road with every other, and the signal must not be built for those turns.
+    rebuild([f'<join nodes="{" ".join(sorted(points))}" type="priority"/>' for points in found], [])
+    old = {n.getID() for n in before.getNodes()}
+    joined = [n for n in sumolib.net.readNet(str(net_file)).getNodes() if n.getID() not in old]
+    wrong = [(a.getID(), b.getID()) for n in joined for a in n.getIncoming() for b in a.getOutgoing() if (a.getID(), b.getID()) not in real]
+    rebuild([f'<node id="{n.getID()}" type="traffic_light"/>' for n in joined], [f'<delete from="{a}" to="{b}"/>' for a, b in wrong])
 
 
 def lane_links(before, after):
@@ -256,6 +341,7 @@ def main():
         download_osm(bbox, osm_file)
     print("building SUMO network...")
     build_network(osm_file, net_file, args.signals)
+    join_split_junctions(net_file)
     continue_all_lanes(net_file)
     junctions, segments = describe_junctions(net_file)
 

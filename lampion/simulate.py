@@ -31,6 +31,10 @@ HEAVY = {
                     shape="truck/semitrailer"),
 }
 
+# Drivers who wait for a gap accept smaller ones with time (0-1). ASSUMPTION: without it SUMO's left-turning drivers
+# wait at the stop line until the oncoming street is empty, and block everybody behind them.
+IMPATIENCE = 0.5
+
 APPROACH_M = 300  # length of road simulated before a junction
 MAIN_ROADS = ("trunk", "primary", "secondary")  # simulated up to the edge of town
 LINK_M = 800  # junctions closer than this along a road are simulated together
@@ -150,7 +154,8 @@ def vehicle_types():
     for name, v in {**DRIVERS, **HEAVY}.items():
         mean, spread = v["speed"]
         lines.append(f'<vType id="{name}" vClass="passenger" length="{v.get("length", 4.5)}" minGap="{v["gap"]}" accel="{v["accel"]}" '
-                     f'decel="{v["decel"]}" tau="{v["tau"]}" sigma="{v["sigma"]}" startupDelay="{v["reaction"]}" color="{v["color"]}" '
+                     f'decel="{v["decel"]}" tau="{v["tau"]}" sigma="{v["sigma"]}" impatience="{IMPATIENCE}" '
+                     f'startupDelay="{v["reaction"]}" color="{v["color"]}" '
                      f'speedFactor="normc({mean},{spread},{mean - 3 * spread:.2f},{mean + 3 * spread:.2f})" '
                      f'guiShape="{v.get("shape", "passenger")}"/>')
     return lines
@@ -171,28 +176,54 @@ def write_cars(pieces, seed, out_file, mix=None):
     with open(out_file, "w", encoding="utf-8") as f:
         f.write("\n".join(["<routes>", *vehicle_types()]) + "\n")
         for i, (t, p, kind) in enumerate(cars):
-            f.write(f'<vehicle id="{i}" type="{kind}" depart="{t:.1f}" departLane="best" departSpeed="max"><route edges="{" ".join(p)}"/></vehicle>\n')
+            f.write(f'<vehicle id="{i}" type="{kind}" depart="{t:.1f}" departLane="best" departSpeed="max">'
+                    f'<route edges="{" ".join(p)}"/></vehicle>\n')
         f.write("</routes>\n")
     return len(cars)
 
 
+def time_lost(cars, trips):
+    """(seconds lost per car on the road and queueing to enter, {first edge: car-hours per hour queueing to enter it}).
+
+    cars: {id: (wanted departure, first edge)}, trips: {id: (seconds lost on the road, seconds queueing to enter)}.
+    Every car of the measured time counts, also those that never got in; otherwise a plan would gain by keeping cars out."""
+    lost, entering, n = 0.0, Counter(), 0
+    for i, (wanted, edge) in cars.items():
+        if wanted < WARM_UP_S:
+            continue
+        on_road, queued = trips.get(i, (0.0, WARM_UP_S + MEASURED_S - wanted))
+        lost += on_road + queued
+        entering[edge] += queued / MEASURED_S
+        n += 1
+    return lost / n, entering
+
+
 def run(net_file, cars_file, plans_file, out_file):
-    """Average seconds lost per car (waiting, braking, queueing to enter), stops per car, and cars that got stuck."""
+    """Average seconds lost per car (waiting, braking, queueing to enter), stops per car, cars that got stuck, and
+    the car-hours lost per hour on every edge (with the queue to enter it)."""
     import sumo
 
     cmd = [str(Path(sumo.SUMO_HOME) / "bin" / "sumo"), "-n", str(net_file), "-r", str(cars_file), "--no-step-log", "--no-warnings",
            "--end", str(WARM_UP_S + MEASURED_S), "--tripinfo-output", str(out_file), "--tripinfo-output.write-unfinished",
            "--time-to-teleport", "300", "--collision.action", "none", "--statistic-output", str(out_file) + ".stat"]
-    if plans_file:
-        cmd += ["-a", str(plans_file)]
+    edges_file, wish = Path(f"{out_file}.edges"), Path(f"{out_file}.add.xml")
+    wish.write_text(f'<additional><edgeData id="lost" file="{edges_file.name}" begin="{WARM_UP_S}" excludeEmpty="true"/></additional>',
+                    encoding="utf-8")
+    cmd += ["-a", ",".join(str(f) for f in (plans_file, wish) if f)]
     subprocess.run(cmd, check=True, capture_output=True)
-    lost, stops, n = 0.0, 0, 0
+    trips, stops, n = {}, 0, 0
     for _, t in ET.iterparse(out_file):
-        if t.tag == "tripinfo" and float(t.get("depart")) >= WARM_UP_S:
-            lost += float(t.get("timeLoss")) + float(t.get("departDelay"))
-            stops += int(t.get("waitingCount"))
-            n += 1
+        if t.tag == "tripinfo":
+            trips[t.get("id")] = float(t.get("timeLoss")), float(t.get("departDelay"))
+            if float(t.get("depart")) >= WARM_UP_S:
+                stops += int(t.get("waitingCount"))
+                n += 1
         t.clear()
+    cars = {v.get("id"): (float(v.get("depart")), v.find("route").get("edges").split()[0]) for v in ET.parse(cars_file).getroot().iter("vehicle")}
+    lost, lost_at = time_lost(cars, trips)
+    for e in ET.parse(edges_file).getroot().iter("edge"):
+        lost_at[e.get("id")] += float(e.get("timeLoss", 0)) / MEASURED_S
     stat = ET.parse(str(out_file) + ".stat").getroot()
-    return {"cars": n, "lost_s": lost / n, "stops": stops / n, "stuck": int(stat.find("teleports").get("total")),
-            "not_entered": int(stat.find("vehicles").get("waiting"))}
+    return {"cars": n, "lost_s": lost, "stops": stops / n, "stuck": int(stat.find("teleports").get("total")),
+            "not_entered": int(stat.find("vehicles").get("waiting")),
+            "lost_at": lost_at}

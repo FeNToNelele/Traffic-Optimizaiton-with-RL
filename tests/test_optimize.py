@@ -7,14 +7,14 @@ import numpy as np
 import sumolib
 
 from lampion import simulate
-from lampion.optimize import (ALL_RED, MAX_CYCLE, MIN_CYCLE, MIN_GREEN, YELLOW, Junction, calculate, green_wave, ordinary_plans, program, split,
-                              waiting)
+from lampion.optimize import (ALL_RED, MAX_CYCLE, MIN_CYCLE, MIN_GREEN, YELLOW, Junction, calculate, green_wave, ordinary_plans, passing,
+                              program, split, waiting)
 from lampion.osm_import import ROOT, is_public, lane_links
 
 
 def one_lane_each(a, b):
     """Two roads with one lane each, one stage each."""
-    return np.array([[a, b]], float), np.array([[[1800, 0], [0, 1800]]], float)
+    return np.array([[a, b]], float), np.array([[[1800, 0], [0, 1800]]], float), np.full((1, 2, 2), np.inf)
 
 
 class TwoStages:
@@ -79,8 +79,20 @@ class CalculationTest(unittest.TestCase):
         assert greens.sum() + 10 == 90
 
     def test_more_traffic_waits_longer(self):
-        volume, rate = one_lane_each(400, 400)
-        assert waiting(volume * 1.5, rate, [40, 40], 90) > 1.5 * waiting(volume, rate, [40, 40], 90)
+        volume, *lanes = one_lane_each(400, 400)
+        assert waiting(volume * 1.5, *lanes, [40, 40], 90) > 1.5 * waiting(volume, *lanes, [40, 40], 90)
+
+    def test_a_lane_whose_cars_need_different_greens_is_not_forgotten(self):
+        j = Junction.__new__(Junction)
+        j.links, j.index, j.stages = [("x", "in", "left"), ("x", "in", "right")], [0, 1], ["Gr", "rG"]
+        j.lanes, j.queues, j.ahead = ["lane"], [["lane"], ["lane"]], [2, 2]
+        volume, rate, most = j.load({("in", "left"): 300, ("in", "right"): 100})
+        self.assertEqual(volume.tolist(), [400])
+        assert (rate > 0).all()
+        # Two cars fit ahead of the shared lane, so the third car of the other direction blocks it; by then 3 x 3 (or 3 / 3) have passed.
+        np.testing.assert_allclose(most, [[2 + 3 * 3, 2 + 3 / 3]])
+        # Longer greens do not help such a lane, more frequent ones do.
+        assert passing(rate, most, [50, 50], 110) < passing(rate, most, [25, 25], 60)
 
     def test_green_wave_follows_the_driving_time(self):
         class Light:
@@ -123,6 +135,13 @@ class MapTest(unittest.TestCase):
 
 
 class DriversTest(unittest.TestCase):
+    def test_cars_that_never_got_in_have_waited_too(self):
+        end = simulate.WARM_UP_S + simulate.MEASURED_S
+        cars = {"early": (10, "a"), "drove": (1000, "a"), "queued": (end - 360, "b")}
+        lost, entering = simulate.time_lost(cars, {"early": (500, 0), "drove": (30, 10)})
+        self.assertEqual(lost, (40 + 360) / 2)
+        self.assertAlmostEqual(entering["b"], 0.1)  # one car, a tenth of an hour
+
     def test_shares_of_the_drivers_add_up(self):
         self.assertAlmostEqual(sum(d["share"] for d in simulate.DRIVERS.values()), 1)
 

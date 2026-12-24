@@ -22,6 +22,31 @@ Traffic signal timing tool built on [SUMO](https://eclipse.dev/sumo/).
 
 The earlier reinforcement-learning version lives on the `legacy-rl` branch and the `rl-final` tag.
 
+## The app
+
+```
+python -m lampion.app
+```
+
+Opens in the browser on this computer. Choose a Hungarian town (8,000 to 250,000 residents) on the map and ask for suggestions. The first calculation takes some minutes; then the map shows the three most useful changes (streets to coordinate, lights to retime), how much waiting they save, where waiting grows and where timing is not enough. Click a light for its green times, and "i" for how sure all this is. The same without the browser:
+
+```
+python -m lampion.city Gyöngyös
+```
+
+The first start downloads three source files (about 340 MB) to `data/sources/`. After that no map server is asked, for any town.
+
+The software has four parts, which only exchange files, so each can be replaced on its own:
+
+| Part | Question | Code | Result |
+|---|---|---|---|
+| Map importer | What do the streets and signals look like? | `osm_import` | `maps/<name>/map.net.xml`, `junctions.json` |
+| Traffic estimate | How many cars go where, and when? | `stations`, `counts`, `demand` | `maps/<name>/flows_<hour>.json` |
+| Optimizer | Which timings are best, do they hold up, and what is worth changing? | `optimize`, judged by `simulate`; `suggest` | `outputs/<name>/signals/` |
+| App | What does the user see? | `app`, `web/` | |
+
+`city` runs them in this order. The sections below are about the single parts.
+
 ## Traffic data
 
 Put the API keys into `.env` in the project root (never committed):
@@ -84,13 +109,13 @@ python -m lampion.day_levels monitor.pdf --map eger
 
 ## Signal plans
 
-Calculates one general signal plan per junction and judges it in SUMO on traffic it has not seen (needs the traffic estimate for `morning`, `midday` and `afternoon` first; takes a few minutes):
+Calculates a general signal plan for the morning, midday and afternoon at every junction, and judges them in SUMO on traffic they have not seen (needs the traffic estimate for `morning`, `midday` and `afternoon` first; takes a few minutes):
 
 ```
 python -m lampion.optimize eger
 ```
 
-Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with the plans in the map, which are mostly SUMO's guesses and not the real timings. How it works: `docs/optimizer-design.md`.
+Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with ordinary plans: every junction timed well for its own traffic at that time of day, but not coordinated. The real timings are not known. How it works: `docs/optimizer-design.md`.
 
 To watch the simulation, open `watch_<hour>_ordinary.sumocfg` (every junction timed well, but on its own) or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
 

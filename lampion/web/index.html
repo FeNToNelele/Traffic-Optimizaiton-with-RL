@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampion</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="hidden" aria-hidden="true">
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 3h6l2 4v8a5 5 0 0 1-10 0V7zM12 1v2M10 22h4"/><circle cx="12" cy="12" r="2.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6.5L4.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-morning" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 9V3M9.5 5.5 12 3l2.5 2.5"/></symbol>
+  <symbol id="i-midday" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-afternoon" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.5 6.5 12 9l2.5-2.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5 21 19H3z"/></symbol>
+</svg>
+<canvas id="map" role="img"></canvas>
+<a class="wordmark" href="#"><svg aria-hidden="true"><use href="#i-lamp"/></svg>Lampion</a>
+<fieldset id="lang">
+  <legend class="hidden" data-t="language"></legend>
+  <input type="radio" name="lang" id="lang-hu" value="hu"><label for="lang-hu">HU</label>
+  <input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">EN</label>
+</fieldset>
+<aside id="panel" aria-live="polite"></aside>
+<fieldset id="hour" hidden>
+  <legend class="hidden" data-t="hour"></legend>
+  <input type="radio" name="hour" id="h0" value="0" checked><label for="h0"><svg aria-hidden="true"><use href="#i-morning"/></svg><span data-t="morning"></span></label>
+  <input type="radio" name="hour" id="h1" value="1"><label for="h1"><svg aria-hidden="true"><use href="#i-midday"/></svg><span data-t="midday"></span></label>
+  <input type="radio" name="hour" id="h2" value="2"><label for="h2"><svg aria-hidden="true"><use href="#i-afternoon"/></svg><span data-t="afternoon"></span></label>
+</fieldset>
+<dialog id="about"></dialog>
+<datalist id="town-names"></datalist>
+<p class="credit">© OpenStreetMap contributors · Magyar Közút · KSH</p>
+</body>
+</html>

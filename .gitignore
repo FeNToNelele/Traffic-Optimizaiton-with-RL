@@ -14,5 +14,14 @@ outputs/
 # Collected traffic readings (provider terms limit redistribution)
 data/traffic/
 
+# Country-wide source files (large, re-downloadable)
+data/sources/
+
 # Raw OpenStreetMap downloads (large, re-downloadable)
 maps/*/area.osm.xml
+
+# Maps of towns calculated with the app (rebuilt from data/sources/)
+maps/*
+!maps/eger*
+!maps/_obsolete
+!maps/test

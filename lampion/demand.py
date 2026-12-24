@@ -332,7 +332,9 @@ def main():
                for s, v in stations.items()}
 
     # Only streets that can be reached from a counted road and back, so no trip gets stuck.
-    inner = next(v for v in stations.values() if not v["gate"])
+    inner = next((v for v in stations.values() if not v["gate"]), None)
+    if not inner:
+        raise SystemExit("no counting station inside the town, so the traffic cannot be estimated")
     gate_edges = {e for v in stations.values() if v["gate"] for e in v["edges"]}
     usable = connected_edges(net, net.getEdge(inner["edges"][0]), gate_edges)
     middle = {e.getID(): sumolib.geomhelper.positionAtShapeOffset(e.getShape(), e.getLength() / 2) for e in net.getEdges()}
@@ -380,7 +382,10 @@ def main():
         # The counts cannot check this split, so look at it: far from 50/50 is suspicious.
         split = "/".join(f"{volume(routes, weights, {e}):.0f}" for e in stations[s]["edges"])
         print(f"{s:<9}{count:>7.0f}{before:>12.0f}{fitted:>8.0f}{hidden:>8}{split:>13}  {stations[s]['road']}")
-    print(f"typical (median) error on a street without a count: {statistics.median(errors):.0f}%, worst {max(errors):.0f}%")
+    if errors:
+        print(f"typical (median) error on a street without a count: {statistics.median(errors):.0f}%, worst {max(errors):.0f}%")
+    accuracy = {"stations": len(targets), "gates": len(gates), "residents": round(sum(sizes["home"].values())), "errors_pct": errors}
+    (routes_file.parent / f"accuracy_{args.hour}.json").write_text(json.dumps(accuracy), encoding="utf-8")
     print("->", out_file)
 
 
