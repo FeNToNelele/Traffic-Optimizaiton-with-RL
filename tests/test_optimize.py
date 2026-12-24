@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import numpy as np
 import sumolib
@@ -6,7 +9,7 @@ import sumolib
 from lampion import simulate
 from lampion.optimize import (ALL_RED, MAX_CYCLE, MIN_CYCLE, MIN_GREEN, YELLOW, Junction, calculate, green_wave, program, split,
                               waiting)
-from lampion.osm_import import ROOT
+from lampion.osm_import import ROOT, is_public, lane_links
 
 
 def one_lane_each(a, b):
@@ -93,6 +96,33 @@ class CalculationTest(unittest.TestCase):
         assert first != second
         assert all(70 <= w <= 130 for w, _, _ in first)
         assert first == simulate.scenario(pieces, 1.0, 0.3, 1)
+
+
+class MapTest(unittest.TestCase):
+    def test_petrol_stations_are_kept_but_private_drives_are_not(self):
+        self.assertTrue(is_public({"highway": "service"}))
+        self.assertTrue(is_public({"highway": "residential", "access": "private"}))
+        self.assertFalse(is_public({"highway": "service", "access": "private"}))
+        self.assertFalse(is_public({"highway": "service", "service": "parking_aisle"}))
+
+    def test_both_lanes_can_reach_the_middle_when_a_road_widens(self):
+        self.assertEqual(lane_links(2, 2), [(0, 0), (1, 1)])
+        self.assertEqual(lane_links(2, 3), [(0, 0), (0, 1), (1, 1), (1, 2)])
+
+
+class DriversTest(unittest.TestCase):
+    def test_shares_of_the_drivers_add_up(self):
+        self.assertAlmostEqual(sum(d["share"] for d in simulate.DRIVERS.values()), 1)
+
+    def test_buses_and_trucks_appear_as_often_as_counted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cars = Path(folder) / "cars.rou.xml"
+            simulate.write_cars([(4000, 0.0, ["a", "b"]), (4000, 0.0, ["c", "d"])], 1, cars, {("a", "b"): (0.05, 0.03, 0.02)})
+            vehicles = [(v.get("type"), v.find("route").get("edges")) for v in ET.parse(cars).getroot().iter("vehicle")]
+        counted = [kind for kind, route in vehicles if route == "a b"]
+        self.assertAlmostEqual(counted.count("bus") / len(counted), 0.05, delta=0.015)
+        self.assertAlmostEqual(counted.count("truck") / len(counted), 0.03, delta=0.015)
+        self.assertFalse([kind for kind, route in vehicles if route == "c d" and kind in simulate.HEAVY])
 
 
 if __name__ == "__main__":

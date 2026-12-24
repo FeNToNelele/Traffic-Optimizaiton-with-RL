@@ -28,8 +28,8 @@ SECTION = re.compile(
     r".*?(?: (?P<year>\d{4}))? (?P<source>mért|képzett|felszorzott|becsült)(?: \d+)? "
     r"(?P<error>\d+,\d)% (?P<station>\S+)$", re.M)
 # The volumes of a station: its code, then 19 numbers. PCU = passenger car units.
-VOLUMES = re.compile(r"^(?P<station>\S+) (?P<design_hour_pcu>\d+) \d+ \d+ (?P<daily>\d+) (?P<daily_pcu>\d+)(?: \d+){14}$",
-                     re.M)
+VOLUMES = re.compile(r"^(?P<station>\S+) (?P<design_hour_pcu>\d+) \d+ \d+ (?P<daily>\d+) (?P<daily_pcu>\d+)(?: \d+){6} \d+ "
+                     r"(?P<bus>\d+) (?P<long_bus>\d+) (?P<truck>\d+) (?P<trailer>\d+) (?P<semitrailer>\d+) \d+ \d+$", re.M)
 
 
 def pdf_text(pdf, mode="-raw"):
@@ -54,6 +54,9 @@ def parse(text):
             "to_km": int(s["to_km"]) + int(s["to_m"]) / 1000,
             "daily_vehicles": daily,
             "design_hour_vehicles": round(hour_pcu * daily / daily_pcu),
+            "bus_share": round((int(v["bus"]) + int(v["long_bus"])) / daily, 4),
+            "truck_share": round(int(v["truck"]) / daily, 4),
+            "trailer_share": round((int(v["trailer"]) + int(v["semitrailer"])) / daily, 4),
             "error_pct": float(s["error"].replace(",", ".")),  # of the daily volume, 90% confidence
             "source": s["source"],
             "last_counted": int(s["year"]) if s["year"] else None,

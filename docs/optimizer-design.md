@@ -15,4 +15,6 @@
 
 **Known limits:** the present plans are SUMO's guesses, except where real timings are known, so "better than today" cannot be claimed yet. Pedestrian crossings are not on the map; crossing times are calculated from the number of lanes, and every road is fully stopped once per cycle so that people can walk across. Which movements get green together is otherwise taken from SUMO, not from the real junction.
 
-**Learned while building:** turning lanes in the centre hold only one to three cars, so cars waiting to turn block the lanes behind; the calculation has to look at the lanes further back (`SHORT_LANE`). At very short roads the map itself slows the simulated traffic, so absolute seconds in the peaks are too high; only compare plans with each other.
+**Learned while building:** turning lanes in the centre hold only one to three cars, so cars waiting to turn block the lanes behind; the calculation has to look at the lanes further back (`SHORT_LANE`). At very short roads the map itself slows the simulated traffic, so absolute seconds in the peaks are too high; only compare plans with each other. SUMO's import often lets only one lane continue where a road widens, which jams the whole road behind it (`continue_all_lanes`).
+
+**Tried and rejected:** making drivers avoid full signalised streets in the traffic estimate. On 20 towns it did not predict the official counts any better.

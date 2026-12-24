@@ -1,7 +1,7 @@
 [
  {
   "id": "26748811",
-  "name": "Deák Ferenc utca / Hatvani kapu tér / Klapka György utca",
+  "name": "Hatvani kapu tér / Klapka György utca",
   "lat": 47.897309,
   "lon": 20.374739,
   "approaches": [
@@ -18,16 +18,10 @@
     "segment": "26748811:-123629267#1"
    },
    {
-    "edge": "122359159#0",
-    "street": "Deák Ferenc utca",
-    "lanes": 2,
-    "segment": "26748811:122359159#0"
-   },
-   {
-    "edge": "50022151#7",
+    "edge": "50022151#6",
     "street": "Klapka György utca",
     "lanes": 1,
-    "segment": "26748811:50022151#7"
+    "segment": "26748811:50022151#6"
    }
   ]
  },
@@ -44,22 +38,22 @@
     "segment": "2355648536:-1021084801#1"
    },
    {
-    "edge": "-122769752#2",
+    "edge": "-122769752#1",
     "street": "Szövetkezet utca",
     "lanes": 1,
-    "segment": "2355648536:-122769752#2"
+    "segment": "2355648536:-122769752#1"
    },
    {
-    "edge": "224246621#0",
+    "edge": "224246621#2",
     "street": "Mátyás király út",
     "lanes": 2,
-    "segment": "2355648536:224246621#0"
+    "segment": "2355648536:224246621#2"
    }
   ]
  },
  {
   "id": "GS_8545101213",
-  "name": "Cifrakapu utca / II. Rákóczi Ferenc utca",
+  "name": "II. Rákóczi Ferenc utca",
   "lat": 47.922917,
   "lon": 20.369114,
   "approaches": [
@@ -70,10 +64,10 @@
     "segment": "GS_8545101213:-1215627687#1"
    },
    {
-    "edge": "-122216956#2",
-    "street": "Cifrakapu utca",
+    "edge": "-122216963#1",
+    "street": "unnamed road",
     "lanes": 1,
-    "segment": "GS_8545101213:-122216956#2"
+    "segment": "GS_8545101213:-122216963#1"
    },
    {
     "edge": "1215627689#0",
@@ -90,16 +84,16 @@
   "lon": 20.369489,
   "approaches": [
    {
-    "edge": "-122216960#3",
+    "edge": "-122216960#1",
     "street": "Vallon utca",
     "lanes": 1,
-    "segment": "1366360502:-122216960#3"
+    "segment": "1366360502:-122216960#1"
    },
    {
-    "edge": "-1346370272",
+    "edge": "-1346372132#1",
     "street": "II. Rákóczi Ferenc utca",
     "lanes": 2,
-    "segment": "1366360502:-1346370272"
+    "segment": "1366360502:-1346372132#1"
    },
    {
     "edge": "123377037#1",
@@ -142,10 +136,10 @@
   "lon": 20.381258,
   "approaches": [
    {
-    "edge": "-122769756#3",
+    "edge": "-122769756#2",
     "street": "Nagyváradi utca",
     "lanes": 1,
-    "segment": "2355648520:-122769756#3"
+    "segment": "2355648520:-122769756#2"
    },
    {
     "edge": "-391391452#12",
@@ -154,10 +148,10 @@
     "segment": "2355648520:-391391452#12"
    },
    {
-    "edge": "391391452#8",
+    "edge": "391391452#9",
     "street": "Mátyás király út",
     "lanes": 2,
-    "segment": "2355648520:391391452#8"
+    "segment": "2355648520:391391452#9"
    }
   ]
  },
@@ -168,10 +162,10 @@
   "lon": 20.381575,
   "approaches": [
    {
-    "edge": "-122769769#2",
+    "edge": "-122769769#1",
     "street": "Fadrusz János utca",
     "lanes": 1,
-    "segment": "1370957124:-122769769#2"
+    "segment": "1370957124:-122769769#1"
    },
    {
     "edge": "-391391452#7",
@@ -220,12 +214,6 @@
     "segment": "GS_cluster_14400773260_5872190570:-123421466#2"
    },
    {
-    "edge": "120926487",
-    "street": "Törvényház utca",
-    "lanes": 2,
-    "segment": "GS_cluster_14400773260_5872190570:120926487"
-   },
-   {
     "edge": "623916402#0",
     "street": "Törvényház utca",
     "lanes": 2,
@@ -246,36 +234,42 @@
     "segment": "26748808:-902273716#1"
    },
    {
-    "edge": "1020558271#0",
+    "edge": "1020558271#2",
     "street": "Deák Ferenc utca",
     "lanes": 2,
-    "segment": "26748808:1020558271#0"
+    "segment": "26748808:1020558271#2"
    }
   ]
  },
  {
-  "id": "1370957170",
-  "name": "Külsősor utca / Mátyás király út",
-  "lat": 47.885659,
-  "lon": 20.380873,
+  "id": "1157442161",
+  "name": "II. Rákóczi Ferenc utca",
+  "lat": 47.926547,
+  "lon": 20.368682,
   "approaches": [
    {
-    "edge": "-1314904163#0",
-    "street": "Mátyás király út",
-    "lanes": 2,
-    "segment": "1370957170:-1314904163#0"
-   },
-   {
-    "edge": "122769745#14",
-    "street": "Külsősor utca",
+    "edge": "-128532321#1",
+    "street": "unnamed road",
     "lanes": 1,
-    "segment": "1370957170:122769745#14"
+    "segment": "1157442161:-128532321#1"
    },
    {
-    "edge": "391391452#13",
-    "street": "Mátyás király út",
+    "edge": "-224943914#1",
+    "street": "II. Rákóczi Ferenc utca",
+    "lanes": 3,
+    "segment": "1157442161:-224943914#1"
+   },
+   {
+    "edge": "554939571#3",
+    "street": "unnamed road",
+    "lanes": 1,
+    "segment": "1157442161:554939571#3"
+   },
+   {
+    "edge": "920251532#0",
+    "street": "II. Rákóczi Ferenc utca",
     "lanes": 2,
-    "segment": "1370957170:391391452#13"
+    "segment": "1157442161:920251532#0"
    }
   ]
  },
@@ -298,36 +292,44 @@
     "segment": "2355648515:122493321#0"
    },
    {
-    "edge": "391391452#14",
+    "edge": "1314904163#0",
     "street": "Mátyás király út",
     "lanes": 2,
-    "segment": "2355648515:391391452#14"
+    "segment": "2355648515:1314904163#0"
    }
   ]
  },
  {
-  "id": "cluster_1368668361_5874199469",
-  "name": "Pacsirta utca / Árpád utca",
-  "lat": 47.892115,
-  "lon": 20.374561,
+  "id": "2301124440",
+  "name": "Mátyás király út",
+  "lat": 47.875708,
+  "lon": 20.382373,
   "approaches": [
    {
-    "edge": "-1347180824",
-    "street": "Árpád utca",
+    "edge": "-1315308559",
+    "street": "Mátyás király út",
     "lanes": 2,
-    "segment": "cluster_1368668361_5874199469:-1347180824"
+    "segment": "2301124440:-1315308559"
    },
    {
-    "edge": "122094168#3",
-    "street": "Pacsirta utca",
+    "edge": "1021792410",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "2301124440:1021792410"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1558433304_5254757052",
+  "name": "Barkóczy utca",
+  "lat": 47.899086,
+  "lon": 20.370896,
+  "approaches": [
+   {
+    "edge": "-19846939#2",
+    "street": "Barkóczy utca",
     "lanes": 1,
-    "segment": "cluster_1368668361_5874199469:122094168#3"
-   },
-   {
-    "edge": "624127463",
-    "street": "Árpád utca",
-    "lanes": 2,
-    "segment": "cluster_1368668361_5874199469:624127463"
+    "segment": "cluster_1558433304_5254757052:-19846939#2"
    }
   ]
  },
@@ -354,32 +356,6 @@
     "street": "Vörösmarty Mihály utca",
     "lanes": 3,
     "segment": "cluster_1157442180_14400773264_14400773265_14400773266_#4more:624135685#0"
-   }
-  ]
- },
- {
-  "id": "1157442161",
-  "name": "II. Rákóczi Ferenc utca",
-  "lat": 47.926547,
-  "lon": 20.368682,
-  "approaches": [
-   {
-    "edge": "-224943914#1",
-    "street": "II. Rákóczi Ferenc utca",
-    "lanes": 3,
-    "segment": "1157442161:-224943914#1"
-   },
-   {
-    "edge": "128532319",
-    "street": "unnamed road",
-    "lanes": 1,
-    "segment": "1157442161:128532319"
-   },
-   {
-    "edge": "920251532#0",
-    "street": "II. Rákóczi Ferenc utca",
-    "lanes": 2,
-    "segment": "1157442161:920251532#0"
    }
   ]
  },
@@ -442,16 +418,42 @@
     "segment": "1368668267:-391391452#13"
    },
    {
-    "edge": "122493335#7",
+    "edge": "122493335#6",
     "street": "Vincellériskola utca",
     "lanes": 1,
-    "segment": "1368668267:122493335#7"
+    "segment": "1368668267:122493335#6"
    },
    {
     "edge": "391391452#10",
     "street": "Mátyás király út",
     "lanes": 2,
     "segment": "1368668267:391391452#10"
+   }
+  ]
+ },
+ {
+  "id": "1370957170",
+  "name": "Külsősor utca / Mátyás király út",
+  "lat": 47.885659,
+  "lon": 20.380873,
+  "approaches": [
+   {
+    "edge": "-391391452#14",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957170:-391391452#14"
+   },
+   {
+    "edge": "122769745#14",
+    "street": "Külsősor utca",
+    "lanes": 1,
+    "segment": "1370957170:122769745#14"
+   },
+   {
+    "edge": "391391452#13",
+    "street": "Mátyás király út",
+    "lanes": 2,
+    "segment": "1370957170:391391452#13"
    }
   ]
  },
@@ -488,10 +490,10 @@
   "lon": 20.381435,
   "approaches": [
    {
-    "edge": "-391391452#9",
+    "edge": "-391391452#8",
     "street": "Mátyás király út",
     "lanes": 2,
-    "segment": "2355648521:-391391452#9"
+    "segment": "2355648521:-391391452#8"
    },
    {
     "edge": "100126751#7",
@@ -526,16 +528,16 @@
     "segment": "2323963961:-91662240"
    },
    {
-    "edge": "297038806#11",
+    "edge": "297038806#9",
     "street": "Vécseyvölgy utca",
     "lanes": 1,
-    "segment": "2323963961:297038806#11"
+    "segment": "2323963961:297038806#9"
    }
   ]
  },
  {
   "id": "5864976353",
-  "name": "II. Rákóczi Ferenc utca / Kővágó tér",
+  "name": "II. Rákóczi Ferenc utca",
   "lat": 47.914149,
   "lon": 20.370042,
   "approaches": [
@@ -544,12 +546,6 @@
     "street": "II. Rákóczi Ferenc utca",
     "lanes": 3,
     "segment": "5864976353:-620794845"
-   },
-   {
-    "edge": "25776981#0",
-    "street": "Kővágó tér",
-    "lanes": 1,
-    "segment": "5864976353:25776981#0"
    },
    {
     "edge": "624142053",
@@ -618,6 +614,32 @@
   ]
  },
  {
+  "id": "5872190568",
+  "name": "Törvényház utca / Vörösmarty Mihály utca",
+  "lat": 47.899063,
+  "lon": 20.367376,
+  "approaches": [
+   {
+    "edge": "-623917437",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 4,
+    "segment": "5872190568:-623917437"
+   },
+   {
+    "edge": "624135681",
+    "street": "Törvényház utca",
+    "lanes": 3,
+    "segment": "5872190568:624135681"
+   },
+   {
+    "edge": "624135683#0",
+    "street": "Vörösmarty Mihály utca",
+    "lanes": 3,
+    "segment": "5872190568:624135683#0"
+   }
+  ]
+ },
+ {
   "id": "5891558573",
   "name": "II. Rákóczi Ferenc utca / Olasz utca",
   "lat": 47.914566,
@@ -640,6 +662,32 @@
     "street": "II. Rákóczi Ferenc utca",
     "lanes": 2,
     "segment": "5891558573:620794845"
+   }
+  ]
+ },
+ {
+  "id": "cluster_1368668361_5874199469",
+  "name": "Pacsirta utca / Árpád utca",
+  "lat": 47.892115,
+  "lon": 20.374561,
+  "approaches": [
+   {
+    "edge": "-624127464",
+    "street": "Árpád utca",
+    "lanes": 2,
+    "segment": "cluster_1368668361_5874199469:-624127464"
+   },
+   {
+    "edge": "122094168#3",
+    "street": "Pacsirta utca",
+    "lanes": 1,
+    "segment": "cluster_1368668361_5874199469:122094168#3"
+   },
+   {
+    "edge": "624127463",
+    "street": "Árpád utca",
+    "lanes": 2,
+    "segment": "cluster_1368668361_5874199469:624127463"
    }
   ]
  },
@@ -697,27 +745,41 @@
  },
  {
   "id": "5836234549",
-  "name": "Kistályai út / Kőlyuk út",
+  "name": "Kistályai út",
   "lat": 47.872824,
   "lon": 20.402776,
   "approaches": [
-   {
-    "edge": "-793600086#5",
-    "street": "Kistályai út",
-    "lanes": 1,
-    "segment": "5836234549:-793600086#5"
-   },
-   {
-    "edge": "1021084799",
-    "street": "Kőlyuk út",
-    "lanes": 1,
-    "segment": "5836234549:1021084799"
-   },
    {
     "edge": "256938613#3",
     "street": "Kistályai út",
     "lanes": 1,
     "segment": "5836234549:256938613#3"
+   }
+  ]
+ },
+ {
+  "id": "5836234501",
+  "name": "Kistályai út",
+  "lat": 47.885786,
+  "lon": 20.397617,
+  "approaches": [
+   {
+    "edge": "-975696712",
+    "street": "Kistályai út",
+    "lanes": 1,
+    "segment": "5836234501:-975696712"
+   },
+   {
+    "edge": "1348512323#0",
+    "street": "unnamed road",
+    "lanes": 1,
+    "segment": "5836234501:1348512323#0"
+   },
+   {
+    "edge": "793600086#11",
+    "street": "Kistályai út",
+    "lanes": 1,
+    "segment": "5836234501:793600086#11"
    }
   ]
  }

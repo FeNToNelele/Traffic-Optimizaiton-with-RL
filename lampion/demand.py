@@ -361,6 +361,11 @@ def main():
     routes_file.parent.mkdir(parents=True, exist_ok=True)
     routes_file.write_text(json.dumps([[round(w, 3), r] for w, r in zip(weights, routes)]), encoding="utf-8")
 
+    # Share of buses, trucks and trucks with trailers at the stations, for lampion.simulate.
+    heavy = {e: [counted[s][0][k] for k in ("bus_share", "truck_share", "trailer_share")]
+             for s, v in stations.items() if s in counted for e in v["edges"]}
+    (map_dir / "heavy_shares.json").write_text(json.dumps(heavy, indent=1), encoding="utf-8")
+
     errors = []
     print(f"{'station':<9}{'count':>7}{'before fit':>12}{'fitted':>8}{'hidden':>8}{'directions':>13}")
     for s, (edges, count) in targets.items():

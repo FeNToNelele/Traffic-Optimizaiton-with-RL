@@ -12,7 +12,7 @@ simulated on other scenarios, next to the plan that is in the map now.
 3. Green wave: start times are shifted until the cars from one junction meet as much green as possible at the next.
 
 Needs outputs/<name>/routes_<hour>.json from lampion.demand. Writes to outputs/<name>/signals/:
-plans.add.xml (for SUMO), plans.json (with the reasons).
+plans.add.xml (for SUMO), plans.json (with the reasons), watch_<hour>_<present|new>.sumocfg (to watch in sumo-gui).
 """
 
 import argparse
@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import sumolib
 
-from lampion import simulate
+from lampion import simulate, view
 from lampion.osm_import import ROOT
 
 HOURS = ("morning", "midday", "afternoon")
@@ -38,8 +38,8 @@ MIN_GREEN, MIN_CYCLE, MAX_CYCLE = 8, 60, 120
 CYCLE_TOLERANCE = 0.1  # take the shortest cycle that is at most this much worse: people on foot wait less
 WALKING_SPEED, LANE_WIDTH = 1.2, 3.25  # m/s, m
 
-SATURATION = 1800  # cars per hour of green on one lane
-TURN_SATURATION = 1600
+SATURATION = 1550  # cars per hour of green on one lane, measured in SUMO with the drivers of lampion.simulate
+TURN_SATURATION = 1300
 GAP, FOLLOW_UP = 4.5, 2.5  # s a left turn needs in the oncoming traffic, and behind another left turn
 SHORT_LANE = 40  # m; a shorter turning lane fills up, and then the cars in it block the lanes behind
 
@@ -312,14 +312,14 @@ def write_plans(junctions, plans, out_file):
     out_file.write_text("\n".join([*lines, "</additional>"]), encoding="utf-8")
 
 
-def judge(net_file, pieces, plan_files, folder, workers=9):
+def judge(net_file, pieces, mixes, plan_files, folder, workers=9):
     """Simulate every set of plans on traffic that was not used for the calculation: {(hour, level, seed, plan): result}."""
     jobs = []
     for level in sorted(LEVELS, reverse=True):  # the slowest simulations first
         for hour in pieces:
             for seed in JUDGE_SEEDS:
                 cars = folder / f"cars_{hour}_{level}_{seed}.rou.xml"
-                simulate.write_cars(simulate.scenario(pieces[hour], level, SPREAD, f"{hour}{seed}"), seed, cars)
+                simulate.write_cars(simulate.scenario(pieces[hour], level, SPREAD, f"{hour}{seed}"), seed, cars, mixes[hour])
                 jobs += [((hour, level, seed, name), cars, f) for name, f in plan_files.items()]
     with ThreadPoolExecutor(workers) as pool:
         results = pool.map(lambda job: simulate.run(net_file, job[1], job[2], folder / f"trips_{'_'.join(map(str, job[0]))}.xml"), jobs)
@@ -343,11 +343,22 @@ def main():
     simulate.cut_network(map_file, simulate.signal_edges(town, all_turns), net_file)
     net = sumolib.net.readNet(str(net_file), withPrograms=True)
     pieces = {h: simulate.cut_routes(routes[h], net) for h in HOURS}
+    heavy = json.loads((map_file.parent / "heavy_shares.json").read_text(encoding="utf-8"))
+    mixes = {h: simulate.heavy_mix(routes[h], net, heavy) for h in HOURS}
     junctions = [Junction(t, net) for t in net.getTrafficLights()]
 
     scenarios = [simulate.scenario(pieces[h], level, SPREAD, f"{h}{seed}") for h in HOURS for level in LEVELS for seed in DESIGN_SEEDS]
     plans = calculate(junctions, scenarios, net)
     write_plans(junctions, plans, folder / "plans.add.xml")
+
+    view.write_places(map_file.parent / "area.osm.xml", town, net, folder / "places.add.xml")
+    middle = np.mean([e.getToNode().getCoord()[:2] for j in junctions for e in map(net.getEdge, j.names)], axis=0)
+    view.write_settings(folder / "view.xml", *middle)
+    for hour in HOURS:
+        cars = folder / f"cars_{hour}_1.0_{JUDGE_SEEDS[0]}.rou.xml"
+        for name, extra, left in (("present", [], 0), ("new", [folder / "plans.add.xml"], 960)):
+            view.write_config(folder / f"watch_{hour}_{name}.sumocfg", net_file, cars, [folder / "places.add.xml", *extra],
+                              simulate.WARM_UP_S + simulate.MEASURED_S, left)
 
     names = {j["id"]: j["name"] for j in json.loads((map_file.parent / "junctions.json").read_text(encoding="utf-8"))}
     report = []
@@ -361,7 +372,7 @@ def main():
             why = "the safe minimum is enough" if g == j.min_green[s] else f"minimum {j.min_green[s]} s, more because of the traffic"
             print(f"   green {g:>3} s  {' + '.join(streets[s])}: {100 * p['busy'][s]:.0f}% full on average ({why})")
     print("\nsimulating traffic that was not used for the calculation...")
-    results = judge(net_file, pieces, {"present": None, "new": folder / "plans.add.xml"}, folder)
+    results = judge(net_file, pieces, mixes, {"present": None, "new": folder / "plans.add.xml"}, folder)
     print(f"{'traffic':<18}{'lost per car (s)':>24}{'stops per car':>22}")
     judged = []
     for hour, level, seed in sorted({k[:3] for k in results}, key=lambda k: (HOURS.index(k[0]), k[1:])):

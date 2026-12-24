@@ -51,8 +51,10 @@ python -m lampion.osm_import eger-center --bbox 47.8966,20.3627,47.9134,20.3871
 To avoid loading the OpenStreetMap servers, use a country file from [Geofabrik](https://download.geofabrik.de/europe/hungary.html) instead (`--pbf`). The traffic estimate needs this variant, because it also keeps buildings and facilities:
 
 ```
-python -m lampion.osm_import eger --bbox 47.862,20.315,47.945,20.430 --pbf hungary.osm.pbf
+python -m lampion.osm_import eger --bbox 47.862,20.315,47.945,20.430 --pbf hungary.osm.pbf --signals 5872190568
 ```
+
+At the end it lists the mapped signals that are not simulated. Pedestrian crossings away from junctions are normal there; for a real junction, add its OpenStreetMap node id with `--signals`. If a rebuild changes street ids, check `count_edges.json`.
 
 ## Traffic estimate
 
@@ -89,6 +91,8 @@ python -m lampion.optimize eger
 ```
 
 Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with the plans in the map, which are mostly SUMO's guesses and not the real timings. How it works: `docs/optimizer-design.md`.
+
+To watch the simulation, open `watch_<hour>_present.sumocfg` or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
 
 ## Layout
 

@@ -1,0 +1,4 @@
+<!-- SUMO keeps cars off service roads. Without them petrol stations, car parks and their signalised exits are missing. -->
+<types>
+  <type id="highway.service" numLanes="1" speed="5.56" priority="1" oneway="false" allow="passenger delivery bus truck emergency taxi motorcycle moped bicycle pedestrian"/>
+</types>
