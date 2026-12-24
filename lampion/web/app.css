@@ -48,6 +48,15 @@ fieldset input:focus-visible + label { outline: 2px solid var(--ok); }
 .places small { display: block; color: var(--muted); font-size: 15px; }
 .places em { color: var(--ok); font-size: 20px; font-style: normal; }
 .places .warn svg { width: 18px; margin: 0 4px; color: var(--bad); }
+.over svg { color: var(--bad); }
+p.over { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--bad); }
+h2 { margin: 24px 0 0; font-size: 20px; font-weight: 500; }
+.ideas { margin-top: 6px; }
+.ideas button { align-items: flex-start; border: 1px solid transparent; }
+.ideas [aria-pressed=true] { background: var(--ok-soft); }
+.ideas strong { display: block; font-weight: 400; }
+.ideas .worse { margin-top: 4px; color: var(--bad); }
+.ideas svg { display: block; margin: 4px 0; color: var(--ok); }
 .actions { display: flex; gap: 6px; margin: 18px -8px -10px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .actions > * { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-decoration: none; }
 .actions > :hover { background: var(--ground); }

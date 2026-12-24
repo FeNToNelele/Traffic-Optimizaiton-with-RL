@@ -6,7 +6,8 @@
 2. Counts: the official counting stations of the town.
 3. Traffic: estimated for the morning, midday and afternoon.
 4. Plans: calculated, then tested in SUMO.
-5. app.json: everything the web app (lampion.app) shows.
+5. Rebuilding: what helps where a junction is overloaded even with the new plan, also tested in SUMO.
+6. app.json: everything the web app (lampion.app) shows.
 
 Finished steps are kept; --again repeats all but the map. Works for Hungarian towns, because it needs the Hungarian
 counts and census. The three source files go to data/sources/ and are downloaded only if they are missing.
@@ -22,10 +23,13 @@ import subprocess
 import sys
 import unicodedata
 import urllib.request
+from itertools import combinations
 from pathlib import Path
 
+import numpy as np
 import openpyxl
 import sumolib
+from sumolib.geomhelper import distancePointToPolygon, polyLength, positionAtShapeOffset
 
 from lampion import stations, suggest
 from lampion.counts import pdf_text
@@ -37,7 +41,7 @@ KOZUT = "https://internet.kozut.hu/download/az-orszagos-kozutak-2025-evre-vonatk
 DOWNLOADS = {PBF: "https://download.geofabrik.de/europe/hungary-latest.osm.pbf", COUNTS: KOZUT,
              POPULATION: "https://www.ksh.hu/docs/eng/inspire/grid_population.xlsx"}
 HOURS = ("morning", "midday", "afternoon")
-STEPS = ("sources", "map", "counts", "traffic", "plans", "app")
+STEPS = ("sources", "map", "counts", "traffic", "plans", "rebuild", "app")
 MIN_TOWN, MAX_TOWN = 8000, 250000  # residents; smaller places rarely have traffic lights, Budapest is too big to simulate at once
 STREET_TYPES = ("motorway", "trunk", "primary", "secondary", "tertiary")
 
@@ -140,23 +144,76 @@ def country_map():
 
 # ---------- What the web app shows ----------
 
+def other_way(e):
+    """The same street in the other direction."""
+    return next((b for b in e.getToNode().getOutgoing() if b.getToNode() == e.getFromNode() and abs(b.getLength() - e.getLength()) < 20), None)
+
+
+def simple(points, off=2.5):
+    """The line without the points that are less than `off` metres beside it."""
+    if len(points) < 3:
+        return points
+    beside = [distancePointToPolygon(p, [points[0], points[-1]]) for p in points[1:-1]]
+    far = int(np.argmax(beside)) + 1
+    return [points[0], points[-1]] if beside[far - 1] < off else simple(points[:far + 1], off)[:-1] + simple(points[far:], off)
+
+
+def middle_line(e):
+    """The middle of the street, from junction to junction."""
+    ways = [e.getShape()] + [b.getShape()[::-1] for b in [other_way(e)] if b]
+    n = max(2, round(e.getLength() / 8))
+    line = [tuple(np.mean([positionAtShapeOffset(w, polyLength(w) * i / n) for w in ways], axis=0)) for i in range(1, n)]
+    return simple([e.getFromNode().getCoord()[:2], *line, e.getToNode().getCoord()[:2]])
+
+
+def street_lines(net, flows):
+    """One line per street between two junctions, so that the map has no gaps and no double lines."""
+    lines, done = [], set()
+    for e in net.getEdges():
+        back = other_way(e)
+        both = [x for x in (e, back) if x]
+        cars = [sum(f.get(x.getID(), 0) for x in both) for f in flows]
+        kind = e.getType().split(".")[-1].split("_")[0]
+        if e in done or not any(cars) and kind not in STREET_TYPES:
+            continue
+        done.update(both)
+        lines.append({"line": [[round(x), round(-y)] for x, y in middle_line(e)], "name": e.getName(), "cars": cars, "main": kind in STREET_TYPES})
+    return lines
+
+
+def wave_line(net, junctions):
+    """The way along the lights of a green wave, as one line."""
+    nodes = [{c[0].getEdge().getToNode() for c in tls.getConnections()} for tls in junctions]
+    middle = [np.mean([n.getCoord()[:2] for n in at], axis=0) for at in nodes]
+    a, b = max(combinations(range(len(nodes)), 2), key=lambda p: np.linalg.norm(middle[p[0]] - middle[p[1]]))
+    ways = [net.getShortestPath(x, y)[0] for s, t in ((a, b), (b, a)) for n in nodes[s] for m in nodes[t]
+            for x in n.getOutgoing() for y in m.getIncoming()]
+    way = min(filter(None, ways), key=lambda w: sum(e.getLength() for e in w), default=())
+    return [[round(x), round(-y)] for e in way for x, y in middle_line(e)]
+
+
+def rebuild_data(report):
+    """What lampion.rebuild found, in the coordinates of the app: the best three ideas, and what does not fit."""
+    out = []
+    for r in report:
+        ideas = [{"saved": o["saved"], "worse": o["worse"], "parts": [{k: p[k] for k in ("kind", "behind", "street", "layout", "turns", "new", "length", "lanes", "across", "x", "y", "line") if k in p}
+                                                 for p in o["parts"]]} for o in r["ideas"][:3]]
+        for p in (p for o in ideas for p in o["parts"]):
+            if p["kind"] == "ring":
+                p["y"] = -p["y"]
+            if "line" in p:
+                p["line"] = [[x, -y] for x, y in p["line"]]
+        out.append({**{k: r[k] for k in ("junction", "hours", "doubt")}, "ideas": ideas,
+                    "no_room": [{k: n[k] for k in ("what", "street", "lanes", "because") if k in n} for n in r["no_room"]]})
+    return out
+
+
 def app_data(town):
     """Streets, junctions, plans and how sure we are, as plain numbers. Coordinates are metres, y grows downwards."""
     map_dir, outputs = ROOT / "maps" / town["slug"], ROOT / "outputs" / town["slug"]
     net = sumolib.net.readNet(str(map_dir / "map.net.xml"))
     flows = [json.loads((map_dir / f"flows_{h}.json").read_text(encoding="utf-8")) for h in HOURS]
     plans = json.loads((outputs / "signals" / "plans.json").read_text(encoding="utf-8"))
-    counts = json.loads((map_dir / "count_edges.json").read_text(encoding="utf-8"))
-    counted = {e for v in counts.values() for e in v["edges"]}
-    streets = []
-    for e in net.getEdges():
-        cars = [f.get(e.getID(), 0) for f in flows]
-        kind = e.getType().split(".")[-1].split("_")[0]
-        if not any(cars) and kind not in STREET_TYPES:
-            continue
-        shape = [e.getFromNode().getCoord()[:2], *e.getShape(), e.getToNode().getCoord()[:2]]  # without gaps at the junctions
-        streets.append({"line": [[round(x), round(-y)] for x, y in shape], "name": e.getName(), "cars": cars,
-                        "lanes": e.getLaneNumber(), "main": kind in STREET_TYPES, "counted": e.getID() in counted})
     signals = {t.getID(): t for t in net.getTrafficLights()}
     junctions = []
     for p in plans["junctions"]:
@@ -170,9 +227,12 @@ def app_data(town):
             p["name"] = " / ".join(sorted({r["name"] for r in roads.values() if r["name"]}))
         junctions.append({**p, "x": round(sum(xs) / len(xs)), "y": round(-sum(ys) / len(ys)), "roads": list(roads.values())})
     accuracy = {h: json.loads((outputs / f"accuracy_{h}.json").read_text(encoding="utf-8")) for h in HOURS}
-    return {"name": town["name"], "slug": town["slug"], "residents": town["residents"], "hours": HOURS, "streets": streets,
+    advice = {h: suggest.suggestions(junctions, h) for h in HOURS}
+    for s in (s for list_ in advice.values() for s in list_ if s["kind"] == "wave"):
+        s["line"] = wave_line(net, [signals[junctions[i]["id"]] for i in s["junctions"]])
+    return {"name": town["name"], "slug": town["slug"], "residents": town["residents"], "hours": HOURS, "streets": street_lines(net, flows),
             "junctions": junctions, "judged": plans["judged"], "verdict": plans["verdict"], "accuracy": accuracy,
-            "suggestions": {h: suggest.suggestions(junctions, h) for h in HOURS}}
+            "suggestions": advice, "rebuild": rebuild_data(json.loads((outputs / "signals" / "rebuild.json").read_text(encoding="utf-8")))}
 
 
 # ---------- The steps ----------
@@ -204,8 +264,13 @@ def run(town, again=False):
     wait(*(module("demand", town["slug"], "--population", POPULATION, "--counts", COUNTS, "--hour", h) for h in todo))
 
     step("plans")
-    if again or todo or not (outputs / "signals" / "plans.json").exists():
+    new_plans = again or todo or not (outputs / "signals" / "plans.json").exists()
+    if new_plans:
         wait(module("optimize", town["slug"]))
+
+    step("rebuild")
+    if new_plans or not (outputs / "signals" / "rebuild.json").exists():
+        wait(module("rebuild", town["slug"]))
 
     step("app")
     (outputs / "app.json").write_text(json.dumps(app_data(town), ensure_ascii=False), encoding="utf-8")

@@ -28,7 +28,7 @@ The earlier reinforcement-learning version lives on the `legacy-rl` branch and t
 python -m lampion.app
 ```
 
-Opens in the browser on this computer. Choose a Hungarian town (8,000 to 250,000 residents) on the map and ask for suggestions. The first calculation takes some minutes; then the map shows the three most useful changes (streets to coordinate, lights to retime), how much waiting they save, where waiting grows and where timing is not enough. Click a light for its green times, and "i" for how sure all this is. The same without the browser:
+Opens in the browser on this computer. Choose a Hungarian town (8,000 to 250,000 residents) on the map and ask for suggestions. The first calculation takes some minutes; then the map shows the three most useful changes (streets to coordinate, lights to retime), how much waiting they save, where waiting grows and which junctions are overloaded. Click a light for its green times, or an overloaded junction for what could be rebuilt there (lane arrows, a new lane, a roundabout), and "i" for how sure all this is. The same without the browser:
 
 ```
 python -m lampion.city Gyöngyös
@@ -42,7 +42,7 @@ The software has four parts, which only exchange files, so each can be replaced 
 |---|---|---|---|
 | Map importer | What do the streets and signals look like? | `osm_import` | `maps/<name>/map.net.xml`, `junctions.json` |
 | Traffic estimate | How many cars go where, and when? | `stations`, `counts`, `demand` | `maps/<name>/flows_<hour>.json` |
-| Optimizer | Which timings are best, do they hold up, and what is worth changing? | `optimize`, judged by `simulate`; `suggest` | `outputs/<name>/signals/` |
+| Optimizer | Which timings are best, do they hold up, and what is worth changing? | `optimize`, judged by `simulate`; `suggest`; `rebuild` with `space` for overloaded junctions | `outputs/<name>/signals/` |
 | App | What does the user see? | `app`, `web/` | |
 
 `city` runs them in this order. The sections below are about the single parts.
@@ -118,6 +118,16 @@ python -m lampion.optimize eger
 Results go to `outputs/<name>/signals/`: `plans.json` (timings and reasons) and `plans.add.xml` (for SUMO). They are compared with ordinary plans: every junction timed well for its own traffic at that time of day, but not coordinated. The real timings are not known. How it works: `docs/optimizer-design.md`.
 
 To watch the simulation, open `watch_<hour>_ordinary.sumocfg` (every junction timed well, but on its own) or `watch_<hour>_new.sumocfg` from that folder in `sumo-gui`. Car colours: white average, blue calm, red hurried, yellow distracted driver, brown van, green bus, purple truck. The mix of drivers is an assumption (`DRIVERS` in `lampion/simulate.py`); the number of buses and trucks comes from the official counts.
+
+## Rebuilding
+
+Where a junction is overloaded even with the new plan, tries other lane arrows, a new lane or a roundabout, if the map shows room for it, and drives the traffic through each of them in SUMO (after `optimize`; takes a few minutes):
+
+```
+python -m lampion.rebuild eger
+```
+
+The result is `outputs/<name>/signals/rebuild.json`. Property lines, trees, pipes and costs are not known, so an engineer has to check every idea.
 
 ## Reality check
 

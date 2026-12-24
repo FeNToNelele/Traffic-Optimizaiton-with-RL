@@ -5,18 +5,25 @@ const TEXT = {
     language: "Nyelv", hour: "Napszak", morning: "Reggel", midday: "Napközben", afternoon: "Délután", close: "Bezárás", back: "Vissza",
     startTitle: "Melyik városon javítsunk?", search: "Város neve", open: "Megnyitás", unknown: n => `Nincs ilyen város: ${n}`,
     countryLabel: "Magyarország térképe a választható városokkal. A városok a névmezőből is megnyithatók.",
-    notReady: "Az első számítás 5–15 perc.", calculate: "Javaslatokat kérek", busy: n => `Most ${n} számítása fut.`,
-    steps: ["Adatok", "Térkép", "Forgalomszámlálások", "Forgalombecslés", "Jelzőtervek és próba", "Megjelenítés"],
+    notReady: "Az első számítás 10–20 perc.", calculate: "Javaslatokat kérek", busy: n => `Most ${n} számítása fut.`,
+    steps: ["Adatok", "Térkép", "Forgalomszámlálások", "Forgalombecslés", "Jelzőtervek és próba", "Átépítések és próba", "Megjelenítés"],
     failed: "A számítás megszakadt.", retry: "Újra",
     less: "kevesebb várakozás a szimulációban", none: "Ebben a napszakban nem javaslunk változtatást.",
-    wave: n => `${n} lámpa összehangolása`, timing: "Zöldidők átállítása", more: n => `Még ${n}`,
-    price: n => `${n} helyen nő a várakozás`, full: n => `${n} helyen az időzítés kevés`,
+    wave: n => `${n} lámpa összehangolása`, timing: "Zöldidők átállítása", stages: "Új zöld fázisok", stagesWhy: "Új, hogy melyik irányok kapnak egyszerre zöldet. Forgalomtechnikusnak kell ellenőriznie.", more: n => `Még ${n}`,
+    price: n => `${n} helyen nő a várakozás`,
     cycle: s => `${s} másodperces ciklus`, waveCycle: (n, s) => `${n} lámpa, közös ${s} másodperces ritmusban.`,
-    fullWhy: "Több autó jön, mint amennyi átfér. Itt sáv vagy más kanyarodási rend kell.", priceWhy: "Itt nő a várakozás, hogy máshol többel csökkenjen.",
+    over: "Túlterhelt", overBy: p => p > 0 ? `${p}%-kal több autó jön, mint amennyi átfér.` : "Szinte nincs tartalék: egy kis többlettől is feltorlódik.",
+    fix: "Mi segítene?", fixNote: "Ennyivel kevesebb itt a várakozás a szimulációban.", noFix: "Itt egyik átépítés sem segített eleget. A forgalmat kell másfelé vezetni.",
+    arrows: s => `Más sávnyilak: ${s}`, lane: s => `Új sáv: ${s}`, ring: n => `Körforgalom, ${n} sáv`, paint: "csak festés", behind: n => `, a csomópont mögött is kell ${n} új sáv`, worse: (h, p) => `${h} viszont továbbtolódik a dugó: a város ${p}%-kal lassabb.`, fits: m => `${m} méter, a térkép szerint elfér`, across: m => `${m} méter átmérő, a térkép szerint elfér`,
+    blocked: { house: "épület áll az útban", bridge: "híd van ott", water: "víz van ott", railway: "vasút van ott", wall: "fal áll az útban", road: "másik út fut mellette", junction: "túl közel a szomszéd csomópont" },
+    noRoom: (what, why) => `${what}: nem fér el, ${why}.`, noLane: s => `Új sáv (${s})`,
+    doubt: { road: "Bizonytalan: a becslés több autót ad, mint amennyi az ide vezető úton elfér. Építés előtt ellenőrizni kell.", estimate: "Bizonytalan: ha negyedével kevesebb az autó a becsültnél, itt nincs túlterhelés." },
+    priceWhy: "Itt nő a várakozás, hogy máshol többel csökkenjen.",
     seconds: "mp", unnamed: "névtelen út", watch: "Megnézem", download: "Tervek letöltése (SUMO)", about: "Honnan tudjuk?",
     aboutList: (e, n) => ["A várakozást szimuláció méri, nem az utcán mértük.",
       "Ahhoz hasonlítunk, amikor minden lámpa jól van beállítva, de csak magában. A mai valódi beállításokat nem ismerjük.",
       "A javulás akkor igaz, ha minden terv együtt lép életbe.",
+      "Az átépítésnél a helyet a térképen mértük. A telekhatárokat, fákat és közműveket nem ismerjük, ezért mérnöknek kell ellenőriznie.",
       `A forgalom becslés, ${n} hivatalos számlálóhelyhez igazítva.` + (e ? ` Egy utcán jellemzően ${e}%-ot téved.` : "")],
     mapLabel: n => `${n} térképe a becsült forgalommal és a jelzőlámpákkal`,
   },
@@ -24,18 +31,25 @@ const TEXT = {
     language: "Language", hour: "Time of day", morning: "Morning", midday: "Midday", afternoon: "Afternoon", close: "Close", back: "Back",
     startTitle: "Which city shall we improve?", search: "Name of the city", open: "Open", unknown: n => `No such city: ${n}`,
     countryLabel: "Map of Hungary with the cities you can choose. They can also be opened from the name field.",
-    notReady: "The first calculation takes 5 to 15 minutes.", calculate: "Get suggestions", busy: n => `${n} is being calculated now.`,
-    steps: ["Data", "Map", "Traffic counts", "Traffic estimate", "Signal plans and test", "Display"],
+    notReady: "The first calculation takes 10 to 20 minutes.", calculate: "Get suggestions", busy: n => `${n} is being calculated now.`,
+    steps: ["Data", "Map", "Traffic counts", "Traffic estimate", "Signal plans and test", "Rebuilding and test", "Display"],
     failed: "The calculation stopped.", retry: "Try again",
     less: "less waiting in simulation", none: "We suggest no change at this time of day.",
-    wave: n => `Coordinate ${n} lights`, timing: "Change the green times", more: n => `${n} more`,
-    price: n => `Waiting grows at ${n} ${n === 1 ? "place" : "places"}`, full: n => `Timing is not enough at ${n} ${n === 1 ? "place" : "places"}`,
+    wave: n => `Coordinate ${n} lights`, timing: "Change the green times", stages: "New green phases", stagesWhy: "Other directions get green together than before. A traffic engineer has to check this.", more: n => `${n} more`,
+    price: n => `Waiting grows at ${n} ${n === 1 ? "place" : "places"}`,
     cycle: s => `${s}-second cycle`, waveCycle: (n, s) => `${n} lights in one ${s}-second rhythm.`,
-    fullWhy: "More cars arrive than can pass. This needs a lane or other turning rules.", priceWhy: "Waiting grows here, so that it shrinks more elsewhere.",
+    over: "Overloaded", overBy: p => p > 0 ? `${p}% more cars arrive than can pass.` : "Almost no reserve: a few more cars and it jams.",
+    fix: "What would help?", fixNote: "How much less people wait here, in simulation.", noFix: "No rebuilding helped enough here. Traffic has to be led another way.",
+    arrows: s => `Other lane arrows: ${s}`, lane: s => `New lane: ${s}`, ring: n => `Roundabout, ${n} ${n === 1 ? "lane" : "lanes"}`, paint: "only paint", behind: n => `, ${n} new ${n === 1 ? "lane" : "lanes"} behind the junction too`, worse: (h, p) => `${h}: the jam moves on, the town is ${p}% slower.`, fits: m => `${m} metres, fits on the map`, across: m => `${m} metres across, fits on the map`,
+    blocked: { house: "a building is in the way", bridge: "there is a bridge", water: "there is water", railway: "there is a railway", wall: "a wall is in the way", road: "another road runs beside it", junction: "the next junction is too close" },
+    noRoom: (what, why) => `${what}: no room, ${why}.`, noLane: s => `New lane (${s})`,
+    doubt: { road: "Uncertain: the estimate has more cars than the road leading here can carry. Check before building.", estimate: "Uncertain: with a quarter fewer cars than estimated, nothing is overloaded here." },
+    priceWhy: "Waiting grows here, so that it shrinks more elsewhere.",
     seconds: "s", unnamed: "unnamed road", watch: "Watch", download: "Download plans (SUMO)", about: "How do we know?",
     aboutList: (e, n) => ["Waiting is measured in a simulation, not on the street.",
       "We compare with lights that are each timed well, but only on their own. Today's real settings are not known.",
       "The gain holds when all plans are introduced together.",
+      "Room for rebuilding is measured on the map. Property lines, trees and pipes are not known, so an engineer has to check.",
       `Traffic is an estimate, fitted to ${n} official counting stations.` + (e ? ` On one street it is typically ${e}% off.` : "")],
     mapLabel: n => `Map of ${n} with the estimated traffic and the traffic lights`,
   },
@@ -121,24 +135,32 @@ function change(places) {
   const percent = Math.round(100 * (sum("lost") / sum("ordinary_lost") - 1));
   return `${percent > 0 ? "+" : percent < 0 ? "−" : ""}${Math.abs(percent)}%`;
 }
-/** {best: what to do, price: where waiting grows, full: where timing is not enough}; nothing to do where the plans do not help. */
+/** {best: what to do, price: where waiting grows}; nothing to do where the plans do not help. */
 function advice() {
-  const list = town.suggestions[now()], of = kind => list.filter(s => s.kind === kind);
-  return { best: helps() ? list.filter(s => s.kind === "wave" || s.kind === "timing") : [], price: helps() ? of("price") : [], full: of("full") };
+  const list = town.suggestions[now()];
+  return { best: helps() ? list.filter(s => s.kind === "wave" || s.kind === "timing") : [], price: helps() ? list.filter(s => s.kind === "price") : [] };
 }
+/** The junctions that are overloaded at this time of day, the worst first. */
+const overloaded = () => town.rebuild.filter(r => r.hours.includes(now())).sort((a, b) => fullest(b.junction) - fullest(a.junction));
+const fullest = i => Math.max(...town.junctions[i].plans[now()].busy);
+const road = s => s || t("unnamed");
+const partName = p => p.kind === "ring" ? t("ring", p.lanes) : t(p.kind, road(p.street));
+const partSize = p => p.kind === "ring" ? t("across", p.across) : p.kind === "lane" ? t("fits", p.length) + (p.behind.length ? t("behind", p.behind.length) : "") : t("paint");
 
 function townPanel() {
-  const { best, price, full } = advice(), shown = all ? best : best.slice(0, BEST);
+  const { best, price } = advice(), over = overloaded(), shown = all ? best : best.slice(0, BEST);
   const warning = (kind, list) => list.length ? el("li", null, el("button", { class: "warn", type: "button",
     onclick: () => choose({ kind, junctions: list.flatMap(s => s.junctions) }) }, icon("up"), el("span", null, t(kind, list.length)))) : null;
   show(back(() => location.hash = ""), el("h1", null, town.name),
     helps() ? [el("p", { class: "big" }, `${-Math.round(town.verdict[now()].percent)}%`), el("p", { class: "muted" }, t("less"))]
       : el("p", { style: "margin-top:14px" }, t("none")),
+    over.length ? el("ul", { class: "places over" }, over.map(r => el("li", null, el("button", { type: "button", onclick: () => choose({ junctions: [r.junction] }) }, icon("full"),
+      el("span", null, nameOf(town.junctions[r.junction]), el("small", null, t("over"), r.ideas.length ? " · " + partName(r.ideas[0].parts[0]) : "")))))) : null,
     el("ol", { class: "places" }, shown.map((s, i) => el("li", null, el("button", { type: "button", onclick: () => choose(s) }, el("b", null, i + 1),
-      el("span", null, s.street || nameOf(town.junctions[s.junctions[0]]), el("small", null, s.kind === "wave" ? t("wave", s.junctions.length) : t("timing"))),
+      el("span", null, s.street || nameOf(town.junctions[s.junctions[0]]), el("small", null, s.kind === "wave" ? t("wave", s.junctions.length) : t(town.junctions[s.junctions[0]].new_stages ? "stages" : "timing"))),
       el("em", null, change(s.junctions))))),
       best.length > shown.length ? el("li", null, el("button", { type: "button", class: "muted", onclick: () => { all = true; panel(); } }, t("more", best.length - BEST))) : null,
-      warning("price", price), warning("full", full)),
+      warning("price", price)),
     el("div", { class: "actions" },
       el("button", { type: "button", onclick: () => post("/api/watch", { slug: town.slug, hour: now(), plan: helps() ? "new" : "ordinary" }) }, icon("play"), t("watch")),
       helps() ? el("a", { href: "/api/plans/" + town.slug, title: t("download"), "aria-label": t("download") }, icon("download")) : null,
@@ -155,16 +177,53 @@ function about() {
 /** One suggestion, or one junction from the map: {kind, junctions, street, cycle}. */
 function placePanel() {
   const { kind, junctions, street, cycle } = chosen, only = junctions.length === 1 ? town.junctions[junctions[0]] : null, p = only?.plans[now()];
-  const why = kind === "price" ? t("priceWhy") : only && Math.max(...p.busy) > 1 || kind === "full" ? t("fullWhy") : kind === "wave" ? t("waveCycle", junctions.length, cycle) : null;
+  const over = only && overloaded().find(r => r.junction === junctions[0]);
+  const why = kind === "price" ? t("priceWhy") : kind === "wave" ? t("waveCycle", junctions.length, cycle) : null;
   show(back(() => choose(null)), el("h1", null, only ? nameOf(only) : street || t(kind, junctions.length)),
-    helps() && kind !== "full" ? el("p", { class: "big", style: change(junctions)[0] === "+" ? "color:var(--bad)" : "" }, change(junctions)) : null,
+    over ? rebuildPart(over) : helps() ? el("p", { class: "big", style: change(junctions)[0] === "+" ? "color:var(--bad)" : "" }, change(junctions)) : null,
     why && el("p", { style: "margin-top:14px" }, why),
-    only && !helps() ? el("p", { style: "margin-top:14px" }, t("none")) : null,
+    only && !helps() && !over ? el("p", { style: "margin-top:14px" }, t("none")) : null,
+    only?.new_stages && helps() ? el("p", { style: "margin-top:14px" }, t("stagesWhy")) : null,
     only && helps() ? [el("p", { class: "muted", style: "margin-top:14px" }, t("cycle", p.cycle)), el("ol", { class: "greens" }, p.greens.map((g, i) => el("li", null,
       only.stages[i].map(n => n === "unnamed road" ? t("unnamed") : n).join(" + "),
       el("div", null, el("i", { style: `width:${75 * g / Math.max(...p.greens)}%` }), `${g} ${t("seconds")}`))))] : null,
     !only && kind !== "wave" ? el("ol", { class: "places" }, junctions.map(i => el("li", null, el("button", { type: "button", onclick: () => choose({ junctions: [i] }) },
       el("span", null, nameOf(town.junctions[i])))))) : null);
+}
+
+/** Lanes with their arrows, as painted on the road; the new lane is green. */
+function lanes(p) {
+  const wide = 24, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), all = [...p.layout].reverse();  // lane 0 is on the right
+  svg.setAttribute("viewBox", `0 0 ${wide * all.length} 34`);
+  svg.setAttribute("style", `width:${wide * all.length}px;height:34px`);
+  svg.setAttribute("aria-hidden", "true");
+  const line = (d, colour) => {
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("stroke", colour);
+    svg.append(path);
+  };
+  all.forEach((moves, n) => {
+    const x = wide * n + wide / 2, ink = p.new === all.length - 1 - n || p.kind === "arrows" ? colour.ok : colour.muted;
+    if (n) line(`M${wide * n} 2v5m0 5v5m0 5v5`, colour.muted);
+    line(`M${x} 30V18`, ink);
+    for (const m of moves) line({ s: `M${x} 18V5m-3 4 3-4 3 4`, l: `M${x} 18q0-5-7-5m3-3-3 3 3 3`, r: `M${x} 18q0-5 7-5m-3-3 3 3-3 3` }[p.turns[m]], ink);
+  });
+  return svg;
+}
+
+/** Why a junction is overloaded and what could be rebuilt there. */
+function rebuildPart(r) {
+  const shown = r.ideas[chosen.idea || 0];
+  return [el("p", { class: "over" }, icon("full"), t("over")), el("p", { style: "margin-top:6px" }, t("overBy", Math.round(100 * fullest(r.junction)) - 100)),
+    r.doubt && el("p", { class: "muted", style: "margin-top:10px" }, t("doubt")[r.doubt]),
+    el("h2", null, t("fix")),
+    r.ideas.length ? el("ol", { class: "places ideas" }, r.ideas.map((o, n) => el("li", null, el("button", { type: "button", "aria-pressed": String(o === shown),
+      onclick: () => { chosen = { ...chosen, idea: n }; panel(); } },
+      el("span", null, o.parts.map(p => [p.kind === "ring" ? icon("ring") : lanes(p), el("strong", null, partName(p)), el("small", null, partSize(p))]), Object.entries(o.worse).map(([h, p]) => el("small", { class: "worse" }, t("worse", t(h), p)))),
+      el("em", null, `−${Math.round(100 * o.saved)}%`))))) : el("p", null, t("noFix")),
+    r.ideas.length ? el("p", { class: "muted", style: "margin-top:10px" }, t("fixNote")) : null,
+    ...r.no_room.map(n => el("p", { class: "muted", style: "margin-top:8px" }, t("noRoom", n.what === "ring" ? t("ring", n.lanes) : t("noLane", road(n.street)), t("blocked")[n.because])))];
 }
 
 function panel() {
@@ -200,7 +259,7 @@ function showCountry(picked) {
 function showAll(places) {
   places = places || (town ? town.junctions : country.places);
   const [w, h] = size(), wide = w > 860, left = wide ? 400 : 0, bottom = wide ? 70 : h * 0.52, top = wide ? 30 : 110;
-  const xs = places.map(j => j.x), ys = places.map(j => j.y), edge = !town ? 15 : places.length > 1 ? 250 : 450;
+  const xs = places.map(j => j.x), ys = places.map(j => j.y), edge = !town ? 15 : places.length > 1 ? 250 : town.rebuild.some(r => town.junctions[r.junction] === places[0]) ? 170 : 450;
   const x1 = Math.min(...xs) - edge, x2 = Math.max(...xs) + edge, y1 = Math.min(...ys) - edge, y2 = Math.max(...ys) + edge;
   const scale = Math.min((w - left) / (x2 - x1), (h - top - bottom) / (y2 - y1));
   view = { scale, x: (x1 + x2) / 2 - (left + w) / 2 / scale, y: (y1 + y2) / 2 - (top + h - bottom) / 2 / scale };
@@ -243,24 +302,25 @@ function drawTown(w, h, s) {
     const cars = st.cars[hour];
     pen.beginPath();
     trace(st.line, s);
-    pen.strokeStyle = cars > 150 ? colour.traffic : colour.street;
-    pen.lineWidth = Math.max(0.6, Math.min(1.4, s * 4) * (0.7 + cars / 220));
+    pen.strokeStyle = cars > 250 ? colour.traffic : colour.street;
+    pen.lineWidth = Math.max(0.6, Math.min(1.4, s * 4) * (0.9 + cars / 300));
     pen.stroke();
   }
   const best = advice().best, marked = chosen ? [chosen] : all ? best : best.slice(0, BEST);
   pen.strokeStyle = colour.ok;
-  pen.lineWidth = 5;
-  for (const m of marked.filter(m => m.street)) {  // the street of a green wave, from its first to its last light
-    const js = m.junctions.map(i => town.junctions[i]), near = 60;
-    const [x1, x2] = [Math.min(...js.map(j => j.x)) - near, Math.max(...js.map(j => j.x)) + near], [y1, y2] = [Math.min(...js.map(j => j.y)) - near, Math.max(...js.map(j => j.y)) + near];
-    pen.beginPath();
-    for (const st of town.streets) if (st.name === m.street && st.line.every(([x, y]) => x > x1 && x < x2 && y > y1 && y < y2)) trace(st.line, s);
-    pen.stroke();
-  }
+  pen.lineWidth = 7;
+  pen.beginPath();
+  for (const m of marked) if (m.line) trace(m.line, s);  // the street of a green wave, from its first to its last light
+  pen.stroke();
   if (s > 0.2) names(w, h, s);
-  const inside = new Set(marked.flatMap(m => m.junctions)), bad = chosen && (chosen.kind === "price" || chosen.kind === "full");
-  town.junctions.forEach((j, i) => dot(...at(j, s), inside.has(i) ? 7 : 4, inside.has(i) ? colour[bad ? "bad" : "ok"] : colour.muted, colour.ground, 2));
-  if (chosen) return;
+  const inside = new Set(marked.flatMap(m => m.junctions)), bad = chosen?.kind === "price";
+  town.junctions.forEach((j, i) => dot(...at(j, s), inside.has(i) ? (chosen?.kind || !overloaded().some(r => r.junction === i) ? 7 : 0) : 4, inside.has(i) ? colour[bad ? "bad" : "ok"] : colour.muted, colour.ground, 2));
+  if (!chosen) numbers(marked, s);
+  for (const r of overloaded()) if (chosen?.junctions.length !== 1 || chosen.junctions[0] === r.junction) drawOverload(r, s);
+}
+
+/** The best suggestions, numbered as in the card. */
+function numbers(marked, s) {
   pen.font = "500 15px 'Lampion Serif', serif";
   pen.textAlign = "center";
   marked.forEach((m, n) => {
@@ -269,6 +329,34 @@ function drawTown(w, h, s) {
     pen.fillStyle = colour.paper;
     pen.fillText(n + 1, x, y + 5);
   });
+}
+
+/** The sign of an overloaded junction; close by, if it is chosen, what would be built there. */
+function drawOverload(r, s) {
+  const j = town.junctions[r.junction], [x, y] = at(j, s), idea = chosen?.junctions.length === 1 && r.ideas[chosen.idea || 0];
+  for (const p of idea ? idea.parts : []) {
+    pen.beginPath();
+    if (p.kind === "ring") {
+      const middle = at(p, s);
+      pen.arc(...middle, p.across / 2 * s - 5, 0, 7);
+      pen.lineWidth = 10;
+    } else if (p.line) {
+      trace(p.line, s);
+      pen.lineWidth = 9;
+    } else continue;
+    pen.strokeStyle = colour.ok;
+    pen.stroke();
+  }
+  if (idea) return;
+  dot(x, y, 12, colour.bad, colour.ground, 3);
+  pen.strokeStyle = colour.paper;
+  pen.lineWidth = 2.4;
+  pen.beginPath();
+  pen.moveTo(x, y - 5.5);
+  pen.lineTo(x, y + 1);
+  pen.moveTo(x, y + 5);
+  pen.lineTo(x, y + 5.1);
+  pen.stroke();
 }
 
 function drawCountry(w, s) {
@@ -362,6 +450,7 @@ async function open(slug) {
     return job.running && job.slug === slug ? follow(x) : notReadyPanel(x);
   }
   town = await get("/api/town/" + slug);
+  town.rebuild ||= [];  // towns calculated before there were rebuilding ideas
   town.sorted = town.streets.slice().sort((a, b) => Math.max(...a.cars) - Math.max(...b.cars));
   all = $("hour").hidden = false;
   canvas.setAttribute("aria-label", t("mapLabel", town.name));

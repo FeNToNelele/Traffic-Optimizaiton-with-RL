@@ -19,6 +19,7 @@ plans_<hour>.add.xml (for SUMO), plans.add.xml (all three together, the program 
 """
 
 import argparse
+import copy
 import json
 import math
 from collections import Counter, defaultdict
@@ -80,8 +81,18 @@ class Junction:
         self.names = {a.getEdge().getID(): a.getEdge().getName() or "unnamed road" for a, _, _ in links}
         self.queues, self.ahead = zip(*(queue_lanes(a) for a, _, _ in links))
         self.lanes = sorted({lane for lanes in self.queues for lane in lanes})
+        self.set_times(net)
+
+    def set_times(self, net):
         self.intergreen = [YELLOW + ALL_RED if self.lost_links(s) else 0 for s in range(len(self.stages))]
         self.min_green = self.minimum(net)
+
+    def with_stages(self, stages, net):
+        """The same junction with other stages (see lampion.stages)."""
+        other = copy.copy(self)
+        other.stages = stages
+        other.set_times(net)
+        return other
 
     def green(self, stage, k):
         return self.stages[stage][self.index[k]] in "Gg"
@@ -183,15 +194,15 @@ def waiting(volume, rate, most, greens, cycle):
     return (volume * (regular + overflow)).sum(-1) / 3600
 
 
-def split(junction, volume, rate, most, cycle):
-    """Green per stage: the minimum, then second by second where it saves the most. (greens, average waiting)."""
+def split(junction, volume, rate, most, cycle, step=1):
+    """Green per stage: the minimum, then `step` by `step` seconds where it saves the most. (greens, average waiting)."""
     greens = np.array(junction.min_green, dtype=float)
     spare = cycle - sum(junction.intergreen) - int(greens.sum())
     if spare < 0:
         return None, math.inf
     options = np.eye(len(greens))
-    for _ in range(spare):
-        greens += options[int(np.argmin([waiting(volume, rate, most, greens + o, cycle).mean() for o in options]))]
+    for left in range(spare, 0, -step):
+        greens += min(step, left) * options[int(np.argmin([waiting(volume, rate, most, greens + o, cycle).mean() for o in options]))]
     return greens.astype(int), waiting(volume, rate, most, greens, cycle).mean()
 
 
@@ -376,6 +387,8 @@ def judge(net_file, pieces, mixes, folder, workers=9):
 
 
 def main():
+    from lampion.stages import best_stages, lost_arrows  # they use this file themselves
+
     parser = argparse.ArgumentParser(description="Calculate general signal plans and judge them in SUMO.")
     parser.add_argument("name", help="folder name under maps/")
     args = parser.parse_args()
@@ -390,20 +403,23 @@ def main():
     all_turns = simulate.street_flows([r for h in HOURS for r in routes[h]])[1]
     net_file = folder / "signals.net.xml"
     simulate.cut_network(map_file, simulate.signal_edges(town, all_turns), net_file)
-    net = sumolib.net.readNet(str(net_file), withPrograms=True)
+    net = sumolib.net.readNet(str(net_file), withPrograms=True, withFoes=True)
     pieces = {h: simulate.cut_routes(routes[h], net) for h in HOURS}
     heavy = json.loads((map_file.parent / "heavy_shares.json").read_text(encoding="utf-8"))
     mixes = {h: simulate.heavy_mix(routes[h], net, heavy) for h in HOURS}
-    junctions = [Junction(t, net) for t in net.getTrafficLights()]
-    if not junctions:
+    usual = [Junction(t, net) for t in net.getTrafficLights()]  # with the stages that SUMO guesses
+    if not usual:
         raise SystemExit("no traffic lights on this map")
+    design = {h: [simulate.scenario(pieces[h], level, SPREAD, f"{h}{seed}") for level in LEVELS for seed in DESIGN_SEEDS] for h in HOURS}
+    turns = [[simulate.street_flows([(cars, path) for cars, _, path in s])[1] for s in design[h]] for h in HOURS]
+    junctions = [best_stages(j, net, turns) for j in usual]
 
     plans, ordinary = {}, {}
     for h in HOURS:
-        plans[h] = calculate(junctions, [simulate.scenario(pieces[h], level, SPREAD, f"{h}{seed}") for level in LEVELS for seed in DESIGN_SEEDS], net)
-        ordinary[h] = ordinary_plans(junctions, [pieces[h]])
+        plans[h] = calculate(junctions, design[h], net)
+        ordinary[h] = ordinary_plans(usual, [pieces[h]])
         write_plans(junctions, {h: plans[h]}, folder / PLAN_FILES["new"].format(h))
-        write_plans(junctions, {h: ordinary[h]}, folder / PLAN_FILES["ordinary"].format(h))
+        write_plans(usual, {h: ordinary[h]}, folder / PLAN_FILES["ordinary"].format(h))
     write_plans(junctions, plans, folder / "plans.add.xml")
 
     view.write_places(map_file.parent / "area.osm.xml", town, net, folder / "places.add.xml")
@@ -430,13 +446,14 @@ def main():
 
     names = {j["id"]: j["name"] for j in json.loads((map_file.parent / "junctions.json").read_text(encoding="utf-8"))}
     report = []
-    for j in junctions:
+    for j, before in zip(junctions, usual):
         streets = [sorted({j.names[a] for k, (_, a, _) in enumerate(j.links) if j.green(s, k)}) for s in range(len(j.stages))]
         report.append({"id": j.id, "name": names.get(j.id, j.id), "stages": streets, "min_green": j.min_green,
+                       "new_stages": j is not before, "lost_arrows": lost_arrows(before, j),
                        "plans": {h: {**plans[h][j.id], "ordinary_cycle": ordinary[h][j.id]["cycle"],
                                      "ordinary_greens": ordinary[h][j.id]["greens"], "lost": round(lost_at[h, "new"][j.id], 2),
                                      "ordinary_lost": round(lost_at[h, "ordinary"][j.id], 2)} for h in HOURS}})
-        print(f"\n{report[-1]['name']}")
+        print(f"\n{report[-1]['name']}" + (" (new stages, an engineer has to check them)" if j is not before else ""))
         for h in HOURS:
             p = plans[h][j.id]
             print(f"  {h}: cycle {p['cycle']} s (on its own {ordinary[h][j.id]['cycle']} s), starts at {p['start']} s")

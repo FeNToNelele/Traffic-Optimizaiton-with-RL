@@ -4,17 +4,17 @@ from lampion.optimize import next_signals
 from lampion.suggest import suggestions
 
 
-def junction(streets, ordinary, new, busy=0.5):
+def junction(streets, ordinary, new):
     return {"stages": [[s] for s in streets],
-            "plans": {"morning": {"cycle": 90, "busy": [busy], "ordinary_lost": ordinary, "lost": new}}}
+            "plans": {"morning": {"cycle": 90, "ordinary_lost": ordinary, "lost": new}}}
 
 
 class SuggestTest(unittest.TestCase):
     def test_best_first_and_every_junction_once(self):
         found = suggestions([junction(["Main", "A"], 5, 4), junction(["Main", "B"], 5, 3), junction(["Main"], 5, 5.5),
-                             junction(["C"], 9, 5), junction(["D"], 2, 3), junction(["E"], 2, 1.9), junction(["F"], 9, 9, busy=1.2)], "morning")
+                             junction(["C"], 9, 5), junction(["D"], 2, 3), junction(["E"], 2, 1.9)], "morning")
         self.assertEqual([(s["kind"], s["junctions"], s["saved"]) for s in found],
-                         [("timing", [3], 4), ("wave", [0, 1, 2], 2.5), ("price", [4], -1), ("full", [6], 0)])
+                         [("timing", [3], 4), ("wave", [0, 1, 2], 2.5), ("price", [4], -1)])
 
     def test_unnamed_roads_do_not_make_a_wave(self):
         found = suggestions([junction(["unnamed road"], 5, 4)] * 3, "morning")

@@ -17,6 +17,7 @@ Output in maps/<name>/:
     map.net.xml       SUMO network
     junctions.json    signalised junctions, their approaches and lane counts
     segments.json     measurement points, one per approach
+    obstacles.json    water, railways and walls (only with --pbf)
 """
 
 import argparse
@@ -99,8 +100,20 @@ def trust_the_arrows(tags):
     return tags
 
 
+def obstacle(tags):
+    """What stops a road from being widened, apart from buildings and bridges."""
+    if tags.get("natural") == "water" or tags.get("waterway") in ("river", "stream", "canal"):
+        return "water"
+    if tags.get("railway") in ("rail", "tram", "light_rail"):
+        return "railway"
+    if tags.get("barrier") in ("wall", "city_wall", "retaining_wall"):
+        return "wall"
+    return None
+
+
 def extract_osm(pbf, bbox, out_file):
-    """Cut roads, turn restrictions, buildings, land use and facilities out of a .osm.pbf file."""
+    """Cut roads, turn restrictions, buildings, land use and facilities out of a .osm.pbf file; and into obstacles.json
+    [{"kind", "line": [[lon, lat]]}] what lies in the way of wider roads (netconvert must not see it: it would add rails)."""
     import osmium
 
     south, west, north, east = bbox
@@ -109,20 +122,24 @@ def extract_osm(pbf, bbox, out_file):
     def inside(location):
         return location.valid() and south <= location.lat <= north and west <= location.lon <= east
 
-    ways = set()
+    ways, obstacles = set(), []
     with osmium.BackReferenceWriter(str(out_file), ref_src=str(pbf), overwrite=True) as writer:
-        wanted = osmium.filter.KeyFilter(*keep).enable_for(osmium.osm.NODE | osmium.osm.WAY)  # much faster than in Python
+        wanted = osmium.filter.KeyFilter(*keep, "natural", "waterway", "railway", "barrier").enable_for(osmium.osm.NODE | osmium.osm.WAY)  # much faster than in Python
         for o in osmium.FileProcessor(str(pbf)).with_locations().with_filter(wanted):
             if o.is_node():
                 if inside(o.location) and any(k in o.tags for k in keep):
                     writer.add(o)
             elif o.is_way():
+                kind = obstacle(o.tags)
+                if kind and any(inside(n.location) for n in o.nodes):
+                    obstacles.append({"kind": kind, "line": [[n.lon, n.lat] for n in o.nodes if n.location.valid()]})
                 if any(k in o.tags for k in keep) and is_public(o.tags) and any(inside(n.location) for n in o.nodes):
                     ways.add(o.id)
                     writer.add(o.replace(tags=trust_the_arrows(o.tags)))
             elif o.tags.get("type") == "restriction":
                 if all(m.ref in ways for m in o.members if m.type == "w"):
                     writer.add(o)
+    out_file.with_name("obstacles.json").write_text(json.dumps(obstacles), encoding="utf-8")
 
 
 def netconvert_binary():

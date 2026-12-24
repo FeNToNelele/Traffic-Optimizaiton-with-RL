@@ -13,8 +13,8 @@ UNNAMED = "unnamed road"
 
 def suggestions(junctions, hour):
     """[{"kind", "junctions": [index], "saved", ...}] for the junctions of plans.json. Kinds:
-    wave: coordinate these junctions on one street; timing: use the new plan here; full: more cars than any plan can pass;
-    price: people wait longer here, so that others gain."""
+    wave: coordinate these junctions on one street; timing: use the new plan here;
+    price: people wait longer here, so that others gain. What to rebuild where timing is not enough: lampion.rebuild."""
     saved = [j["plans"][hour]["ordinary_lost"] - j["plans"][hour]["lost"] for j in junctions]
     streets = defaultdict(list)
     for i, j in enumerate(junctions):
@@ -35,6 +35,4 @@ def suggestions(junctions, hour):
     for i in left:
         if abs(saved[i]) >= LEAST_SAVED:
             out.append({"kind": "timing" if saved[i] > 0 else "price", "junctions": [i], "saved": round(saved[i], 1)})
-    out.sort(key=lambda s: -s["saved"])
-    full = [i for i, j in enumerate(junctions) if max(j["plans"][hour]["busy"]) > 1]
-    return out + [{"kind": "full", "junctions": [i], "saved": 0} for i in full]
+    return sorted(out, key=lambda s: -s["saved"])
